@@ -223,63 +223,7 @@ fun IllusionRootApp() {
                                 end = Offset(size.width - strokeWidth / 2f, size.height),
                                 strokeWidth = strokeWidth
                             )
-                        
-                Spacer(modifier = Modifier.height(6.dp))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(
-                        onClick = { showAboutDialog = true },
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(Color(0xFF0D0D12))
-                            .border(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
-                                shape = CircleShape
-                            )
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Info,
-                            contentDescription = "Uygulama Hakkında",
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-                if (showAboutDialog) {
-                    AlertDialog(
-                        onDismissRequest = { showAboutDialog = false },
-                        containerColor = Color(0xFF07070B),
-                        titleContentColor = Color.White,
-                        textContentColor = Color(0xFFB4B8CC),
-                        title = {
-                            Text(
-                                text = "illusion",
-                                fontWeight = FontWeight.Bold
-                            )
                         },
-                        text = {
-                            Text(
-                                text = "Sürüm 3.1.3\nÇevrimdışı kişisel çalışma ve not alanı."
-                            )
-                        },
-                        confirmButton = {
-                            TextButton(onClick = { showAboutDialog = false }) {
-                                Text(
-                                    text = "Kapat",
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                        }
-                    )
-                }
-},
                     drawerShape = RectangleShape,
                     drawerContainerColor = Color(0xFF050507),
                     drawerContentColor = Color.White
