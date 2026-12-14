@@ -1,4 +1,7 @@
 package com.illusion.app
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.rounded.Info
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -35,8 +38,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.var showAboutDialog by remember { mutableStateOf(false) }
-ModalDrawerSheet
+import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -197,6 +199,7 @@ fun IllusionRootApp() {
             }
         }
 
+        var showAboutDialog by remember { mutableStateOf(false) }
         ModalNavigationDrawer(
             drawerState = drawerState,
             scrimColor = Color.Black.copy(alpha = 0.50f),
@@ -220,9 +223,65 @@ fun IllusionRootApp() {
                                 end = Offset(size.width - strokeWidth / 2f, size.height),
                                 strokeWidth = strokeWidth
                             )
+                        
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = { showAboutDialog = true },
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF0D0D12))
+                            .border(
+                                width = 1.dp,
+                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+                                shape = CircleShape
+                            )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Info,
+                            contentDescription = "Uygulama Hakkında",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+                if (showAboutDialog) {
+                    AlertDialog(
+                        onDismissRequest = { showAboutDialog = false },
+                        containerColor = Color(0xFF07070B),
+                        titleContentColor = Color.White,
+                        textContentColor = Color(0xFFB4B8CC),
+                        title = {
+                            Text(
+                                text = "illusion",
+                                fontWeight = FontWeight.Bold
+                            )
                         },
+                        text = {
+                            Text(
+                                text = "Sürüm 3.1.3\nÇevrimdışı kişisel çalışma ve not alanı."
+                            )
+                        },
+                        confirmButton = {
+                            TextButton(onClick = { showAboutDialog = false }) {
+                                Text(
+                                    text = "Kapat",
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+                    )
+                }
+},
                     drawerShape = RectangleShape,
-                    drawerContainerColor = Color(0xFF050507)),
+                    drawerContainerColor = Color(0xFF050507),
                     drawerContentColor = Color.White
                 ) {
                     Column(

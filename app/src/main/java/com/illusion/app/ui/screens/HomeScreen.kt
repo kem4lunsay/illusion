@@ -1,7 +1,4 @@
 package com.illusion.app.ui.screens
-import androidx.compose.foundation.border
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.animation.core.*
 
 import androidx.compose.animation.AnimatedVisibility
