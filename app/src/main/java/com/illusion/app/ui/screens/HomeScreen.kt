@@ -86,7 +86,7 @@ private fun summarizeReleaseNotes(rawBody: String): List<String> {
         }
     }
 
-    val cleanText = rawBody.replace(Regex("\s+"), " ").trim()
+    val cleanText = rawBody.replace(Regex("\\s+"), " ").trim()
     return if (cleanText.isBlank()) {
         listOf("Performans ve kararlılık iyileştirmeleri içerir.")
     } else {
