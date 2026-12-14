@@ -49,8 +49,8 @@ fun AboutAppDialog(
 
     val infiniteTransition = rememberInfiniteTransition(label = "owner_glow")
     val glowAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.4f,
-        targetValue = 0.9f,
+        initialValue = 0.45f,
+        targetValue = 0.95f,
         animationSpec = infiniteRepeatable(
             animation = tween(2200, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
@@ -71,7 +71,7 @@ fun AboutAppDialog(
             border = BorderStroke(
                 width = 1.dp,
                 brush = Brush.verticalGradient(
-                    listOf(primary.copy(alpha = 0.5f), Color(0xFF1A1A24))
+                    listOf(primary.copy(alpha = 0.55f), Color(0xFF1A1A24))
                 )
             )
         ) {
@@ -95,7 +95,7 @@ fun AboutAppDialog(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "illusion • v4.0.0",
+                            text = "illusion • v4.0.1",
                             color = primary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium
@@ -155,7 +155,7 @@ fun AboutAppDialog(
                                         listOf(primary.copy(alpha = 0.35f), secondary.copy(alpha = 0.25f))
                                     )
                                 )
-                                .border(1.5.dp, primary.copy(alpha = 0.8f), CircleShape),
+                                .border(1.5.dp, primary.copy(alpha = 0.85f), CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
@@ -336,7 +336,7 @@ fun AboutAppDialog(
                             fontSize = 11.sp
                         )
                         Text(
-                            text = "v4.0.0 Stable",
+                            text = "v4.0.1 Stable",
                             color = primary.copy(alpha = 0.85f),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold
@@ -360,7 +360,7 @@ private fun SocialLogoCard(
             .height(52.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(Color(0xFF0D0D14))
-            .border(1.dp, accentColor.copy(alpha = 0.3f), RoundedCornerShape(14.dp))
+            .border(1.dp, accentColor.copy(alpha = 0.32f), RoundedCornerShape(14.dp))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {

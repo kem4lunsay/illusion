@@ -253,53 +253,7 @@ fun IllusionRootApp() {
                         Spacer(modifier = Modifier.height(18.dp))
 
                         // Kompakt Kullanıcı Kimlik Kartı
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(tokens.cornerRadius * 0.75f))
-                                .background(Color.White.copy(alpha = 0.05f))
-                                .border(
-                                    width = 1.dp,
-                                    color = Color.White.copy(alpha = 0.08f),
-                                    shape = RoundedCornerShape(tokens.cornerRadius * 0.75f)
-                                )
-                                .clickable {
-                                    currentScreen = AppScreen.PROFILE
-                                    scope.launch { drawerState.close() }
-                                }
-                                .padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .clip(CircleShape)
-                                    .background(tokens.primary.copy(alpha = 0.18f))
-                                    .border(1.dp, tokens.primary, CircleShape),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = settings.userName.trim().firstOrNull()?.uppercase() ?: "I",
-                                    fontWeight = FontWeight.Bold,
-                                    color = tokens.primary
-                                )
-                            }
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = settings.userName,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = Color.White,
-                                    maxLines = 1
-                                )
-                                Text(
-                                    text = settings.userTagline,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = Color(0xFF94A3B8),
-                                    maxLines = 1
-                                )
-                            }
-                        }
+                        
 
                         Spacer(modifier = Modifier.height(18.dp))
 
@@ -387,6 +341,25 @@ fun IllusionRootApp() {
                                         modifier = Modifier.size(19.dp)
                                     )
                                 }
+                    IconButton(
+                        onClick = { showAboutDialog = true },
+                        modifier = Modifier
+                            .size(42.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFF0E0E15))
+                            .border(
+                                width = 1.dp,
+                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Info,
+                            contentDescription = "Uygulama Hakkında",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                             }
                         }
                     }

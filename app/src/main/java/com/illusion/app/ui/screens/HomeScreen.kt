@@ -222,7 +222,7 @@ fun HomeScreen(
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(2.dp))
-                AnimatedUserName(name = userName)
+                AnimatedUserName(name = userName.ifBlank { "Kullanıcı" })
             }
         }
 
@@ -376,7 +376,7 @@ fun HomeReleaseOverviewSection() {
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // --- v4.0.0 HIZLI DURUM ŞERİDİ ---
+        // --- v4.0.1 HIZLI DURUM ŞERİDİ ---
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -423,7 +423,7 @@ fun HomeReleaseOverviewSection() {
                         modifier = Modifier.size(15.dp)
                     )
                     Text(
-                        text = "v4.0.0",
+                        text = "v4.0.1",
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
@@ -491,7 +491,7 @@ fun HomeReleaseOverviewSection() {
                 }
 
                 Text(
-                    text = "illusion 4.0.0 Büyük Sürümü Yayında!",
+                    text = "illusion 4.0.1 Sürümü Yayında!",
                     color = Color(0xFFE6E9F5),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold
@@ -535,7 +535,7 @@ fun HomeReleaseOverviewSection() {
                         )
                     }
                     Text(
-                        text = "Güncelleme Notları • v4.0.0",
+                        text = "Güncelleme Notları • v4.0.1",
                         color = Color.White,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
@@ -543,16 +543,16 @@ fun HomeReleaseOverviewSection() {
                 }
 
                 Text(
-                    text = "4.0.0 sürümüyle birlikte illusion arayüzü daha sade, modern ve akıcı bir yapıya kavuştu:",
+                    text = "4.0.1 sürümüyle birlikte illusion arayüzü tam olarak sadeleştirildi ve yenilendi:",
                     color = Color(0xFFB4B9CE),
                     fontSize = 12.sp,
                     lineHeight = 18.sp
                 )
 
                 val notes = listOf(
-                    "Yenilenen Yan Menü: Gereksiz kartlar kaldırıldı, saf siyah zemin ve kompakt 'Menü' başlığıyla daha ferah bir görünüm sağlandı.",
+                    "Yenilenen Yan Menü: Gereksiz kullanıcı kartı kaldırıldı, saf siyah zemin ve kompakt 'Menü' başlığıyla modern bir görünüm sağlandı.",
                     "Uygulama Hakkında Merkezi: Ayarlar yanındaki bilgi ikonundan Owner profiline, proje GitHub deposuna ve sosyal medya bağlantılarına tek dokunuşla erişim eklendi.",
-                    "Ana Ekran Sadeleştirmesi: Profil simgesindeki mavi çember kaldırıldı; duyurular ve sürüm notları ana ekrana taşındı."
+                    "Ana Ekran Sadeleştirmesi: Profil simgesindeki mavi çember ve hatalı sürüm kutusu kaldırıldı; duyurular ve sürüm notları ana ekrana taşındı."
                 )
                 notes.forEach { note ->
                     Row(
