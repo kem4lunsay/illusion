@@ -222,7 +222,11 @@ fun IllusionRootApp() {
                                 end = Offset(size.width - strokeWidth / 2f, size.height),
                                 strokeWidth = strokeWidth
                             )
-                        },
+                        
+            if (showAboutDialog) {
+                AboutAppDialog(onDismiss = { showAboutDialog = false })
+            }
+},
                     drawerShape = RectangleShape,
                     drawerContainerColor = Color(0xFF050507),
                     drawerContentColor = Color.White

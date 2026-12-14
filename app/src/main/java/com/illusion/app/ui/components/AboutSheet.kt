@@ -2,6 +2,7 @@ package com.illusion.app.ui.components
 
 import android.widget.Toast
 import androidx.compose.animation.core.*
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -49,8 +49,8 @@ fun AboutAppDialog(
 
     val infiniteTransition = rememberInfiniteTransition(label = "owner_glow")
     val glowAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 0.85f,
+        initialValue = 0.4f,
+        targetValue = 0.9f,
         animationSpec = infiniteRepeatable(
             animation = tween(2200, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
@@ -67,11 +67,11 @@ fun AboutAppDialog(
                 .fillMaxWidth(0.92f)
                 .wrapContentHeight(),
             shape = RoundedCornerShape(28.dp),
-            color = Color(0xFF07070A),
-            border = androidx.compose.foundation.BorderStroke(
+            color = Color(0xFF060609),
+            border = BorderStroke(
                 width = 1.dp,
                 brush = Brush.verticalGradient(
-                    listOf(primary.copy(alpha = 0.45f), Color(0xFF1A1A24))
+                    listOf(primary.copy(alpha = 0.5f), Color(0xFF1A1A24))
                 )
             )
         ) {
@@ -82,7 +82,6 @@ fun AboutAppDialog(
                     .padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Üst Başlık ve Kapat Butonu
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -118,7 +117,7 @@ fun AboutAppDialog(
                     }
                 }
 
-                HorizontalDivider(color = Color(0xFF161620))
+                HorizontalDivider(color = Color(0xFF15151F))
 
                 // OWNER KARTI (GitHub Profili)
                 Box(
@@ -127,19 +126,13 @@ fun AboutAppDialog(
                         .clip(RoundedCornerShape(20.dp))
                         .background(
                             Brush.linearGradient(
-                                listOf(
-                                    Color(0xFF0E0E15),
-                                    Color(0xFF13131E)
-                                )
+                                listOf(Color(0xFF0D0D14), Color(0xFF13131E))
                             )
                         )
                         .border(
-                            width = 1.2.dp,
+                            width = 1.3.dp,
                             brush = Brush.linearGradient(
-                                listOf(
-                                    primary.copy(alpha = glowAlpha),
-                                    secondary.copy(alpha = 0.4f)
-                                )
+                                listOf(primary.copy(alpha = glowAlpha), secondary.copy(alpha = 0.45f))
                             ),
                             shape = RoundedCornerShape(20.dp)
                         )
@@ -153,55 +146,49 @@ fun AboutAppDialog(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
-                        // Profil Avatar Alanı (GitHub tarzı şık çerçeveli avatar)
                         Box(
                             modifier = Modifier
-                                .size(54.dp)
+                                .size(56.dp)
                                 .clip(CircleShape)
                                 .background(
-                                    Brush.radialGradient(
-                                        listOf(primary.copy(alpha = 0.35f), Color(0xFF14141F))
+                                    Brush.linearGradient(
+                                        listOf(primary.copy(alpha = 0.35f), secondary.copy(alpha = 0.25f))
                                     )
                                 )
-                                .border(1.5.dp, primary.copy(alpha = 0.7f), CircleShape),
+                                .border(1.5.dp, primary.copy(alpha = 0.8f), CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Person,
-                                contentDescription = "Owner Avatar",
-                                tint = Color.White,
-                                modifier = Modifier.size(28.dp)
+                            Text(
+                                text = "K",
+                                color = Color.White,
+                                fontSize = 23.sp,
+                                fontWeight = FontWeight.ExtraBold
                             )
                         }
 
                         Column(modifier = Modifier.weight(1f)) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = primary.copy(alpha = 0.18f)
                             ) {
-                                Surface(
-                                    shape = RoundedCornerShape(6.dp),
-                                    color = primary.copy(alpha = 0.18f)
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Verified,
-                                            contentDescription = null,
-                                            tint = primary,
-                                            modifier = Modifier.size(11.dp)
-                                        )
-                                        Text(
-                                            text = "OWNER",
-                                            color = primary,
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.ExtraBold,
-                                            letterSpacing = 1.sp
-                                        )
-                                    }
+                                    Icon(
+                                        imageVector = Icons.Rounded.Verified,
+                                        contentDescription = null,
+                                        tint = primary,
+                                        modifier = Modifier.size(11.dp)
+                                    )
+                                    Text(
+                                        text = "OWNER",
+                                        color = primary,
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        letterSpacing = 1.sp
+                                    )
                                 }
                             }
                             Spacer(modifier = Modifier.height(4.dp))
@@ -212,7 +199,7 @@ fun AboutAppDialog(
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "github.com/kem4lunsay",
+                                text = "GitHub Profili • @kem4lunsay",
                                 color = Color(0xFF8E93A8),
                                 fontSize = 12.sp
                             )
@@ -227,7 +214,7 @@ fun AboutAppDialog(
                     }
                 }
 
-                // PROJE GITHUB LİNKİ KARTI
+                // PROJE GITHUB LİNKİ
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -237,7 +224,7 @@ fun AboutAppDialog(
                         },
                     shape = RoundedCornerShape(16.dp),
                     color = Color(0xFF0C0C12),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF1C1C28))
+                    border = BorderStroke(1.dp, Color(0xFF1C1C28))
                 ) {
                     Row(
                         modifier = Modifier
@@ -268,7 +255,7 @@ fun AboutAppDialog(
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
-                                text = "kem4lunsay/illusion • Açık Kaynak",
+                                text = "github.com/kem4lunsay/illusion",
                                 color = Color(0xFF888DA2),
                                 fontSize = 11.sp
                             )
@@ -299,10 +286,8 @@ fun AboutAppDialog(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        // Discord Logo Butonu
                         SocialLogoCard(
                             modifier = Modifier.weight(1f),
-                            contentDesc = "Discord",
                             accentColor = Color(0xFF5865F2),
                             onClick = {
                                 Toast.makeText(context, "Discord bağlantısı yakında eklenecek", Toast.LENGTH_SHORT).show()
@@ -311,10 +296,8 @@ fun AboutAppDialog(
                             DiscordLogoCanvas(modifier = Modifier.size(24.dp))
                         }
 
-                        // Instagram Logo Butonu
                         SocialLogoCard(
                             modifier = Modifier.weight(1f),
-                            contentDesc = "Instagram",
                             accentColor = Color(0xFFE1306C),
                             onClick = {
                                 Toast.makeText(context, "Instagram bağlantısı yakında eklenecek", Toast.LENGTH_SHORT).show()
@@ -323,10 +306,8 @@ fun AboutAppDialog(
                             InstagramLogoCanvas(modifier = Modifier.size(24.dp))
                         }
 
-                        // YouTube Logo Butonu
                         SocialLogoCard(
                             modifier = Modifier.weight(1f),
-                            contentDesc = "YouTube",
                             accentColor = Color(0xFFFF0033),
                             onClick = {
                                 Toast.makeText(context, "YouTube bağlantısı yakında eklenecek", Toast.LENGTH_SHORT).show()
@@ -337,7 +318,6 @@ fun AboutAppDialog(
                     }
                 }
 
-                // Alt Bilgi / Ekstra Mimari Detayı
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = Color(0xFF0B0B10),
@@ -371,7 +351,6 @@ fun AboutAppDialog(
 @Composable
 private fun SocialLogoCard(
     modifier: Modifier = Modifier,
-    contentDesc: String,
     accentColor: Color,
     onClick: () -> Unit,
     iconContent: @Composable () -> Unit
@@ -381,7 +360,7 @@ private fun SocialLogoCard(
             .height(52.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(Color(0xFF0D0D14))
-            .border(1.dp, accentColor.copy(alpha = 0.28f), RoundedCornerShape(14.dp))
+            .border(1.dp, accentColor.copy(alpha = 0.3f), RoundedCornerShape(14.dp))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
