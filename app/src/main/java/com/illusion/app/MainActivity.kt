@@ -51,9 +51,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -196,32 +198,30 @@ fun IllusionRootApp() {
 
         ModalNavigationDrawer(
             drawerState = drawerState,
-            scrimColor = Color.Black.copy(alpha = 0.45f),
+            scrimColor = Color.Black.copy(alpha = 0.50f),
             drawerContent = {
-                // Modern, Yüzen ve Yarı Saydam Cam Yan Menü
+                // Tam Opak Yan Menü: Sol, üst ve alt çizgiler kaldırıldı, sadece sağ kenar çizgisi bırakıldı
                 ModalDrawerSheet(
                     modifier = Modifier
-                        .width(292.dp)
-                        .padding(vertical = 14.dp, horizontal = 12.dp)
-                        .shadow(
-                            elevation = 24.dp,
-                            shape = RoundedCornerShape(tokens.cornerRadius + 6.dp),
-                            ambientColor = tokens.primary.copy(alpha = 0.25f),
-                            spotColor = tokens.primary.copy(alpha = 0.25f)
-                        )
-                        .border(
-                            width = 1.dp,
-                            brush = Brush.verticalGradient(
-                                colors = listOf(
-                                    tokens.primary.copy(alpha = 0.48f),
-                                    Color.White.copy(alpha = 0.10f),
-                                    tokens.secondary.copy(alpha = 0.30f)
-                                )
-                            ),
-                            shape = RoundedCornerShape(tokens.cornerRadius + 6.dp)
-                        ),
-                    drawerShape = RoundedCornerShape(tokens.cornerRadius + 6.dp),
-                    drawerContainerColor = tokens.surface.copy(alpha = 0.68f),
+                        .width(280.dp)
+                        .fillMaxHeight()
+                        .drawBehind {
+                            val strokeWidth = 1.dp.toPx()
+                            drawLine(
+                                brush = Brush.verticalGradient(
+                                    colors = listOf(
+                                        tokens.primary.copy(alpha = 0.55f),
+                                        tokens.secondary.copy(alpha = 0.35f),
+                                        tokens.primary.copy(alpha = 0.55f)
+                                    )
+                                ),
+                                start = Offset(size.width - strokeWidth / 2f, 0f),
+                                end = Offset(size.width - strokeWidth / 2f, size.height),
+                                strokeWidth = strokeWidth
+                            )
+                        },
+                    drawerShape = RectangleShape,
+                    drawerContainerColor = tokens.surface,
                     drawerContentColor = Color.White
                 ) {
                     Column(
@@ -308,7 +308,7 @@ fun IllusionRootApp() {
 
                         Spacer(modifier = Modifier.height(18.dp))
 
-                        // Ana Sayfa Sekmesi (Profilim sağ üst simgeye taşındı)
+                        // Ana Sayfa Sekmesi
                         DrawerNavItem(
                             icon = Icons.Rounded.Home,
                             label = "Ana Sayfa",

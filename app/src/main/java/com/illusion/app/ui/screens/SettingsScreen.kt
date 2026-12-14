@@ -305,7 +305,7 @@ fun SettingsScreen(
             // Cam Efekti ve Saydamlık
             SettingSwitchRow(
                 title = "Cam Efekti (Glassmorphism)",
-                subtitle = "Kart ve menü yüzeylerinde yarı saydam derinlik katmanı",
+                subtitle = "Kart yüzeylerinde yarı saydam derinlik katmanı",
                 checked = settings.glassEffect,
                 onCheckedChange = { onUpdateSettings(settings.copy(glassEffect = it)) }
             )
@@ -339,7 +339,7 @@ fun SettingsScreen(
 
             SettingSwitchRow(
                 title = "Kenar Işıltısı",
-                subtitle = "Kart ve menü kenarlarında tema rengiyle ışık çerçevesi",
+                subtitle = "Kart kenarlarında tema rengiyle ışık çerçevesi",
                 checked = settings.edgeGlow,
                 onCheckedChange = { onUpdateSettings(settings.copy(edgeGlow = it)) }
             )

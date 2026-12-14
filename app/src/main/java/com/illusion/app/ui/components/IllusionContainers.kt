@@ -133,7 +133,6 @@ fun IllusionBackground(
             val w = size.width
             val h = size.height
 
-            // Ekstra arka plan efekt katmanları (Aurora veya Siber Izgara)
             if (tokens.bgEffect == BgEffectType.AURORA_WAVE) {
                 val waveX = w * 0.5f + sin(animPhase) * (w * 0.28f)
                 val waveY = h * 0.22f + cos(animPhase * 0.7f) * 90f
@@ -165,7 +164,6 @@ fun IllusionBackground(
                 }
             }
 
-            // Animasyonlu partiküller
             if (tokens.particleStyle != ParticleStyle.NONE && seeds.isNotEmpty()) {
                 val positions = ArrayList<Offset>(seeds.size)
 
