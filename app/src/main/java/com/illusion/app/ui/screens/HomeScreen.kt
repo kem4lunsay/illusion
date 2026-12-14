@@ -288,40 +288,8 @@ fun HomeScreen(
             }
         }
 
-        // Sadece Özet Güncelleme Notlarını Gösteren Temiz Kart
         IllusionCard {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Güncelleme Notları",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Color.White
-                )
-
-                IconButton(
-                    onClick = onRefreshRelease,
-                    enabled = !isCheckingUpdate,
-                    modifier = Modifier.size(32.dp)
-                ) {
-                    if (isCheckingUpdate) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(18.dp),
-                            strokeWidth = 2.dp,
-                            color = tokens.primary
-                        )
-                    } else {
-                        Icon(
-                            imageVector = Icons.Rounded.Refresh,
-                            contentDescription = "Yenile",
-                            tint = tokens.primary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
-            }
+            
 
             Spacer(modifier = Modifier.height(10.dp))
             HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
@@ -372,11 +340,32 @@ fun HomeScreen(
 
 @Composable
 fun HomeReleaseOverviewSection() {
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        visible = true
+    }
+
+    val entranceAlpha by animateFloatAsState(
+        targetValue = if (visible) 1f else 0f,
+        animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing),
+        label = "home_cards_alpha"
+    )
+    val entranceOffsetY by animateFloatAsState(
+        targetValue = if (visible) 0f else 28f,
+        animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing),
+        label = "home_cards_offset"
+    )
+
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+                alpha = entranceAlpha
+                translationY = entranceOffsetY
+            },
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // --- v4.0.1 HIZLI DURUM ŞERİDİ ---
+        // --- v4.0.2 HIZLI DURUM ŞERİDİ ---
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -423,7 +412,7 @@ fun HomeReleaseOverviewSection() {
                         modifier = Modifier.size(15.dp)
                     )
                     Text(
-                        text = "v4.0.1",
+                        text = "v4.0.2",
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
@@ -491,7 +480,7 @@ fun HomeReleaseOverviewSection() {
                 }
 
                 Text(
-                    text = "illusion 4.0.1 Sürümü Yayında!",
+                    text = "illusion 4.0.2 Sürümü Yayında!",
                     color = Color(0xFFE6E9F5),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold
@@ -529,13 +518,13 @@ fun HomeReleaseOverviewSection() {
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.NewReleases,
-                            contentDescription = "Güncelleme Notları",
+                            contentDescription = "Sürüm Bilgisi",
                             tint = MaterialTheme.colorScheme.secondary,
                             modifier = Modifier.size(18.dp)
                         )
                     }
                     Text(
-                        text = "Güncelleme Notları • v4.0.1",
+                        text = "Güncelleme Notları • v4.0.2",
                         color = Color.White,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
@@ -543,16 +532,16 @@ fun HomeReleaseOverviewSection() {
                 }
 
                 Text(
-                    text = "4.0.1 sürümüyle birlikte illusion arayüzü tam olarak sadeleştirildi ve yenilendi:",
+                    text = "4.0.2 sürümüyle arayüz detayları yenilendi ve görsel pürüzler giderildi:",
                     color = Color(0xFFB4B9CE),
                     fontSize = 12.sp,
                     lineHeight = 18.sp
                 )
 
                 val notes = listOf(
-                    "Yenilenen Yan Menü: Gereksiz kullanıcı kartı kaldırıldı, saf siyah zemin ve kompakt 'Menü' başlığıyla modern bir görünüm sağlandı.",
-                    "Uygulama Hakkında Merkezi: Ayarlar yanındaki bilgi ikonundan Owner profiline, proje GitHub deposuna ve sosyal medya bağlantılarına tek dokunuşla erişim eklendi.",
-                    "Ana Ekran Sadeleştirmesi: Profil simgesindeki mavi çember ve hatalı sürüm kutusu kaldırıldı; duyurular ve sürüm notları ana ekrana taşındı."
+                    "Platin Owner Kartı & GitHub Avatarı: Uygulama Hakkında penceresine parıltılı platin çerçeve, uyumlu OWNER rozeti ve GitHub profil fotoğrafı eklendi.",
+                    "Sadeleştirilmiş İkonlar & Menü Çizgisi: Yan menü başlığı altına modern tema çentiği eklendi; alt ikonlar eşit boyuta orantılandı ve çerçeveler temizlendi.",
+                    "Temiz Ana Ekran & Giriş Animasyonu: Tekrarlayan eski güncelleme kutusu ve profil çevresindeki çember kaldırıldı; yumuşak kart giriş animasyonu eklendi."
                 )
                 notes.forEach { note ->
                     Row(
@@ -584,6 +573,21 @@ fun AnimatedUserName(
     name: String,
     style: TextStyle = MaterialTheme.typography.headlineSmall
 ) {
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        visible = true
+    }
+    val nameAlpha by animateFloatAsState(
+        targetValue = if (visible) 1f else 0f,
+        animationSpec = tween(durationMillis = 450, easing = FastOutSlowInEasing),
+        label = "name_entrance_alpha"
+    )
+    val nameOffset by animateFloatAsState(
+        targetValue = if (visible) 0f else 16f,
+        animationSpec = tween(durationMillis = 450, easing = FastOutSlowInEasing),
+        label = "name_entrance_offset"
+    )
+
     val transition = rememberInfiniteTransition(label = "user_name_shimmer")
     val shift by transition.animateFloat(
         initialValue = 0f,
@@ -603,6 +607,10 @@ fun AnimatedUserName(
     )
     Text(
         text = name,
+        modifier = Modifier.graphicsLayer {
+            alpha = nameAlpha
+            translationY = nameOffset
+        },
         style = style.copy(
             brush = brush,
             fontSize = 26.sp,

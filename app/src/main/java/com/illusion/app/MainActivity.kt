@@ -1,5 +1,5 @@
 package com.illusion.app
-import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.outlined.Info
 import com.illusion.app.ui.components.AboutAppDialog
 
 import android.os.Bundle
@@ -239,21 +239,81 @@ fun IllusionRootApp() {
                     ) {
                         // Marka Başlığı
                         Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
-                            Text(
-                    text = "Menü",
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.8.sp,
-                    color = Color(0xFFA8AEC4)
-                )
-                            Spacer(modifier = Modifier.height(6.dp))
-                            
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Menü",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 0.8.sp,
+                        color = Color(0xFFE2E6F3)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .width(52.dp)
+                            .height(2.5.dp)
+                            .clip(CircleShape)
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(
+                                        MaterialTheme.colorScheme.primary,
+                                        MaterialTheme.colorScheme.secondary
+                                    )
+                                )
+                            )
+                    )
+                }
                         }
 
-                        Spacer(modifier = Modifier.height(18.dp))
+                        
 
                         // Kompakt Kullanıcı Kimlik Kartı
-                        
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(tokens.cornerRadius * 0.75f))
+                                .background(Color.White.copy(alpha = 0.05f))
+                                .border(
+                                    width = 1.dp,
+                                    color = Color.White.copy(alpha = 0.08f),
+                                    shape = RoundedCornerShape(tokens.cornerRadius * 0.75f)
+                                )
+                                .clickable {
+                                    currentScreen = AppScreen.PROFILE
+                                    scope.launch { drawerState.close() }
+                                }
+                                .padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(38.dp)
+                                    .clip(CircleShape)
+                                    .background(tokens.primary.copy(alpha = 0.18f))
+                                    .border(1.dp, tokens.primary, CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = settings.userName.trim().firstOrNull()?.uppercase() ?: "I",
+                                    fontWeight = FontWeight.Bold,
+                                    color = tokens.primary
+                                )
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = settings.userName,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = Color.White,
+                                    maxLines = 1
+                                )
+                                Text(
+                                    text = settings.userTagline,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = Color(0xFF94A3B8),
+                                    maxLines = 1
+                                )
+                            }
+                        }
 
                         Spacer(modifier = Modifier.height(18.dp))
 
@@ -289,7 +349,7 @@ fun IllusionRootApp() {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Box(
                                     modifier = Modifier
-                                        .size(40.dp)
+                                        .size(36.dp)
                                         .clip(RoundedCornerShape(12.dp))
                                         .background(Color(0xFFF87171).copy(alpha = 0.10f))
                                         .border(
@@ -314,7 +374,7 @@ fun IllusionRootApp() {
 
                                 Box(
                                     modifier = Modifier
-                                        .size(40.dp)
+                                        .size(36.dp)
                                         .clip(RoundedCornerShape(12.dp))
                                         .background(
                                             if (currentScreen == AppScreen.SETTINGS)
@@ -338,26 +398,22 @@ fun IllusionRootApp() {
                                         imageVector = Icons.Rounded.Settings,
                                         contentDescription = "Ayarlar",
                                         tint = if (currentScreen == AppScreen.SETTINGS) tokens.primary else Color.White,
-                                        modifier = Modifier.size(19.dp)
+                                        modifier = Modifier.size(18.dp)
                                     )
                                 }
-                    IconButton(
-                        onClick = { showAboutDialog = true },
+                    Box(
                         modifier = Modifier
-                            .size(42.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFF0E0E15))
-                            .border(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
-                                shape = RoundedCornerShape(12.dp)
-                            )
+                            .size(36.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFF111118))
+                            .clickable { showAboutDialog = true },
+                        contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Info,
+                            imageVector = Icons.Outlined.Info,
                             contentDescription = "Uygulama Hakkında",
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp)
+                            tint = Color(0xFFD8DCEB),
+                            modifier = Modifier.size(18.dp)
                         )
                     }
                             }
