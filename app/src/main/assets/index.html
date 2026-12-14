@@ -333,7 +333,7 @@
       letter-spacing: 0.4px;
     }
 
-    /* Ana İçerik (Daha Ferah ve Kompakt) */
+    /* Ana İçerik */
     .container {
       position: relative;
       z-index: 1;
@@ -490,40 +490,74 @@
       border-color: var(--primary);
     }
 
-    .btn-primary {
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline {
       width: 100%;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
       padding: 11px;
       border: none;
-      border-radius: 10px;
       background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 75%, #0066ff));
       color: #05070c;
-      font-weight: 800;
       font-size: 0.88rem;
-      cursor: pointer;
     }
 
     .btn-secondary {
-      width: 100%;
       padding: 11px;
       border: none;
-      border-radius: 10px;
       background: linear-gradient(90deg, var(--secondary), color-mix(in srgb, var(--secondary) 75%, #8800ff));
       color: #fff;
-      font-weight: 800;
       font-size: 0.88rem;
-      cursor: pointer;
     }
 
     .btn-outline {
-      width: 100%;
       padding: 9.5px;
-      border-radius: 10px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--text-muted);
       font-weight: 700;
       font-size: 0.82rem;
-      cursor: pointer;
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active,
+    .btn-outline:active {
+      transform: scale(0.98);
+    }
+
+    /* Buton İçi Yükleniyor Animasyonu */
+    .btn-spinner {
+      width: 15px;
+      height: 15px;
+      border: 2.2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      display: none;
+      animation: btnSpin 0.68s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .is-loading .btn-spinner {
+      display: inline-block;
+    }
+
+    .is-loading {
+      opacity: 0.86;
+      pointer-events: none;
+    }
+
+    @keyframes btnSpin {
+      to { transform: rotate(360deg); }
     }
 
     .status-msg {
@@ -531,6 +565,7 @@
       margin-top: 8px;
       min-height: 16px;
       color: var(--primary);
+      line-height: 1.4;
     }
 
     .status-msg.error {
@@ -760,6 +795,15 @@
       background: linear-gradient(90deg, var(--primary), var(--secondary));
       transition: width 0.2s ease;
     }
+
+    .direct-dl-link {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--primary);
+      text-decoration: underline;
+      word-break: break-all;
+    }
   </style>
 </head>
 <body>
@@ -777,7 +821,7 @@
       </button>
       <div class="app-title">ILLUSION</div>
     </div>
-    <span class="version-badge" id="topVersionBadge">v1.0.4</span>
+    <span class="version-badge" id="topVersionBadge">v1.0.5</span>
   </header>
 
   <!-- Yan Menü -->
@@ -789,7 +833,7 @@
           <div class="avatar-circle" id="drawerAvatar">IL</div>
           <div>
             <div class="drawer-username" id="drawerUsername">Misafir Kullanıcı</div>
-            <div class="drawer-sub" id="drawerSubtitle">Çevrimdışı • v1.0.4</div>
+            <div class="drawer-sub" id="drawerSubtitle">Çevrimdışı • v1.0.5</div>
           </div>
         </div>
       </div>
@@ -827,7 +871,7 @@
         </svg>
       </button>
 
-      <span class="footer-ver-label" id="drawerFooterVer">v1.0.4</span>
+      <span class="footer-ver-label" id="drawerFooterVer">v1.0.5</span>
 
       <button class="footer-icon-btn settings-btn" id="openSettingsBtn" aria-label="Ayarlar" title="Ayarlar ve Tema">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -882,19 +926,19 @@
           <span class="version-badge">Aktif</span>
         </div>
         <p class="muted-info">
-          Ferah arayüz, özelleştirilebilir animasyonlu tema stüdyosu ve otomatik güncelleme altyapısı hazır.
+          Ferah arayüz, özelleştirilebilir animasyonlu tema stüdyosu ve uygulama içi APK güncelleme altyapısı hazır.
         </p>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="notesCardTitle">Güncelleme Notları • v1.0.4</h3>
+          <h3 class="card-title" id="notesCardTitle">Güncelleme Notları • v1.0.5</h3>
           <span class="tag-secondary" id="notesTag">Yeni</span>
         </div>
         <ul class="notes-list" id="dynamicUpdateNotes">
-          <li><strong>Yenilenen Yan Menü:</strong> Ana Sayfa ve Profilim öğelerine ikonlar eklendi; alt kısım solda güncelleme ve sağda ayarlar simgesiyle sadeleştirildi.</li>
-          <li><strong>Tema & Animasyon Stüdyosu:</strong> Ayarlar bölümüne 6 hazır tema, özel renk seçici ve 4 farklı animasyonlu arka plan şekli eklendi.</li>
-          <li><strong>Daha Ferah Arayüz & Çentik Uyumu:</strong> Ekran ölçeği küçültülerek ferahlaştırıldı; üst çentik alanı aktif tema rengiyle uyumlu hale getirildi.</li>
+          <li><strong>Güncelleme İndirme Onarımı:</strong> Yeni sürümü indir ve kur akışı Android DownloadManager ve çoklu yedekleme ile düzeltildi.</li>
+          <li><strong>Yükleniyor Animasyonu:</strong> Güncelleme denetleme ve indir-kur butonlarının yanına dönen yükleniyor simgesi eklendi.</li>
+          <li><strong>Tema Stüdyosu & Ferah Arayüz:</strong> 6 hazır tema, özel renk seçici, 4 animasyonlu arka plan şekli ve çentik uyumu korundu.</li>
         </ul>
       </div>
     </section>
@@ -1050,7 +1094,7 @@
     <div class="modal">
       <div class="card-header">
         <h3 class="card-title">Uygulama Güncellemeleri</h3>
-        <span class="version-badge" id="modalCurrentVer">Mevcut: v1.0.4</span>
+        <span class="version-badge" id="modalCurrentVer">Mevcut: v1.0.5</span>
       </div>
       <p class="muted-info" id="updateModalDesc">
         Resmi Illusion deposundan en son yayınlanan APK sürümü otomatik kontrol ediliyor.
@@ -1059,16 +1103,23 @@
         <div class="progress-bar" id="updateProgressBar"></div>
       </div>
       <div class="status-msg" id="updateModalStatus"></div>
+      <a class="direct-dl-link" id="directApkFallbackLink" href="#" target="_blank" rel="noopener">İndirme başlamadıysa buraya dokunun</a>
       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
-        <button class="btn-primary" id="checkUpdateActionBtn">Güncellemeleri Denetle</button>
-        <button class="btn-secondary" id="installUpdateActionBtn" style="display: none;">Yeni Sürümü İndir ve Kur</button>
+        <button class="btn-primary" id="checkUpdateActionBtn">
+          <span class="btn-spinner"></span>
+          <span id="checkUpdateBtnText">Güncellemeleri Denetle</span>
+        </button>
+        <button class="btn-secondary" id="installUpdateActionBtn" style="display: none;">
+          <span class="btn-spinner"></span>
+          <span id="installUpdateBtnText">Yeni Sürümü İndir ve Kur</span>
+        </button>
         <button class="btn-outline" id="closeUpdateModalBtn">Kapat</button>
       </div>
     </div>
   </div>
 
   <script>
-    const APP_VERSION = "1.0.4";
+    const APP_VERSION = "1.0.5";
     const GITHUB_REPO = "kem4lunsay/illusion";
     const STORAGE_KEYS = {
       USERS: "illusion_users",
@@ -1105,6 +1156,7 @@
     let authMode = "login";
     let latestReleaseApkUrl = "";
     let latestReleaseTag = "";
+    let installFallbackTimer = null;
 
     function loadTheme() {
       try {
@@ -1144,18 +1196,16 @@
       root.style.setProperty("--ui-scale", theme.uiScale);
       root.style.setProperty("--radius", theme.radius);
 
-      // Çentik (Notch) ve durum çubuğu rengini tema ile eşitle
       const metaTheme = document.getElementById("metaThemeColor");
       if (metaTheme) metaTheme.setAttribute("content", theme.bgMain);
       if (window.AndroidBridge && typeof window.AndroidBridge.setStatusBarColor === "function") {
-        window.AndroidBridge.setStatusBarColor(theme.bgMain);
+        try { window.AndroidBridge.setStatusBarColor(theme.bgMain); } catch {}
       }
 
       syncThemeControlsUI();
       initParticles();
     }
 
-    // Tema Kontrollerini Oluştur ve Senkronize Et
     const presetGrid = document.getElementById("themePresetGrid");
     THEME_PRESETS.forEach(p => {
       const btn = document.createElement("button");
@@ -1542,12 +1592,26 @@
 
     document.getElementById("logoutBtn").addEventListener("click", () => setSession(null));
 
-    // Güncelleme Modalı
+    // Güncelleme Modalı ve Yükleniyor Animasyonu Kontrolleri
     const updateModal = document.getElementById("updateModal");
     const updateModalStatus = document.getElementById("updateModalStatus");
     const updateProgressWrap = document.getElementById("updateProgressWrap");
     const updateProgressBar = document.getElementById("updateProgressBar");
+    const checkUpdateActionBtn = document.getElementById("checkUpdateActionBtn");
+    const checkUpdateBtnText = document.getElementById("checkUpdateBtnText");
     const installUpdateActionBtn = document.getElementById("installUpdateActionBtn");
+    const installUpdateBtnText = document.getElementById("installUpdateBtnText");
+    const directApkFallbackLink = document.getElementById("directApkFallbackLink");
+
+    function setCheckBtnLoading(loading) {
+      checkUpdateActionBtn.classList.toggle("is-loading", loading);
+      checkUpdateBtnText.textContent = loading ? "Denetleniyor..." : "Güncellemeleri Denetle";
+    }
+
+    function setInstallBtnLoading(loading, label) {
+      installUpdateActionBtn.classList.toggle("is-loading", loading);
+      installUpdateBtnText.textContent = label || (loading ? "İndiriliyor..." : "Yeni Sürümü İndir ve Kur");
+    }
 
     document.getElementById("openUpdateModalBtn").addEventListener("click", () => {
       toggleDrawer(false);
@@ -1560,43 +1624,74 @@
     });
 
     window.onUpdateProgress = function(percent) {
+      if (installFallbackTimer) {
+        clearTimeout(installFallbackTimer);
+        installFallbackTimer = null;
+      }
+      const safePct = Math.min(100, Math.max(0, Number(percent) || 0));
+      setInstallBtnLoading(true, "İndiriliyor %" + safePct + "...");
       updateProgressWrap.style.display = "block";
-      updateProgressBar.style.width = Math.min(100, Math.max(0, percent)) + "%";
+      updateProgressBar.style.width = safePct + "%";
       updateModalStatus.classList.remove("error");
-      updateModalStatus.textContent = "İndiriliyor: %" + percent;
+      updateModalStatus.textContent = "Yeni sürüm indiriliyor: %" + safePct;
+    };
+
+    window.onUpdateComplete = function() {
+      if (installFallbackTimer) {
+        clearTimeout(installFallbackTimer);
+        installFallbackTimer = null;
+      }
+      updateProgressWrap.style.display = "block";
+      updateProgressBar.style.width = "100%";
+      setInstallBtnLoading(false, "Kurulum Başlatıldı");
+      updateModalStatus.classList.remove("error");
+      updateModalStatus.textContent = "APK indirildi, Android kurulum ekranı açılıyor...";
     };
 
     window.onUpdateStatus = function(message, isError) {
+      if (isError) {
+        setInstallBtnLoading(false, "Tekrar Dene");
+      }
       updateModalStatus.classList.toggle("error", Boolean(isError));
       updateModalStatus.textContent = message;
     };
 
     async function checkGitHubRelease(silent = false) {
       if (!silent) {
+        setCheckBtnLoading(true);
         window.onUpdateStatus("Güncellemeler otomatik denetleniyor...", false);
         installUpdateActionBtn.style.display = "none";
+        directApkFallbackLink.style.display = "none";
       }
 
       if (window.AndroidBridge && typeof window.AndroidBridge.checkUpdate === "function") {
-        window.AndroidBridge.checkUpdate(GITHUB_REPO, APP_VERSION);
+        try { window.AndroidBridge.checkUpdate(GITHUB_REPO, APP_VERSION); } catch {}
       }
 
       try {
-        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`, {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest?t=${Date.now()}`, {
           headers: { "Accept": "application/vnd.github+json" }
         });
         if (!res.ok) throw new Error("Hata: " + res.status);
         const data = await res.json();
         const remoteVer = (data.tag_name || "").replace(/^v/i, "");
-        const apkAsset = (data.assets || []).find(a => a.name && a.name.endsWith(".apk"));
+        const apkAsset = (data.assets || []).find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
 
         if (remoteVer && remoteVer !== APP_VERSION) {
           latestReleaseTag = remoteVer;
           latestReleaseApkUrl = apkAsset ? apkAsset.browser_download_url : data.html_url;
           document.getElementById("drawerUpdateDot").classList.add("visible");
           document.getElementById("drawerFooterVer").textContent = "Yeni: v" + remoteVer;
-          window.onUpdateStatus("Yeni sürüm bulundu: v" + remoteVer, false);
-          installUpdateActionBtn.style.display = "block";
+
+          if (!apkAsset) {
+            window.onUpdateStatus("v" + remoteVer + " bulundu ancak APK dosyası henüz derleniyor (1-2 dk sonra tekrar deneyin).", false);
+          } else {
+            window.onUpdateStatus("Yeni sürüm bulundu: v" + remoteVer, false);
+          }
+
+          setInstallBtnLoading(false, "Yeni Sürümü İndir ve Kur");
+          installUpdateActionBtn.style.display = "inline-flex";
+          directApkFallbackLink.href = latestReleaseApkUrl;
 
           if (data.body) {
             document.getElementById("notesCardTitle").textContent = "Güncelleme Notları • v" + remoteVer;
@@ -1613,18 +1708,72 @@
         if (!silent) {
           window.onUpdateStatus("Kontrol başarısız: İnternet bağlantınızı kontrol edin.", true);
         }
+      } finally {
+        if (!silent) {
+          setCheckBtnLoading(false);
+        }
       }
     }
 
-    document.getElementById("checkUpdateActionBtn").addEventListener("click", () => checkGitHubRelease(false));
+    checkUpdateActionBtn.addEventListener("click", () => checkGitHubRelease(false));
 
     installUpdateActionBtn.addEventListener("click", () => {
       if (!latestReleaseApkUrl) return;
-      if (window.AndroidBridge && typeof window.AndroidBridge.downloadAndInstallUpdate === "function") {
-        window.onUpdateProgress(5);
-        window.AndroidBridge.downloadAndInstallUpdate(latestReleaseApkUrl, latestReleaseTag);
-      } else {
-        window.location.href = latestReleaseApkUrl;
+
+      // Buton yanında yükleniyor animasyonunu başlat
+      setInstallBtnLoading(true, "İndiriliyor...");
+      updateProgressWrap.style.display = "block";
+      updateProgressBar.style.width = "10%";
+      updateModalStatus.classList.remove("error");
+      updateModalStatus.textContent = "İndirme isteği başlatılıyor...";
+      directApkFallbackLink.href = latestReleaseApkUrl;
+
+      let handledByNative = false;
+      const bridge = window.AndroidBridge;
+
+      if (bridge) {
+        try {
+          if (typeof bridge.downloadAndInstallUpdate === "function") {
+            bridge.downloadAndInstallUpdate(latestReleaseApkUrl, latestReleaseTag);
+            handledByNative = true;
+          } else if (typeof bridge.installUpdate === "function") {
+            bridge.installUpdate(latestReleaseApkUrl, latestReleaseTag);
+            handledByNative = true;
+          } else if (typeof bridge.downloadApk === "function") {
+            bridge.downloadApk(latestReleaseApkUrl);
+            handledByNative = true;
+          } else if (typeof bridge.openExternalUrl === "function") {
+            bridge.openExternalUrl(latestReleaseApkUrl);
+            handledByNative = true;
+          }
+        } catch (err) {
+          handledByNative = false;
+        }
+      }
+
+      if (!handledByNative) {
+        // WebView standart indirme tetikleyicisi
+        const tempLink = document.createElement("a");
+        tempLink.href = latestReleaseApkUrl;
+        tempLink.setAttribute("download", `illusion-v${latestReleaseTag || "update"}.apk`);
+        tempLink.setAttribute("target", "_blank");
+        tempLink.rel = "noopener";
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+
+        try {
+          window.location.href = latestReleaseApkUrl;
+        } catch {}
+
+        // Eğer Android tarafında DownloadListener tanımlı değilse kullanıcıyı bilgilendir
+        installFallbackTimer = setTimeout(() => {
+          setInstallBtnLoading(false, "Tekrar İndir ve Kur");
+          updateProgressWrap.style.display = "none";
+          directApkFallbackLink.style.display = "inline-block";
+          updateModalStatus.classList.add("error");
+          updateModalStatus.textContent = "WebView otomatik indirmeyi engelledi. MainActivity.kt içine indirme köprüsü eklenmeli veya aşağıdaki bağlantıya dokunun.";
+        }, 3500);
       }
     });
 
