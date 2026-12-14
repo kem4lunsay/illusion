@@ -35,7 +35,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.var showAboutDialog by remember { mutableStateOf(false) }
+ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -221,7 +222,7 @@ fun IllusionRootApp() {
                             )
                         },
                     drawerShape = RectangleShape,
-                    drawerContainerColor = tokens.surface,
+                    drawerContainerColor = Color(0xFF050507),
                     drawerContentColor = Color.White
                 ) {
                     Column(

@@ -1,4 +1,8 @@
 package com.illusion.app.ui.screens
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.animation.core.*
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -216,13 +220,7 @@ fun HomeScreen(
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = userName.ifBlank { "Kullanıcı" },
-                    textAlign = TextAlign.Center,
-                    style = TextStyle(
-                        fontFamily = tokens.fontFamily,
-                        brush = Brush.horizontalGradient(
-                            colors = listOf(Color.White, tokens.primary.copy(alpha = 0.9f), Color.White)
+                AnimatedUserName(name = userName), Color.White)
                         ),
                         fontSize = (24 * tokens.uiScale).sp,
                         fontWeight = FontWeight.Bold,
@@ -371,4 +369,30 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
     }
+}
+
+
+@Composable
+fun AnimatedUserName(name: String, style: TextStyle = MaterialTheme.typography.headlineSmall) {
+    val transition = rememberInfiniteTransition(label = "user_name_shimmer")
+    val shift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 600f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 2800, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "shimmer_shift"
+    )
+    val primary = MaterialTheme.colorScheme.primary
+    val secondary = MaterialTheme.colorScheme.secondary
+    val brush = Brush.linearGradient(
+        colors = listOf(Color.White, primary, secondary, Color.White),
+        start = Offset(shift, 0f),
+        end = Offset(shift + 260f, 80f)
+    )
+    Text(
+        text = name,
+        style = style.copy(brush = brush, fontWeight = FontWeight.Bold)
+    )
 }
