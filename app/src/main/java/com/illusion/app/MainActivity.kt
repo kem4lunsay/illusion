@@ -28,7 +28,7 @@ class MainActivity : AppCompatActivity() {
     private var pendingApkFile: File? = null
 
     companion object {
-        private const val DEFAULT_GITHUB_REPO = ""
+        private const val DEFAULT_GITHUB_REPO = "kem4lunsay/illusion"
         private const val PREFS_NAME = "illusion_prefs"
         private const val KEY_GITHUB_REPO = "github_repo"
     }
@@ -166,7 +166,7 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 if (!isNewerVersion(tagName, currentVer)) {
-                    notifyWebUpdate("UP_TO_DATE", "Uygulama güncel (v$currentVer).")
+                    notifyWebUpdate("UP_TO_DATE", "Yeni sürüm yok. Uygulama güncel (v$currentVer).")
                     return@Thread
                 }
 
