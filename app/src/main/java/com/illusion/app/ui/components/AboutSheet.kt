@@ -396,14 +396,14 @@ private fun DiscordLogoCanvas(modifier: Modifier = Modifier) {
         val h = size.height
         val path = Path().apply {
             moveTo(w * 0.22f, h * 0.25f)
-            quadraticTo(w * 0.50f, h * 0.18f, w * 0.78f, h * 0.25f)
-            quadraticTo(w * 0.90f, h * 0.50f, w * 0.82f, h * 0.76f)
-            quadraticTo(w * 0.66f, h * 0.84f, w * 0.60f, h * 0.76f)
+            quadraticBezierTo(w * 0.50f, h * 0.18f, w * 0.78f, h * 0.25f)
+            quadraticBezierTo(w * 0.90f, h * 0.50f, w * 0.82f, h * 0.76f)
+            quadraticBezierTo(w * 0.66f, h * 0.84f, w * 0.60f, h * 0.76f)
             lineTo(w * 0.56f, h * 0.70f)
-            quadraticTo(w * 0.50f, h * 0.72f, w * 0.44f, h * 0.70f)
+            quadraticBezierTo(w * 0.50f, h * 0.72f, w * 0.44f, h * 0.70f)
             lineTo(w * 0.40f, h * 0.76f)
-            quadraticTo(w * 0.34f, h * 0.84f, w * 0.18f, h * 0.76f)
-            quadraticTo(w * 0.10f, h * 0.50f, w * 0.22f, h * 0.25f)
+            quadraticBezierTo(w * 0.34f, h * 0.84f, w * 0.18f, h * 0.76f)
+            quadraticBezierTo(w * 0.10f, h * 0.50f, w * 0.22f, h * 0.25f)
             close()
         }
         drawPath(path, color = Color(0xFF5865F2))
