@@ -1,0 +1,64 @@
+name: Build illusion APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Decode signing keystore
+        run: |
+          echo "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" | base64 -d > app/release.keystore
+
+      - name: Extract app version
+        id: ver
+        run: |
+          VERSION=$(grep 'versionName' app/build.gradle | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Build Signed Release APK
+        run: gradle assembleRelease --no-daemon
+
+      - name: Rename APK with version
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/illusion-v${{ steps.ver.outputs.version }}.apk"
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: illusion-v${{ steps.ver.outputs.version }}
+          path: dist/illusion-v${{ steps.ver.outputs.version }}.apk
+
+      - name: Publish GitHub Release for In-App Update
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v${{ steps.ver.outputs.version }}"
+          APK_FILE="dist/illusion-v${{ steps.ver.outputs.version }}.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_FILE" --clobber
+          else
+            gh release create "$TAG" "$APK_FILE" --title "illusion $TAG" --notes "Otomatik oluşturulan $TAG sürümü."
+          fi
