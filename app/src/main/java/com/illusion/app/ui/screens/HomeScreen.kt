@@ -220,13 +220,7 @@ fun HomeScreen(
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(2.dp))
-                AnimatedUserName(name = userName), Color.White)
-                        ),
-                        fontSize = (24 * tokens.uiScale).sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.6.sp
-                    )
-                )
+                AnimatedUserName(name = userName)
             }
         }
 
