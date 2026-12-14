@@ -1,7 +1,6 @@
 package com.illusion.app
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material.icons.rounded.Info
+import com.illusion.app.ui.components.AboutAppDialog
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
