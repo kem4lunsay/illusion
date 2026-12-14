@@ -1,158 +1,396 @@
 package com.illusion.app
 
-import android.annotation.SuppressLint
-import android.app.Activity
-import android.app.DownloadManager
-import android.content.Context
-import android.content.Intent
-import android.graphics.Color
-import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.os.Environment
-import android.os.Handler
-import android.os.Looper
-import android.provider.Settings
-import android.webkit.JavascriptInterface
-import android.webkit.WebChromeClient
-import android.webkit.WebResourceRequest
-import android.webkit.WebView
-import android.webkit.WebViewClient
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.illusion.app.data.PreferencesRepository
+import com.illusion.app.model.AppScreen
+import com.illusion.app.network.GitHubUpdateManager
+import com.illusion.app.ui.components.IllusionBackground
+import com.illusion.app.ui.screens.HomeScreen
+import com.illusion.app.ui.screens.ProfileScreen
+import com.illusion.app.ui.screens.SettingsScreen
+import com.illusion.app.ui.theme.IllusionTheme
+import com.illusion.app.ui.theme.LocalIllusionTokens
+import kotlinx.coroutines.launch
 
-class MainActivity : Activity() {
-    private lateinit var webView: WebView
-
-    @SuppressLint("SetJavaScriptEnabled")
+class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.parseColor("#08090d")
-
-        webView = WebView(this)
-        setContentView(webView)
-
-        webView.settings.apply {
-            javaScriptEnabled = true
-            domStorageEnabled = true
-            allowFileAccess = true
+        enableEdgeToEdge()
+        setContent {
+            IllusionRootApp()
         }
+    }
+}
 
-        webView.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
+@Composable
+fun IllusionRootApp() {
+    val context = LocalContext.current
+    val repo = remember { PreferencesRepository(context) }
+    val scope = rememberCoroutineScope()
 
-        webView.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
-                val url = request?.url?.toString() ?: return false
-                if (url.endsWith(".apk") || url.contains("/releases/")) {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                    return true
+    var settings by remember { mutableStateOf(repo.loadSettings()) }
+    var currentScreen by remember { mutableStateOf(AppScreen.HOME) }
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+
+    var latestRelease by remember { mutableStateOf(repo.loadCachedRelease()) }
+    var isCheckingUpdate by remember { mutableStateOf(false) }
+    var isDownloading by remember { mutableStateOf(false) }
+    var downloadProgress by remember { mutableFloatStateOf(0f) }
+    var updateStatusMessage by remember { mutableStateOf<String?>(null) }
+
+    val updateAvailable = remember(latestRelease) {
+        latestRelease?.let {
+            GitHubUpdateManager.isNewerVersion(it.tagName, BuildConfig.VERSION_NAME)
+        } ?: false
+    }
+
+    fun checkUpdates(isManual: Boolean) {
+        if (isCheckingUpdate) return
+        scope.launch {
+            isCheckingUpdate = true
+            if (isManual) updateStatusMessage = "GitHub Releases kontrol ediliyor..."
+            val result = GitHubUpdateManager.fetchLatestRelease()
+            result.onSuccess { release ->
+                latestRelease = release
+                repo.saveCachedRelease(release)
+                val hasNew = GitHubUpdateManager.isNewerVersion(release.tagName, BuildConfig.VERSION_NAME)
+                updateStatusMessage = if (hasNew) {
+                    "Yeni sürüm bulundu: ${release.tagName}"
+                } else if (isManual) {
+                    "Uygulama güncel (v${BuildConfig.VERSION_NAME})."
+                } else {
+                    null
                 }
-                return false
+            }.onFailure { err ->
+                if (isManual) {
+                    updateStatusMessage = "Kontrol başarısız: ${err.localizedMessage ?: "Bağlantı hatası"}"
+                }
             }
-        }
-
-        webView.setDownloadListener { url, _, _, _, _ ->
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-        }
-
-        webView.webChromeClient = WebChromeClient()
-        webView.loadUrl("file:///android_asset/index.html")
-    }
-
-    override fun onBackPressed() {
-        if (this::webView.isInitialized && webView.canGoBack()) {
-            webView.goBack()
-        } else {
-            super.onBackPressed()
+            isCheckingUpdate = false
         }
     }
 
-    inner class AndroidBridge {
-        @JavascriptInterface
-        fun setStatusBarColor(hexColor: String) {
-            runOnUiThread {
-                try {
-                    window.statusBarColor = Color.parseColor(hexColor)
-                } catch (_: Exception) {}
+    fun triggerDownloadAndInstall() {
+        val rel = latestRelease ?: return
+        val url = rel.apkDownloadUrl ?: run {
+            updateStatusMessage = "Bu sürümde indirilebilir APK dosyası bulunamadı."
+            return
+        }
+        if (isDownloading) return
+
+        scope.launch {
+            isDownloading = true
+            downloadProgress = 0f
+            updateStatusMessage = "APK indiriliyor..."
+            val dlResult = GitHubUpdateManager.downloadApk(
+                context = context,
+                downloadUrl = url,
+                fileName = rel.apkFileName ?: "illusion-${rel.tagName}.apk",
+                onProgress = { progress -> downloadProgress = progress }
+            )
+            isDownloading = false
+            dlResult.onSuccess { file ->
+                updateStatusMessage = "Kurulum ekranı açılıyor..."
+                val launched = GitHubUpdateManager.installApk(context, file)
+                if (!launched) {
+                    updateStatusMessage = "Lütfen bilinmeyen uygulama yükleme iznini verip tekrar dokunun."
+                }
+            }.onFailure { err ->
+                updateStatusMessage = "İndirme başarısız: ${err.localizedMessage ?: "Bilinmeyen hata"}"
             }
         }
+    }
 
-        @JavascriptInterface
-        fun downloadAndInstallUpdate(apkUrl: String, version: String) {
-            runOnUiThread {
-                try {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
-                        val permIntent = Intent(
-                            Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                            Uri.parse("package:$packageName")
+    LaunchedEffect(Unit) {
+        if (settings.autoCheckUpdates) {
+            checkUpdates(isManual = false)
+        }
+    }
+
+    BackHandler(enabled = drawerState.isOpen || currentScreen != AppScreen.HOME) {
+        when {
+            drawerState.isOpen -> scope.launch { drawerState.close() }
+            currentScreen != AppScreen.HOME -> currentScreen = AppScreen.HOME
+        }
+    }
+
+    IllusionTheme(settings = settings) {
+        val tokens = LocalIllusionTokens.current
+
+        ModalNavigationDrawer(
+            drawerState = drawerState,
+            drawerContent = {
+                ModalDrawerSheet(
+                    modifier = Modifier.width(285.dp),
+                    drawerContainerColor = tokens.surface,
+                    drawerContentColor = Color.White
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .statusBarsPadding()
+                            .navigationBarsPadding()
+                            .padding(horizontal = 16.dp, vertical = 20.dp)
+                    ) {
+                        Text(
+                            text = "ILLUSION",
+                            style = TextStyle(
+                                brush = Brush.horizontalGradient(
+                                    colors = listOf(Color.White, tokens.primary)
+                                ),
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight.Black,
+                                letterSpacing = 4.sp
+                            ),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                         )
-                        startActivity(permIntent)
-                        webView.evaluateJavascript(
-                            "window.onUpdateStatus('Bilinmeyen kaynaklardan kurulum izni verip tekrar dokunun.', true)",
-                            null
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        DrawerNavItem(
+                            icon = Icons.Rounded.Home,
+                            label = "Ana Sayfa",
+                            selected = currentScreen == AppScreen.HOME,
+                            onClick = {
+                                currentScreen = AppScreen.HOME
+                                scope.launch { drawerState.close() }
+                            }
                         )
-                        return@runOnUiThread
-                    }
 
-                    val fileName = "illusion-v$version.apk"
-                    val request = DownloadManager.Request(Uri.parse(apkUrl))
-                        .setTitle("Illusion v$version")
-                        .setDescription("Güncelleme indiriliyor...")
-                        .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                        .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
-                        .setMimeType("application/vnd.android.package-archive")
+                        Spacer(modifier = Modifier.height(8.dp))
 
-                    val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
-                    val downloadId = dm.enqueue(request)
-                    val handler = Handler(Looper.getMainLooper())
+                        DrawerNavItem(
+                            icon = Icons.Rounded.Person,
+                            label = "Profilim",
+                            selected = currentScreen == AppScreen.PROFILE,
+                            onClick = {
+                                currentScreen = AppScreen.PROFILE
+                                scope.launch { drawerState.close() }
+                            }
+                        )
 
-                    val checker = object : Runnable {
-                        override fun run() {
-                            val query = DownloadManager.Query().setFilterById(downloadId)
-                            val cursor = dm.query(query)
-                            if (cursor != null && cursor.moveToFirst()) {
-                                val statusIdx = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
-                                val downIdx = cursor.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
-                                val totalIdx = cursor.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
-                                val status = cursor.getInt(statusIdx)
-                                val downloaded = cursor.getLong(downIdx)
-                                val total = cursor.getLong(totalIdx)
-                                cursor.close()
+                        Spacer(modifier = Modifier.weight(1f))
+                        HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
+                        Spacer(modifier = Modifier.height(10.dp))
 
-                                if (total > 0) {
-                                    val pct = ((downloaded * 100L) / total).toInt()
-                                    webView.evaluateJavascript("window.onUpdateProgress($pct)", null)
-                                }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 8.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "v${BuildConfig.VERSION_NAME}",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color(0xFF94A3B8)
+                            )
 
-                                when (status) {
-                                    DownloadManager.STATUS_SUCCESSFUL -> {
-                                        webView.evaluateJavascript("window.onUpdateComplete()", null)
-                                        val apkUri = dm.getUriForDownloadedFile(downloadId)
-                                        if (apkUri != null) {
-                                            val installIntent = Intent(Intent.ACTION_VIEW).apply {
-                                                setDataAndType(apkUri, "application/vnd.android.package-archive")
-                                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                            }
-                                            startActivity(installIntent)
-                                        }
-                                    }
-                                    DownloadManager.STATUS_FAILED -> {
-                                        webView.evaluateJavascript(
-                                            "window.onUpdateStatus('İndirme başarısız oldu.', true)",
-                                            null
-                                        )
-                                    }
-                                    else -> handler.postDelayed(this, 350)
-                                }
-                            } else {
-                                cursor?.close()
-                                handler.postDelayed(this, 350)
+                            Box(
+                                modifier = Modifier
+                                    .size(42.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(
+                                        if (currentScreen == AppScreen.SETTINGS)
+                                            tokens.primary.copy(alpha = 0.20f)
+                                        else Color.White.copy(alpha = 0.06f)
+                                    )
+                                    .border(
+                                        width = 1.dp,
+                                        color = if (currentScreen == AppScreen.SETTINGS)
+                                            tokens.primary
+                                        else Color.White.copy(alpha = 0.10f),
+                                        shape = RoundedCornerShape(12.dp)
+                                    )
+                                    .clickable {
+                                        currentScreen = AppScreen.SETTINGS
+                                        scope.launch { drawerState.close() }
+                                    },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Settings,
+                                    contentDescription = "Ayarlar",
+                                    tint = if (currentScreen == AppScreen.SETTINGS) tokens.primary else Color.White,
+                                    modifier = Modifier.size(20.dp)
+                                )
                             }
                         }
                     }
-                    handler.post(checker)
-                } catch (e: Exception) {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl)))
+                }
+            }
+        ) {
+            IllusionBackground {
+                Scaffold(
+                    containerColor = Color.Transparent,
+                    topBar = {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .statusBarsPadding()
+                                .padding(horizontal = 12.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            IconButton(
+                                onClick = { scope.launch { drawerState.open() } }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Menu,
+                                    contentDescription = "Menü",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(26.dp)
+                                )
+                            }
+                        }
+                    }
+                ) { innerPadding ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                    ) {
+                        when (currentScreen) {
+                            AppScreen.HOME -> HomeScreen(
+                                userName = settings.userName,
+                                latestRelease = latestRelease,
+                                isCheckingUpdate = isCheckingUpdate,
+                                updateAvailable = updateAvailable,
+                                isDownloading = isDownloading,
+                                downloadProgress = downloadProgress,
+                                updateStatusMessage = updateStatusMessage,
+                                onRefreshRelease = { checkUpdates(isManual = true) },
+                                onInstallUpdate = { triggerDownloadAndInstall() }
+                            )
+
+                            AppScreen.PROFILE -> ProfileScreen(
+                                settings = settings,
+                                onSaveProfile = { newName, newTagline ->
+                                    val updated = settings.copy(
+                                        userName = newName,
+                                        userTagline = newTagline
+                                    )
+                                    settings = updated
+                                    repo.saveSettings(updated)
+                                }
+                            )
+
+                            AppScreen.SETTINGS -> SettingsScreen(
+                                settings = settings,
+                                onUpdateSettings = { updated ->
+                                    settings = updated
+                                    repo.saveSettings(updated)
+                                },
+                                latestRelease = latestRelease,
+                                isCheckingUpdate = isCheckingUpdate,
+                                updateAvailable = updateAvailable,
+                                isDownloading = isDownloading,
+                                downloadProgress = downloadProgress,
+                                updateStatusMessage = updateStatusMessage,
+                                onManualCheckUpdate = { checkUpdates(isManual = true) },
+                                onInstallUpdate = { triggerDownloadAndInstall() }
+                            )
+                        }
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DrawerNavItem(
+    icon: ImageVector,
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val tokens = LocalIllusionTokens.current
+    val shape = RoundedCornerShape(tokens.cornerRadius * 0.7f)
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(
+                if (selected) tokens.primary.copy(alpha = 0.16f)
+                else Color.Transparent
+            )
+            .border(
+                width = 1.dp,
+                color = if (selected) tokens.primary.copy(alpha = 0.5f) else Color.Transparent,
+                shape = shape
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = if (selected) tokens.primary else Color(0xFF94A3B8),
+            modifier = Modifier.size(21.dp)
+        )
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleMedium,
+            color = if (selected) Color.White else Color(0xFFCBD5E1)
+        )
     }
 }
