@@ -1,5 +1,6 @@
 package com.illusion.app.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,6 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Palette
@@ -56,6 +58,7 @@ import com.illusion.app.BuildConfig
 import com.illusion.app.model.AppSettingsState
 import com.illusion.app.model.BgEffectType
 import com.illusion.app.model.BuiltInPresets
+import com.illusion.app.model.ParticleStyle
 import com.illusion.app.model.ReleaseInfo
 import com.illusion.app.ui.components.IllusionCard
 import com.illusion.app.ui.theme.LocalIllusionTokens
@@ -103,6 +106,9 @@ fun SettingsScreen(
             color = Color.White
         )
 
+        // ============================================================
+        // KATEGORİ 1: KİŞİSELLEŞTİRME VE UYGULAMA TEMASI
+        // ============================================================
         IllusionCard(accentHighlight = true) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -364,7 +370,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = "Arka Plan Efekti",
+                text = "Arka Plan Gradyanı",
                 style = MaterialTheme.typography.titleMedium,
                 color = Color.White
             )
@@ -401,8 +407,96 @@ fun SettingsScreen(
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Animasyonlu Arka Plan Partikülleri Kontrolü
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.AutoAwesome,
+                    contentDescription = null,
+                    tint = tokens.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(
+                    text = "Animasyonlu Arka Plan Partikülleri",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White
+                )
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                ParticleStyle.entries.chunked(2).forEach { rowStyles ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        rowStyles.forEach { pStyle ->
+                            val selected = settings.particleStyle == pStyle
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(tokens.cornerRadius * 0.6f))
+                                    .background(
+                                        if (selected) tokens.primary.copy(alpha = 0.18f)
+                                        else Color.White.copy(alpha = 0.05f)
+                                    )
+                                    .border(
+                                        width = 1.dp,
+                                        color = if (selected) tokens.primary else Color.White.copy(alpha = 0.12f),
+                                        shape = RoundedCornerShape(tokens.cornerRadius * 0.6f)
+                                    )
+                                    .clickable { onUpdateSettings(settings.copy(particleStyle = pStyle)) }
+                                    .padding(vertical = 10.dp, horizontal = 8.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = pStyle.label,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (selected) tokens.primary else Color(0xFFCBD5E1),
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (settings.particleStyle != ParticleStyle.NONE) {
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text("Partikül Yoğunluğu", style = MaterialTheme.typography.bodyMedium, color = Color(0xFFCBD5E1))
+                    Text(
+                        text = "%${(settings.particleDensity * 100).roundToInt()}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = tokens.primary
+                    )
+                }
+                Slider(
+                    value = settings.particleDensity,
+                    onValueChange = { onUpdateSettings(settings.copy(particleDensity = it)) },
+                    valueRange = 0.4f..1.8f,
+                    colors = SliderDefaults.colors(
+                        thumbColor = tokens.primary,
+                        activeTrackColor = tokens.primary,
+                        inactiveTrackColor = Color.White.copy(alpha = 0.15f)
+                    )
+                )
+            }
         }
 
+        // ============================================================
+        // KATEGORİ 2: SİSTEM VE GÜNCELLEMELER
+        // ============================================================
         IllusionCard {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -493,7 +587,7 @@ fun SettingsScreen(
                     enabled = !isCheckingUpdate,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(tokens.cornerRadius * 0.7f),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, tokens.primary)
+                    border = BorderStroke(1.dp, tokens.primary)
                 ) {
                     if (isCheckingUpdate) {
                         CircularProgressIndicator(

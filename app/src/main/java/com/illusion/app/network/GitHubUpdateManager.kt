@@ -53,7 +53,7 @@ object GitHubUpdateManager {
                     val fileName = asset.optString("name", "")
                     if (fileName.endsWith(".apk", ignoreCase = true)) {
                         apkUrl = asset.optString("browser_download_url", "").ifBlank { null }
-                        apkName = fileName
+                        apkName = fileName.ifBlank { null }
                         break
                     }
                 }

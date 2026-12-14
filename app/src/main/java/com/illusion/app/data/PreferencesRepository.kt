@@ -3,17 +3,157 @@ package com.illusion.app.data
 import android.content.Context
 import com.illusion.app.model.AppSettingsState
 import com.illusion.app.model.BgEffectType
+import com.illusion.app.model.ParticleStyle
 import com.illusion.app.model.ReleaseInfo
+import com.illusion.app.model.UserAccount
+import org.json.JSONArray
+import org.json.JSONObject
+import java.security.MessageDigest
 
 class PreferencesRepository(context: Context) {
     private val prefs = context.getSharedPreferences("illusion_native_prefs", Context.MODE_PRIVATE)
 
+    // =========================================================================
+    // KULLANICI KAYIT / GİRİŞ / KALICI OTURUM YÖNETİMİ
+    // =========================================================================
+    private fun hashPassword(raw: String): String {
+        val bytes = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
+        return bytes.joinToString("") { "%02x".format(it) }
+    }
+
+    private fun loadAllAccounts(): MutableList<UserAccount> {
+        val raw = prefs.getString("registered_accounts_json", "[]") ?: "[]"
+        val list = mutableListOf<UserAccount>()
+        runCatching {
+            val arr = JSONArray(raw)
+            for (i in 0 until arr.length()) {
+                val obj = arr.getJSONObject(i)
+                list.add(
+                    UserAccount(
+                        username = obj.getString("username"),
+                        passwordHash = obj.getString("passwordHash"),
+                        tagline = obj.optString("tagline", "Illusion Yerel Çalışma Alanı"),
+                        createdAt = obj.optLong("createdAt", System.currentTimeMillis())
+                    )
+                )
+            }
+        }
+        return list
+    }
+
+    private fun saveAllAccounts(accounts: List<UserAccount>) {
+        val arr = JSONArray()
+        accounts.forEach { acc ->
+            arr.put(
+                JSONObject().apply {
+                    put("username", acc.username)
+                    put("passwordHash", acc.passwordHash)
+                    put("tagline", acc.tagline)
+                    put("createdAt", acc.createdAt)
+                }
+            )
+        }
+        prefs.edit().putString("registered_accounts_json", arr.toString()).apply()
+    }
+
+    fun getActiveSessionUser(): UserAccount? {
+        val activeUsername = prefs.getString("active_session_username", null) ?: return null
+        return loadAllAccounts().find { it.username.equals(activeUsername, ignoreCase = true) }
+    }
+
+    fun registerAccount(username: String, password: String): Result<UserAccount> {
+        val cleanName = username.trim()
+        if (cleanName.length < 3) {
+            return Result.failure(IllegalArgumentException("Kullanıcı adı en az 3 karakter olmalıdır."))
+        }
+        if (password.length < 4) {
+            return Result.failure(IllegalArgumentException("Şifre en az 4 karakter olmalıdır."))
+        }
+
+        val accounts = loadAllAccounts()
+        if (accounts.any { it.username.equals(cleanName, ignoreCase = true) }) {
+            return Result.failure(IllegalStateException("Bu kullanıcı adı zaten kayıtlı."))
+        }
+
+        val newAccount = UserAccount(
+            username = cleanName,
+            passwordHash = hashPassword(password)
+        )
+        accounts.add(newAccount)
+        saveAllAccounts(accounts)
+
+        prefs.edit()
+            .putString("active_session_username", newAccount.username)
+            .putString("user_name", newAccount.username)
+            .putString("user_tagline", newAccount.tagline)
+            .apply()
+
+        return Result.success(newAccount)
+    }
+
+    fun loginAccount(username: String, password: String): Result<UserAccount> {
+        val cleanName = username.trim()
+        if (cleanName.isBlank() || password.isBlank()) {
+            return Result.failure(IllegalArgumentException("Kullanıcı adı ve şifre boş bırakılamaz."))
+        }
+
+        val accounts = loadAllAccounts()
+        val found = accounts.find { it.username.equals(cleanName, ignoreCase = true) }
+            ?: return Result.failure(IllegalStateException("Kayıtlı kullanıcı bulunamadı."))
+
+        if (found.passwordHash != hashPassword(password)) {
+            return Result.failure(IllegalStateException("Şifre hatalı."))
+        }
+
+        prefs.edit()
+            .putString("active_session_username", found.username)
+            .putString("user_name", found.username)
+            .putString("user_tagline", found.tagline)
+            .apply()
+
+        return Result.success(found)
+    }
+
+    fun updateActiveAccountProfile(newDisplayName: String, newTagline: String) {
+        val currentSession = prefs.getString("active_session_username", null)
+        val cleanName = newDisplayName.trim().ifBlank { "Kullanıcı" }
+        val cleanTagline = newTagline.trim().ifBlank { "Illusion Yerel Çalışma Alanı" }
+
+        if (currentSession != null) {
+            val accounts = loadAllAccounts()
+            val idx = accounts.indexOfFirst { it.username.equals(currentSession, ignoreCase = true) }
+            if (idx >= 0) {
+                accounts[idx] = accounts[idx].copy(username = cleanName, tagline = cleanTagline)
+                saveAllAccounts(accounts)
+                prefs.edit().putString("active_session_username", cleanName).apply()
+            }
+        }
+
+        prefs.edit()
+            .putString("user_name", cleanName)
+            .putString("user_tagline", cleanTagline)
+            .apply()
+    }
+
+    fun logoutSession() {
+        prefs.edit().remove("active_session_username").apply()
+    }
+
+    // =========================================================================
+    // TEMA & AYARLAR YÖNETİMİ
+    // =========================================================================
     fun loadSettings(): AppSettingsState {
         val effectName = prefs.getString("bg_effect", BgEffectType.RADIAL_GLOW.name) ?: BgEffectType.RADIAL_GLOW.name
         val effect = runCatching { BgEffectType.valueOf(effectName) }.getOrDefault(BgEffectType.RADIAL_GLOW)
+
+        val pStyleName = prefs.getString("particle_style", ParticleStyle.FLOATING_ORBS.name) ?: ParticleStyle.FLOATING_ORBS.name
+        val pStyle = runCatching { ParticleStyle.valueOf(pStyleName) }.getOrDefault(ParticleStyle.FLOATING_ORBS)
+
+        val session = getActiveSessionUser()
+
         return AppSettingsState(
-            userName = prefs.getString("user_name", "Kullanıcı") ?: "Kullanıcı",
-            userTagline = prefs.getString("user_tagline", "Illusion Yerel Çalışma Alanı") ?: "Illusion Yerel Çalışma Alanı",
+            userName = session?.username ?: (prefs.getString("user_name", "Kullanıcı") ?: "Kullanıcı"),
+            userTagline = session?.tagline ?: (prefs.getString("user_tagline", "Illusion Yerel Çalışma Alanı") ?: "Illusion Yerel Çalışma Alanı"),
             presetId = prefs.getString("preset_id", "black_cyan") ?: "black_cyan",
             useCustomColors = prefs.getBoolean("use_custom_colors", false),
             customPrimaryHex = prefs.getLong("custom_primary", 0xFF00D8EB),
@@ -23,6 +163,8 @@ class PreferencesRepository(context: Context) {
             uiScale = prefs.getFloat("ui_scale", 1.0f),
             cornerRadius = prefs.getFloat("corner_radius", 18f),
             bgEffect = effect,
+            particleStyle = pStyle,
+            particleDensity = prefs.getFloat("particle_density", 1.0f),
             autoCheckUpdates = prefs.getBoolean("auto_check_updates", true)
         )
     }
@@ -40,6 +182,8 @@ class PreferencesRepository(context: Context) {
             .putFloat("ui_scale", s.uiScale)
             .putFloat("corner_radius", s.cornerRadius)
             .putString("bg_effect", s.bgEffect.name)
+            .putString("particle_style", s.particleStyle.name)
+            .putFloat("particle_density", s.particleDensity)
             .putBoolean("auto_check_updates", s.autoCheckUpdates)
             .apply()
     }

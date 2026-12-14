@@ -12,6 +12,20 @@ enum class BgEffectType(val label: String) {
     PURE_DARK("Saf Karanlık")
 }
 
+enum class ParticleStyle(val label: String) {
+    NONE("Kapalı"),
+    FLOATING_ORBS("Yüzen Küreler"),
+    STARFIELD("Yıldız Tozu"),
+    CONSTELLATION("Ağ Bağlantısı")
+}
+
+data class UserAccount(
+    val username: String,
+    val passwordHash: String,
+    val tagline: String = "Illusion Yerel Çalışma Alanı",
+    val createdAt: Long = System.currentTimeMillis()
+)
+
 data class ThemePreset(
     val id: String,
     val name: String,
@@ -84,6 +98,8 @@ data class AppSettingsState(
     val uiScale: Float = 1.0f,
     val cornerRadius: Float = 18f,
     val bgEffect: BgEffectType = BgEffectType.RADIAL_GLOW,
+    val particleStyle: ParticleStyle = ParticleStyle.FLOATING_ORBS,
+    val particleDensity: Float = 1.0f,
     val autoCheckUpdates: Boolean = true
 ) {
     val activePreset: ThemePreset

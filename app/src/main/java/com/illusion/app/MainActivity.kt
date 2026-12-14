@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Person
@@ -61,6 +62,7 @@ import com.illusion.app.data.PreferencesRepository
 import com.illusion.app.model.AppScreen
 import com.illusion.app.network.GitHubUpdateManager
 import com.illusion.app.ui.components.IllusionBackground
+import com.illusion.app.ui.screens.AuthScreen
 import com.illusion.app.ui.screens.HomeScreen
 import com.illusion.app.ui.screens.ProfileScreen
 import com.illusion.app.ui.screens.SettingsScreen
@@ -84,6 +86,7 @@ fun IllusionRootApp() {
     val repo = remember { PreferencesRepository(context) }
     val scope = rememberCoroutineScope()
 
+    var activeAccount by remember { mutableStateOf(repo.getActiveSessionUser()) }
     var settings by remember { mutableStateOf(repo.loadSettings()) }
     var currentScreen by remember { mutableStateOf(AppScreen.HOME) }
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -157,21 +160,38 @@ fun IllusionRootApp() {
         }
     }
 
-    LaunchedEffect(Unit) {
-        if (settings.autoCheckUpdates) {
+    LaunchedEffect(activeAccount) {
+        if (activeAccount != null && settings.autoCheckUpdates) {
             checkUpdates(isManual = false)
-        }
-    }
-
-    BackHandler(enabled = drawerState.isOpen || currentScreen != AppScreen.HOME) {
-        when {
-            drawerState.isOpen -> scope.launch { drawerState.close() }
-            currentScreen != AppScreen.HOME -> currentScreen = AppScreen.HOME
         }
     }
 
     IllusionTheme(settings = settings) {
         val tokens = LocalIllusionTokens.current
+
+        // Oturum açık değilse Kayıt Ol / Giriş Yap ekranını göster
+        if (activeAccount == null) {
+            AuthScreen(
+                onLogin = { user, pass -> repo.loginAccount(user, pass) },
+                onRegister = { user, pass -> repo.registerAccount(user, pass) },
+                onAuthenticated = { account ->
+                    activeAccount = account
+                    settings = settings.copy(
+                        userName = account.username,
+                        userTagline = account.tagline
+                    )
+                    currentScreen = AppScreen.HOME
+                }
+            )
+            return@IllusionTheme
+        }
+
+        BackHandler(enabled = drawerState.isOpen || currentScreen != AppScreen.HOME) {
+            when {
+                drawerState.isOpen -> scope.launch { drawerState.close() }
+                currentScreen != AppScreen.HOME -> currentScreen = AppScreen.HOME
+            }
+        }
 
         ModalNavigationDrawer(
             drawerState = drawerState,
@@ -203,6 +223,7 @@ fun IllusionRootApp() {
 
                         Spacer(modifier = Modifier.height(16.dp))
 
+                        // Sadece Ana Sayfa ve Profilim sekmeleri
                         DrawerNavItem(
                             icon = Icons.Rounded.Home,
                             label = "Ana Sayfa",
@@ -229,10 +250,11 @@ fun IllusionRootApp() {
                         HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
                         Spacer(modifier = Modifier.height(10.dp))
 
+                        // Alt bar: Sürüm + Çıkış ikonu + Ayarlar dişli ikonu
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 8.dp),
+                                .padding(horizontal = 6.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -242,34 +264,61 @@ fun IllusionRootApp() {
                                 color = Color(0xFF94A3B8)
                             )
 
-                            Box(
-                                modifier = Modifier
-                                    .size(42.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(
-                                        if (currentScreen == AppScreen.SETTINGS)
-                                            tokens.primary.copy(alpha = 0.20f)
-                                        else Color.White.copy(alpha = 0.06f)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(42.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(Color(0xFFF87171).copy(alpha = 0.10f))
+                                        .border(
+                                            width = 1.dp,
+                                            color = Color(0xFFF87171).copy(alpha = 0.35f),
+                                            shape = RoundedCornerShape(12.dp)
+                                        )
+                                        .clickable {
+                                            scope.launch { drawerState.close() }
+                                            repo.logoutSession()
+                                            activeAccount = null
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.Logout,
+                                        contentDescription = "Çıkış Yap",
+                                        tint = Color(0xFFF87171),
+                                        modifier = Modifier.size(19.dp)
                                     )
-                                    .border(
-                                        width = 1.dp,
-                                        color = if (currentScreen == AppScreen.SETTINGS)
-                                            tokens.primary
-                                        else Color.White.copy(alpha = 0.10f),
-                                        shape = RoundedCornerShape(12.dp)
+                                }
+
+                                Box(
+                                    modifier = Modifier
+                                        .size(42.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(
+                                            if (currentScreen == AppScreen.SETTINGS)
+                                                tokens.primary.copy(alpha = 0.20f)
+                                            else Color.White.copy(alpha = 0.06f)
+                                        )
+                                        .border(
+                                            width = 1.dp,
+                                            color = if (currentScreen == AppScreen.SETTINGS)
+                                                tokens.primary
+                                            else Color.White.copy(alpha = 0.10f),
+                                            shape = RoundedCornerShape(12.dp)
+                                        )
+                                        .clickable {
+                                            currentScreen = AppScreen.SETTINGS
+                                            scope.launch { drawerState.close() }
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Settings,
+                                        contentDescription = "Ayarlar",
+                                        tint = if (currentScreen == AppScreen.SETTINGS) tokens.primary else Color.White,
+                                        modifier = Modifier.size(20.dp)
                                     )
-                                    .clickable {
-                                        currentScreen = AppScreen.SETTINGS
-                                        scope.launch { drawerState.close() }
-                                    },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Settings,
-                                    contentDescription = "Ayarlar",
-                                    tint = if (currentScreen == AppScreen.SETTINGS) tokens.primary else Color.White,
-                                    modifier = Modifier.size(20.dp)
-                                )
+                                }
                             }
                         }
                     }
@@ -321,12 +370,17 @@ fun IllusionRootApp() {
                             AppScreen.PROFILE -> ProfileScreen(
                                 settings = settings,
                                 onSaveProfile = { newName, newTagline ->
+                                    repo.updateActiveAccountProfile(newName, newTagline)
                                     val updated = settings.copy(
                                         userName = newName,
                                         userTagline = newTagline
                                     )
                                     settings = updated
                                     repo.saveSettings(updated)
+                                },
+                                onLogout = {
+                                    repo.logoutSession()
+                                    activeAccount = null
                                 }
                             )
 

@@ -1,6 +1,17 @@
 package com.illusion.app.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -27,12 +38,22 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.illusion.app.BuildConfig
@@ -54,36 +75,126 @@ fun HomeScreen(
 ) {
     val tokens = LocalIllusionTokens.current
     val scrollState = rememberScrollState()
+    var visible by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        visible = true
+    }
+
+    val heroTransition = rememberInfiniteTransition(label = "hero_illusion_anim")
+    val shimmerX by heroTransition.animateFloat(
+        initialValue = -180f,
+        targetValue = 760f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 3400, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "hero_shimmer"
+    )
+    val glowPulse by heroTransition.animateFloat(
+        initialValue = 0.35f,
+        targetValue = 0.85f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 2200, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "hero_glow"
+    )
+    val breatheScale by heroTransition.animateFloat(
+        initialValue = 0.985f,
+        targetValue = 1.015f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 2600, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "hero_scale"
+    )
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
             .padding(horizontal = 20.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Column(modifier = Modifier.padding(top = 4.dp, bottom = 4.dp)) {
-            Text(
-                text = "ILLUSION",
-                style = TextStyle(
-                    brush = Brush.horizontalGradient(
-                        colors = listOf(Color.White, tokens.primary)
-                    ),
-                    fontSize = (34 * tokens.uiScale).sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 6.sp
+        // Ortalı, Animasyonlu ve Modern ILLUSION Başlığı
+        AnimatedVisibility(
+            visible = visible,
+            enter = fadeIn(tween(650)) + slideInVertically(tween(650)) { -28 }
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 6.dp, bottom = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "ILLUSION",
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.graphicsLayer {
+                        scaleX = breatheScale
+                        scaleY = breatheScale
+                    },
+                    style = TextStyle(
+                        brush = Brush.linearGradient(
+                            colors = listOf(Color.White, tokens.primary, Color.White),
+                            start = Offset(shimmerX, 0f),
+                            end = Offset(shimmerX + 380f, 80f)
+                        ),
+                        fontSize = (38 * tokens.uiScale).sp,
+                        fontWeight = FontWeight.Black,
+                        letterSpacing = 8.sp,
+                        shadow = Shadow(
+                            color = tokens.primary.copy(alpha = glowPulse * 0.65f),
+                            offset = Offset(0f, 0f),
+                            blurRadius = 28f
+                        )
+                    )
                 )
-            )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Box(
+                    modifier = Modifier
+                        .width((120 + 40 * glowPulse).dp)
+                        .height(3.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(
+                            Brush.horizontalGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    tokens.primary.copy(alpha = glowPulse),
+                                    Color.Transparent
+                                )
+                            )
+                        )
+                )
+            }
         }
 
-        IllusionCard(accentHighlight = true) {
-            Text(
-                text = "Hoş geldin ${userName.ifBlank { "Kullanıcı" }}",
-                style = MaterialTheme.typography.headlineMedium,
-                color = Color.White
-            )
+        // Ortalı "Hoş geldin <kullanıcı>" kartı
+        AnimatedVisibility(
+            visible = visible,
+            enter = fadeIn(tween(750, delayMillis = 120)) + slideInVertically(tween(750, delayMillis = 120)) { 24 }
+        ) {
+            IllusionCard(accentHighlight = true) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "Hoş geldin ${userName.ifBlank { "Kullanıcı" }}",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = Color.White,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
         }
 
+        // Yeni sürüm bildirimi varsa doğrudan indir & kur kartı
         if (updateAvailable && latestRelease != null) {
             IllusionCard(accentHighlight = true) {
                 Row(
@@ -145,6 +256,7 @@ fun HomeScreen(
             }
         }
 
+        // GitHub Releases Güncelleme Notları Kartı
         IllusionCard {
             Row(
                 modifier = Modifier.fillMaxWidth(),

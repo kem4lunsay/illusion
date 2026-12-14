@@ -1,5 +1,6 @@
 package com.illusion.app.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -12,16 +13,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -44,7 +48,8 @@ import com.illusion.app.ui.theme.LocalIllusionTokens
 @Composable
 fun ProfileScreen(
     settings: AppSettingsState,
-    onSaveProfile: (String, String) -> Unit
+    onSaveProfile: (String, String) -> Unit,
+    onLogout: () -> Unit
 ) {
     val tokens = LocalIllusionTokens.current
     var nameInput by remember(settings.userName) { mutableStateOf(settings.userName) }
@@ -179,6 +184,41 @@ fun ProfileScreen(
                 } else {
                     Text("Profili Kaydet", style = MaterialTheme.typography.labelLarge)
                 }
+            }
+        }
+
+        // Oturum Yönetimi (Çıkış Yap)
+        IllusionCard {
+            Text(
+                text = "Hesap ve Oturum",
+                style = MaterialTheme.typography.titleMedium,
+                color = Color.White
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = "Oturumunuz aktif olarak korunuyor. Farklı bir hesaba geçmek için çıkış yapabilirsiniz.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color(0xFF94A3B8)
+            )
+            Spacer(modifier = Modifier.height(14.dp))
+            OutlinedButton(
+                onClick = onLogout,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(tokens.cornerRadius * 0.7f),
+                border = BorderStroke(1.dp, Color(0xFFF87171).copy(alpha = 0.65f))
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.Logout,
+                    contentDescription = null,
+                    tint = Color(0xFFF87171),
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = "Oturumu Kapat (Çıkış Yap)",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Color(0xFFF87171)
+                )
             }
         }
     }

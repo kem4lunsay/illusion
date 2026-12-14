@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.illusion.app.model.AppSettingsState
 import com.illusion.app.model.BgEffectType
+import com.illusion.app.model.ParticleStyle
 
 data class IllusionStyleTokens(
     val primary: Color,
@@ -24,7 +25,9 @@ data class IllusionStyleTokens(
     val edgeGlow: Boolean,
     val cornerRadius: Dp,
     val uiScale: Float,
-    val bgEffect: BgEffectType
+    val bgEffect: BgEffectType,
+    val particleStyle: ParticleStyle,
+    val particleDensity: Float
 )
 
 val LocalIllusionTokens = staticCompositionLocalOf {
@@ -37,7 +40,9 @@ val LocalIllusionTokens = staticCompositionLocalOf {
         edgeGlow = true,
         cornerRadius = 18.dp,
         uiScale = 1.0f,
-        bgEffect = BgEffectType.RADIAL_GLOW
+        bgEffect = BgEffectType.RADIAL_GLOW,
+        particleStyle = ParticleStyle.FLOATING_ORBS,
+        particleDensity = 1.0f
     )
 }
 
@@ -61,7 +66,9 @@ fun IllusionTheme(
         edgeGlow = settings.edgeGlow,
         cornerRadius = settings.cornerRadius.dp,
         uiScale = scale,
-        bgEffect = settings.bgEffect
+        bgEffect = settings.bgEffect,
+        particleStyle = settings.particleStyle,
+        particleDensity = settings.particleDensity.coerceIn(0.4f, 1.8f)
     )
 
     val colorScheme = darkColorScheme(
