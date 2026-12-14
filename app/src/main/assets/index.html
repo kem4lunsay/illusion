@@ -20,7 +20,14 @@
       --radius: 14px;
       --drawer-width: 272px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-main);
@@ -30,113 +37,458 @@
       flex-direction: column;
       overflow-x: hidden;
     }
+
     .topbar {
-      position: sticky; top: 0; z-index: 30; height: 60px; padding: 0 16px;
-      background: rgba(16, 19, 28, 0.92); backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 60px;
+      padding: 0 16px;
+      background: rgba(16, 19, 28, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .menu-btn {
-      width: 40px; height: 40px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg-card);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
     }
-    .menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--cyan); }
-    .menu-btn span:nth-child(2) { background: var(--magenta); width: 14px; }
+
+    .menu-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--cyan);
+    }
+
+    .menu-btn span:nth-child(2) {
+      background: var(--magenta);
+      width: 14px;
+    }
+
     .app-title {
-      font-size: 1.2rem; font-weight: 800; letter-spacing: 1.4px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
       background: linear-gradient(90deg, var(--cyan), var(--magenta));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
+
     .version-badge {
-      font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      color: var(--cyan); background: var(--cyan-dim); border: 1px solid rgba(0, 240, 255, 0.35);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0, 240, 255, 0.35);
     }
+
     .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 40;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
     }
-    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: var(--drawer-width);
-      background: var(--bg-surface); border-right: 1px solid var(--border); z-index: 50;
-      transform: translateX(-100%); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex; flex-direction: column; justify-content: space-between; padding: 20px 14px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--drawer-width);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
     }
-    .drawer.open { transform: translateX(0); }
-    .drawer-header { padding: 8px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-    .drawer-user-row { display: flex; align-items: center; gap: 12px; }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 8px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .drawer-user-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .avatar-circle {
-      width: 42px; height: 42px; border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
       background: linear-gradient(135deg, var(--cyan), var(--magenta));
-      color: #08090d; font-weight: 800; font-size: 1rem;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      color: #08090d;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .drawer-username { font-weight: 700; font-size: 0.95rem; }
-    .drawer-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
-    .nav-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .drawer-username {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .drawer-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .nav-item {
-      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid transparent;
-      background: transparent; color: var(--text-muted); font-size: 0.94rem; font-weight: 600;
-      display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
     }
-    .nav-item.active, .nav-item:active { background: var(--cyan-dim); border-color: rgba(0, 240, 255, 0.25); color: var(--text-main); }
-    .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
-    .drawer-footer { border-top: 1px solid var(--border); padding-top: 14px; }
+
+    .nav-item.active,
+    .nav-item:active {
+      background: var(--cyan-dim);
+      border-color: rgba(0, 240, 255, 0.25);
+      color: var(--text-main);
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
     .update-drawer-btn {
-      width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(255, 30, 142, 0.45);
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 30, 142, 0.45);
       background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(255, 30, 142, 0.18));
-      color: var(--text-main); font-weight: 700; font-size: 0.92rem;
-      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
     }
-    .update-pill { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--magenta); color: #fff; }
-    .container { width: 100%; max-width: 540px; margin: 0 auto; padding: 18px 16px 32px; flex: 1; }
-    .view { display: none; flex-direction: column; gap: 16px; }
-    .view.active { display: flex; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
-    .card-glow { border-color: rgba(0, 240, 255, 0.25); background: linear-gradient(180deg, rgba(0, 240, 255, 0.05) 0%, var(--bg-card) 100%); }
-    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .card-title { font-size: 1.02rem; font-weight: 700; }
+
+    .update-pill {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--magenta);
+      color: #fff;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      flex: 1;
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card-glow {
+      border-color: rgba(0, 240, 255, 0.25);
+      background: linear-gradient(180deg, rgba(0, 240, 255, 0.05) 0%, var(--bg-card) 100%);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
     .tag-magenta {
-      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      color: var(--magenta); background: var(--magenta-dim); border: 1px solid rgba(255, 30, 142, 0.35);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--magenta);
+      background: var(--magenta-dim);
+      border: 1px solid rgba(255, 30, 142, 0.35);
     }
-    .notes-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-    .notes-list li { font-size: 0.9rem; line-height: 1.45; color: #d6deef; padding-left: 16px; position: relative; }
+
+    .notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .notes-list li {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #d6deef;
+      padding-left: 16px;
+      position: relative;
+    }
+
     .notes-list li::before {
-      content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px;
-      border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan);
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
     }
-    .notes-list li:nth-child(even)::before { background: var(--magenta); box-shadow: 0 0 8px var(--magenta); }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-input); padding: 5px; border-radius: 12px; margin-bottom: 16px; }
-    .tab-btn { padding: 10px; border: none; border-radius: 9px; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
-    .tab-btn.active { background: var(--bg-card); color: var(--cyan); border: 1px solid rgba(0, 240, 255, 0.25); }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .field label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
-    .input { width: 100%; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-main); font-size: 0.94rem; outline: none; }
-    .input:focus { border-color: var(--cyan); }
-    .btn-primary { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(90deg, var(--cyan), #00b8d4); color: #06080d; font-weight: 800; font-size: 0.94rem; cursor: pointer; }
-    .btn-magenta { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(90deg, var(--magenta), #d81b60); color: #fff; font-weight: 800; font-size: 0.94rem; cursor: pointer; }
-    .btn-outline { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
-    .status-msg { font-size: 0.84rem; margin-top: 10px; min-height: 18px; color: var(--cyan); }
-    .status-msg.error { color: var(--magenta); }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; }
-    .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 420px; background: var(--bg-surface); border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 16px; padding: 20px; }
-    .progress-wrap { width: 100%; height: 10px; border-radius: 999px; background: var(--bg-input); overflow: hidden; margin: 14px 0 8px; display: none; }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--magenta)); transition: width 0.2s ease; }
-    .muted-info { font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
+
+    .notes-list li:nth-child(even)::before {
+      background: var(--magenta);
+      box-shadow: 0 0 8px var(--magenta);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--cyan);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--cyan), #00b8d4);
+      color: #06080d;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .btn-magenta {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--magenta), #d81b60);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      font-size: 0.84rem;
+      margin-top: 10px;
+      min-height: 18px;
+      color: var(--cyan);
+    }
+
+    .status-msg.error {
+      color: var(--magenta);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+      margin: 14px 0 8px;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      transition: width 0.2s ease;
+    }
+
+    .muted-info {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" id="openDrawerBtn" aria-label="Menüyü Aç"><span></span><span></span><span></span></button>
+      <button class="menu-btn" id="openDrawerBtn" aria-label="Menüyü Aç">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
       <div class="app-title">ILLUSION</div>
     </div>
-    <span class="version-badge" id="topVersionBadge">v1.0.2</span>
+    <span class="version-badge" id="topVersionBadge">v1.0.3</span>
   </header>
+
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="navDrawer">
     <div>
@@ -145,78 +497,119 @@
           <div class="avatar-circle" id="drawerAvatar">IL</div>
           <div>
             <div class="drawer-username" id="drawerUsername">Misafir Kullanıcı</div>
-            <div class="drawer-sub" id="drawerSubtitle">Çevrimdışı Mod • v1.0.2</div>
+            <div class="drawer-sub" id="drawerSubtitle">Çevrimdışı Mod • v1.0.3</div>
           </div>
         </div>
       </div>
       <nav class="nav-list" id="drawerNavList">
-        <button class="nav-item active" data-view="homeView"><span class="nav-dot"></span><span>Ana Sayfa</span></button>
-        <button class="nav-item" data-view="profileView"><span class="nav-dot" style="background: var(--magenta);"></span><span>Profilim</span></button>
-        <button class="nav-item" data-view="repoView"><span class="nav-dot"></span><span>GitHub Repo Ayarı</span></button>
+        <button class="nav-item active" data-view="homeView">
+          <span class="nav-dot"></span>
+          <span>Ana Sayfa</span>
+        </button>
+        <button class="nav-item" data-view="profileView">
+          <span class="nav-dot" style="background: var(--magenta);"></span>
+          <span>Profilim</span>
+        </button>
       </nav>
     </div>
     <div class="drawer-footer">
-      <button class="update-drawer-btn" id="openUpdateModalBtn"><span>Güncellemeler</span><span class="update-pill" id="drawerUpdateBadge">v1.0.2</span></button>
+      <button class="update-drawer-btn" id="openUpdateModalBtn">
+        <span>Güncellemeler</span>
+        <span class="update-pill" id="drawerUpdateBadge">v1.0.3</span>
+      </button>
     </div>
   </aside>
+
   <main class="container">
     <section class="view" id="authView">
       <div class="card card-glow">
-        <div class="card-header"><h2 class="card-title">Illusion Hesabı</h2><span class="tag-magenta">Çevrimdışı Depolama</span></div>
-        <p class="muted-info" style="margin-bottom: 14px;">Hesap bilgileriniz yalnızca cihazınızda yerel olarak saklanır ve oturumunuz açık kalır.</p>
+        <div class="card-header">
+          <h2 class="card-title">Illusion Hesabı</h2>
+          <span class="tag-magenta">Çevrimdışı Depolama</span>
+        </div>
+        <p class="muted-info" style="margin-bottom: 14px;">
+          Hesap bilgileriniz yalnızca cihazınızda yerel olarak saklanır ve oturumunuz açık kalır.
+        </p>
         <div class="tabs">
           <button class="tab-btn active" id="tabLogin">Giriş Yap</button>
           <button class="tab-btn" id="tabRegister">Kayıt Ol</button>
         </div>
         <form id="authForm">
-          <div class="field"><label for="authUsername">Kullanıcı Adı</label><input class="input" id="authUsername" type="text" placeholder="Örn: emre" required /></div>
-          <div class="field"><label for="authPassword">Şifre</label><input class="input" id="authPassword" type="password" placeholder="••••••" required /></div>
-          <div class="field" id="bioFieldWrap" style="display: none;"><label for="authBio">Profil Durumu (İsteğe bağlı)</label><input class="input" id="authBio" type="text" placeholder="Notlar ve fikirler..." /></div>
+          <div class="field">
+            <label for="authUsername">Kullanıcı Adı</label>
+            <input class="input" id="authUsername" type="text" placeholder="Örn: kemal" required />
+          </div>
+          <div class="field">
+            <label for="authPassword">Şifre</label>
+            <input class="input" id="authPassword" type="password" placeholder="••••••" required />
+          </div>
+          <div class="field" id="bioFieldWrap" style="display: none;">
+            <label for="authBio">Profil Durumu (İsteğe bağlı)</label>
+            <input class="input" id="authBio" type="text" placeholder="Notlar ve fikirler..." />
+          </div>
           <button class="btn-primary" type="submit" id="authSubmitBtn">Giriş Yap</button>
           <div class="status-msg error" id="authStatus"></div>
         </form>
       </div>
     </section>
+
     <section class="view" id="homeView">
       <div class="card card-glow">
-        <div class="card-header"><h2 class="card-title" id="welcomeTitle">Hoş geldin</h2><span class="version-badge">Aktif</span></div>
-        <p class="muted-info">Illusion çevrimdışı çalışma alanın hazır. Sol menüden profilini yönetebilir veya yeni APK sürümlerini kontrol edebilirsin.</p>
+        <div class="card-header">
+          <h2 class="card-title" id="welcomeTitle">Hoş geldin</h2>
+          <span class="version-badge">Aktif</span>
+        </div>
+        <p class="muted-info">
+          Illusion çevrimdışı çalışma alanın hazır. Yeni sürümler GitHub üzerinden otomatik olarak denetlenir.
+        </p>
       </div>
+
       <div class="card">
-        <div class="card-header"><h3 class="card-title" id="notesCardTitle">Güncelleme Notları • v1.0.2</h3><span class="tag-magenta" id="notesTag">Yeni</span></div>
+        <div class="card-header">
+          <h3 class="card-title" id="notesCardTitle">Güncelleme Notları • v1.0.3</h3>
+          <span class="tag-magenta" id="notesTag">Yeni</span>
+        </div>
         <ul class="notes-list" id="dynamicUpdateNotes">
-          <li><strong>Kalıcı Oturum Sistemi:</strong> Çevrimdışı Kayıt Ol ve Giriş Yap desteği eklendi; uygulama kapatılsa bile oturum korunur.</li>
-          <li><strong>Profilim Bölümü:</strong> Sol çekmece menüsüne kullanıcı adı ve durum bilgisi düzenlenebilen profil ekranı eklendi.</li>
-          <li><strong>Dinamik Güncelleme Notları:</strong> Ana ekrana sürüm yeniliklerini anlık gösteren not paneli entegre edildi.</li>
-          <li><strong>Uygulama İçi APK Güncelleme:</strong> GitHub Releases üzerinden doğrudan yeni sürüm kontrolü ve kurulum altyapısı iyileştirildi.</li>
+          <li><strong>Otomatik Güncelleme Denetimi:</strong> Manuel depo ayarı kaldırıldı; güncellemeler doğrudan resmi Illusion deposundan otomatik kontrol edilir.</li>
+          <li><strong>Kalıcı Oturum ve Profil:</strong> Çevrimdışı Kayıt Ol, Giriş Yap ve Profil düzenleme özellikleri korundu.</li>
+          <li><strong>Uygulama İçi APK Kurulumu:</strong> Yeni sürüm bulunduğunda tek dokunuşla indirme ve kurulum desteği aktiftir.</li>
         </ul>
       </div>
     </section>
+
     <section class="view" id="profileView">
       <div class="card">
-        <div class="card-header"><h2 class="card-title">Profil Bilgileri</h2><span class="version-badge">Yerel Hesap</span></div>
-        <div class="field"><label for="profileNameInput">Görünen Kullanıcı Adı</label><input class="input" id="profileNameInput" type="text" /></div>
-        <div class="field"><label for="profileBioInput">Durum / Açıklama</label><input class="input" id="profileBioInput" type="text" placeholder="Kısa bir not ekle..." /></div>
+        <div class="card-header">
+          <h2 class="card-title">Profil Bilgileri</h2>
+          <span class="version-badge">Yerel Hesap</span>
+        </div>
+        <div class="field">
+          <label for="profileNameInput">Görünen Kullanıcı Adı</label>
+          <input class="input" id="profileNameInput" type="text" />
+        </div>
+        <div class="field">
+          <label for="profileBioInput">Durum / Açıklama</label>
+          <input class="input" id="profileBioInput" type="text" placeholder="Kısa bir not ekle..." />
+        </div>
         <button class="btn-primary" id="saveProfileBtn" style="margin-bottom: 10px;">Profili Kaydet</button>
         <button class="btn-outline" id="logoutBtn">Oturumu Kapat</button>
         <div class="status-msg" id="profileStatus"></div>
       </div>
     </section>
-    <section class="view" id="repoView">
-      <div class="card">
-        <div class="card-header"><h2 class="card-title">GitHub Güncelleme Deposu</h2><span class="tag-magenta">Releases</span></div>
-        <p class="muted-info" style="margin-bottom: 14px;">APK güncellemelerinin çekileceği GitHub deposunu <strong>kullaniciadi/illusion</strong> formatında girin.</p>
-        <div class="field"><label for="repoInput">GitHub Deposu</label><input class="input" id="repoInput" type="text" placeholder="kullaniciadi/illusion" /></div>
-        <button class="btn-primary" id="saveRepoBtn">Depoyu Kaydet</button>
-        <div class="status-msg" id="repoStatus"></div>
-      </div>
-    </section>
   </main>
+
   <div class="modal-backdrop" id="updateModal">
     <div class="modal">
-      <div class="card-header"><h3 class="card-title">Uygulama Güncellemeleri</h3><span class="version-badge" id="modalCurrentVer">Mevcut: v1.0.2</span></div>
-      <p class="muted-info" id="updateModalDesc">GitHub Releases üzerinden en son yayınlanan APK sürümü kontrol ediliyor.</p>
-      <div class="progress-wrap" id="updateProgressWrap"><div class="progress-bar" id="updateProgressBar"></div></div>
+      <div class="card-header">
+        <h3 class="card-title">Uygulama Güncellemeleri</h3>
+        <span class="version-badge" id="modalCurrentVer">Mevcut: v1.0.3</span>
+      </div>
+      <p class="muted-info" id="updateModalDesc">
+        Resmi Illusion deposundan en son yayınlanan APK sürümü otomatik kontrol ediliyor.
+      </p>
+      <div class="progress-wrap" id="updateProgressWrap">
+        <div class="progress-bar" id="updateProgressBar"></div>
+      </div>
       <div class="status-msg" id="updateModalStatus"></div>
       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px;">
         <button class="btn-primary" id="checkUpdateActionBtn">Güncellemeleri Denetle</button>
@@ -225,18 +618,30 @@
       </div>
     </div>
   </div>
+
   <script>
-    const APP_VERSION = "1.0.2";
-    const STORAGE_KEYS = { USERS: "illusion_users", SESSION: "illusion_session", REPO: "illusion_github_repo" };
-    let authMode = "login", latestReleaseApkUrl = "", latestReleaseTag = "";
-    const drawer = document.getElementById("navDrawer"), backdrop = document.getElementById("drawerBackdrop");
-    const views = document.querySelectorAll(".view"), navItems = document.querySelectorAll(".nav-item");
+    const APP_VERSION = "1.0.3";
+    const GITHUB_REPO = "kem4lunsay/illusion";
+    const STORAGE_KEYS = {
+      USERS: "illusion_users",
+      SESSION: "illusion_session"
+    };
+
+    let authMode = "login";
+    let latestReleaseApkUrl = "";
+    let latestReleaseTag = "";
+
+    const drawer = document.getElementById("navDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const views = document.querySelectorAll(".view");
+    const navItems = document.querySelectorAll(".nav-item");
 
     function toggleDrawer(forceOpen) {
       const open = typeof forceOpen === "boolean" ? forceOpen : !drawer.classList.contains("open");
       drawer.classList.toggle("open", open);
       backdrop.classList.toggle("open", open);
     }
+
     document.getElementById("openDrawerBtn").addEventListener("click", () => toggleDrawer(true));
     backdrop.addEventListener("click", () => toggleDrawer(false));
 
@@ -245,13 +650,39 @@
       navItems.forEach(btn => btn.classList.toggle("active", btn.dataset.view === viewId));
       toggleDrawer(false);
     }
-    navItems.forEach(btn => btn.addEventListener("click", () => getSession() ? showView(btn.dataset.view) : showView("authView")));
 
-    function getUsers() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)) || []; } catch { return []; } }
-    function saveUsers(users) { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)); }
-    function getSession() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION)); } catch { return null; } }
+    navItems.forEach(btn => {
+      btn.addEventListener("click", () => {
+        getSession() ? showView(btn.dataset.view) : showView("authView");
+      });
+    });
+
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+    }
+
+    function getSession() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION));
+      } catch {
+        return null;
+      }
+    }
+
     function setSession(userObj) {
-      userObj ? localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(userObj)) : localStorage.removeItem(STORAGE_KEYS.SESSION);
+      if (userObj) {
+        localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(userObj));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.SESSION);
+      }
       syncUIWithSession();
     }
 
@@ -270,18 +701,31 @@
       document.getElementById("profileNameInput").value = session.username;
       document.getElementById("profileBioInput").value = session.bio || "";
       showView("homeView");
+      checkGitHubRelease(true);
     }
 
-    const tabLogin = document.getElementById("tabLogin"), tabRegister = document.getElementById("tabRegister");
-    const bioFieldWrap = document.getElementById("bioFieldWrap"), authSubmitBtn = document.getElementById("authSubmitBtn"), authStatus = document.getElementById("authStatus");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const bioFieldWrap = document.getElementById("bioFieldWrap");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const authStatus = document.getElementById("authStatus");
 
     tabLogin.addEventListener("click", () => {
-      authMode = "login"; tabLogin.classList.add("active"); tabRegister.classList.remove("active");
-      bioFieldWrap.style.display = "none"; authSubmitBtn.textContent = "Giriş Yap"; authStatus.textContent = "";
+      authMode = "login";
+      tabLogin.classList.add("active");
+      tabRegister.classList.remove("active");
+      bioFieldWrap.style.display = "none";
+      authSubmitBtn.textContent = "Giriş Yap";
+      authStatus.textContent = "";
     });
+
     tabRegister.addEventListener("click", () => {
-      authMode = "register"; tabRegister.classList.add("active"); tabLogin.classList.remove("active");
-      bioFieldWrap.style.display = "flex"; authSubmitBtn.textContent = "Kayıt Ol ve Başla"; authStatus.textContent = "";
+      authMode = "register";
+      tabRegister.classList.add("active");
+      tabLogin.classList.remove("active");
+      bioFieldWrap.style.display = "flex";
+      authSubmitBtn.textContent = "Kayıt Ol ve Başla";
+      authStatus.textContent = "";
     });
 
     document.getElementById("authForm").addEventListener("submit", (e) => {
@@ -290,49 +734,71 @@
       const password = document.getElementById("authPassword").value.trim();
       const bio = document.getElementById("authBio").value.trim();
       if (!username || !password) return;
+
       const users = getUsers();
       if (authMode === "register") {
-        if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) { authStatus.textContent = "Bu kullanıcı adı zaten kayıtlı."; return; }
+        if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+          authStatus.textContent = "Bu kullanıcı adı zaten kayıtlı.";
+          return;
+        }
         const newUser = { username, password, bio: bio || "Illusion Kullanıcısı" };
-        users.push(newUser); saveUsers(users); setSession(newUser);
+        users.push(newUser);
+        saveUsers(users);
+        setSession(newUser);
       } else {
         const matched = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
-        if (!matched) { authStatus.textContent = "Kullanıcı adı veya şifre hatalı."; return; }
+        if (!matched) {
+          authStatus.textContent = "Kullanıcı adı veya şifre hatalı.";
+          return;
+        }
         setSession(matched);
       }
       e.target.reset();
     });
 
     document.getElementById("saveProfileBtn").addEventListener("click", () => {
-      const session = getSession(); if (!session) return;
+      const session = getSession();
+      if (!session) return;
       const newName = document.getElementById("profileNameInput").value.trim();
       const newBio = document.getElementById("profileBioInput").value.trim();
       const profileStatus = document.getElementById("profileStatus");
-      if (!newName) { profileStatus.classList.add("error"); profileStatus.textContent = "Kullanıcı adı boş bırakılamaz."; return; }
+
+      if (!newName) {
+        profileStatus.classList.add("error");
+        profileStatus.textContent = "Kullanıcı adı boş bırakılamaz.";
+        return;
+      }
+
       const users = getUsers();
       const idx = users.findIndex(u => u.username.toLowerCase() === session.username.toLowerCase());
       const updatedUser = { ...session, username: newName, bio: newBio };
-      if (idx !== -1) { users[idx] = updatedUser; saveUsers(users); }
-      setSession(updatedUser); showView("profileView");
-      profileStatus.classList.remove("error"); profileStatus.textContent = "Profil yerel olarak güncellendi.";
+      if (idx !== -1) {
+        users[idx] = updatedUser;
+        saveUsers(users);
+      }
+      setSession(updatedUser);
+      showView("profileView");
+      profileStatus.classList.remove("error");
+      profileStatus.textContent = "Profil yerel olarak güncellendi.";
     });
+
     document.getElementById("logoutBtn").addEventListener("click", () => setSession(null));
 
-    const repoInput = document.getElementById("repoInput"), repoStatus = document.getElementById("repoStatus");
-    repoInput.value = localStorage.getItem(STORAGE_KEYS.REPO) || "";
-    document.getElementById("saveRepoBtn").addEventListener("click", () => {
-      const val = repoInput.value.trim();
-      if (!val || !val.includes("/")) { repoStatus.classList.add("error"); repoStatus.textContent = "Lütfen 'kullaniciadi/illusion' formatında girin."; return; }
-      localStorage.setItem(STORAGE_KEYS.REPO, val);
-      repoStatus.classList.remove("error"); repoStatus.textContent = "Repo kaydedildi: " + val;
-    });
-
-    const updateModal = document.getElementById("updateModal"), updateModalStatus = document.getElementById("updateModalStatus");
-    const updateProgressWrap = document.getElementById("updateProgressWrap"), updateProgressBar = document.getElementById("updateProgressBar");
+    const updateModal = document.getElementById("updateModal");
+    const updateModalStatus = document.getElementById("updateModalStatus");
+    const updateProgressWrap = document.getElementById("updateProgressWrap");
+    const updateProgressBar = document.getElementById("updateProgressBar");
     const installUpdateActionBtn = document.getElementById("installUpdateActionBtn");
 
-    document.getElementById("openUpdateModalBtn").addEventListener("click", () => { toggleDrawer(false); updateModal.classList.add("open"); updateModalStatus.textContent = ""; });
-    document.getElementById("closeUpdateModalBtn").addEventListener("click", () => updateModal.classList.remove("open"));
+    document.getElementById("openUpdateModalBtn").addEventListener("click", () => {
+      toggleDrawer(false);
+      updateModal.classList.add("open");
+      checkGitHubRelease(false);
+    });
+
+    document.getElementById("closeUpdateModalBtn").addEventListener("click", () => {
+      updateModal.classList.remove("open");
+    });
 
     window.onUpdateProgress = function(percent) {
       updateProgressWrap.style.display = "block";
@@ -340,44 +806,58 @@
       updateModalStatus.classList.remove("error");
       updateModalStatus.textContent = "İndiriliyor: %" + percent;
     };
+
     window.onUpdateStatus = function(message, isError) {
       updateModalStatus.classList.toggle("error", Boolean(isError));
       updateModalStatus.textContent = message;
     };
 
-    async function checkGitHubRelease() {
-      const repo = localStorage.getItem(STORAGE_KEYS.REPO);
-      if (!repo) { window.onUpdateStatus("Önce sol menüden 'GitHub Repo Ayarı' bölümünü doldurun.", true); return; }
-      window.onUpdateStatus("GitHub Releases kontrol ediliyor...", false);
-      installUpdateActionBtn.style.display = "none";
-      if (window.AndroidBridge && typeof window.AndroidBridge.checkUpdate === "function") window.AndroidBridge.checkUpdate(repo, APP_VERSION);
+    async function checkGitHubRelease(silent = false) {
+      if (!silent) {
+        window.onUpdateStatus("Güncellemeler otomatik denetleniyor...", false);
+        installUpdateActionBtn.style.display = "none";
+      }
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.checkUpdate === "function") {
+        window.AndroidBridge.checkUpdate(GITHUB_REPO, APP_VERSION);
+      }
+
       try {
-        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { "Accept": "application/vnd.github+json" } });
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`, {
+          headers: { "Accept": "application/vnd.github+json" }
+        });
         if (!res.ok) throw new Error("Hata: " + res.status);
         const data = await res.json();
         const remoteVer = (data.tag_name || "").replace(/^v/i, "");
         const apkAsset = (data.assets || []).find(a => a.name && a.name.endsWith(".apk"));
+
         if (remoteVer && remoteVer !== APP_VERSION) {
           latestReleaseTag = remoteVer;
           latestReleaseApkUrl = apkAsset ? apkAsset.browser_download_url : data.html_url;
           document.getElementById("drawerUpdateBadge").textContent = "Yeni: v" + remoteVer;
           window.onUpdateStatus("Yeni sürüm bulundu: v" + remoteVer, false);
           installUpdateActionBtn.style.display = "block";
+
           if (data.body) {
             document.getElementById("notesCardTitle").textContent = "Güncelleme Notları • v" + remoteVer;
             document.getElementById("notesTag").textContent = "Yayınlandı";
             const lines = data.body.split("\n").map(l => l.replace(/^[-*•]\s*/, "").trim()).filter(Boolean);
-            if (lines.length) document.getElementById("dynamicUpdateNotes").innerHTML = lines.map(line => `<li>${line}</li>`).join("");
+            if (lines.length) {
+              document.getElementById("dynamicUpdateNotes").innerHTML = lines.map(line => `<li>${line}</li>`).join("");
+            }
           }
-        } else {
+        } else if (!silent) {
           window.onUpdateStatus("Uygulamanız güncel (v" + APP_VERSION + ").", false);
         }
       } catch {
-        window.onUpdateStatus("Kontrol başarısız: İnternet bağlantısını veya depo adını kontrol edin.", true);
+        if (!silent) {
+          window.onUpdateStatus("Kontrol başarısız: İnternet bağlantınızı kontrol edin.", true);
+        }
       }
     }
 
-    document.getElementById("checkUpdateActionBtn").addEventListener("click", checkGitHubRelease);
+    document.getElementById("checkUpdateActionBtn").addEventListener("click", () => checkGitHubRelease(false));
+
     installUpdateActionBtn.addEventListener("click", () => {
       if (!latestReleaseApkUrl) return;
       if (window.AndroidBridge && typeof window.AndroidBridge.downloadAndInstallUpdate === "function") {
@@ -387,6 +867,7 @@
         window.location.href = latestReleaseApkUrl;
       }
     });
+
     syncUIWithSession();
   </script>
 </body>
