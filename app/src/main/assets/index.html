@@ -2,23 +2,31 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#08090d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Illusion</title>
   <style>
     :root {
       --bg-main: #08090d;
-      --bg-surface: #10131c;
-      --bg-card: #151926;
-      --bg-input: #0c0e15;
+      --bg-surface: #0f121b;
+      --bg-card: rgba(20, 24, 37, 0.82);
+      --bg-card-solid: #141825;
+      --bg-input: rgba(11, 13, 21, 0.9);
+      --bg-topbar: rgba(12, 15, 23, 0.86);
       --border: rgba(255, 255, 255, 0.08);
-      --cyan: #00F0FF;
-      --cyan-dim: rgba(0, 240, 255, 0.14);
-      --magenta: #FF1E8E;
-      --magenta-dim: rgba(255, 30, 142, 0.14);
-      --text-main: #f3f6fc;
-      --text-muted: #8b95ad;
-      --radius: 14px;
-      --drawer-width: 272px;
+      --primary: #00F0FF;
+      --primary-dim: rgba(0, 240, 255, 0.13);
+      --secondary: #FF1E8E;
+      --secondary-dim: rgba(255, 30, 142, 0.13);
+      --text-main: #f2f5fc;
+      --text-muted: #8a94ad;
+      --radius: 13px;
+      --drawer-width: 244px;
+      --card-blur: 12px;
+      --glow-shadow: 0 0 18px rgba(0, 240, 255, 0.12);
+      --ui-scale: 14px;
     }
 
     * {
@@ -26,6 +34,11 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--ui-scale);
+      background-color: var(--bg-main);
     }
 
     body {
@@ -36,78 +49,98 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      position: relative;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
+    /* Arka Plan Animasyon Canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Üst Bar & Çentik (Notch) Uyumu */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      height: 60px;
-      padding: 0 16px;
-      background: rgba(16, 19, 28, 0.92);
-      backdrop-filter: blur(12px);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: calc(14px + env(safe-area-inset-left, 0px));
+      padding-right: calc(14px + env(safe-area-inset-right, 0px));
+      height: calc(52px + env(safe-area-inset-top, 0px));
+      background: var(--bg-topbar);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      transition: background 0.3s ease;
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .menu-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3.5px;
       cursor: pointer;
     }
 
     .menu-btn span {
       display: block;
-      width: 18px;
-      height: 2px;
+      width: 15px;
+      height: 1.8px;
       border-radius: 2px;
-      background: var(--cyan);
+      background: var(--primary);
+      transition: 0.2s;
     }
 
     .menu-btn span:nth-child(2) {
-      background: var(--magenta);
-      width: 14px;
+      background: var(--secondary);
+      width: 11px;
     }
 
     .app-title {
-      font-size: 1.2rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      letter-spacing: 1.4px;
-      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .version-badge {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      color: var(--cyan);
-      background: var(--cyan-dim);
-      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--primary);
+      background: var(--primary-dim);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
     }
 
+    /* Yan Menü (Navigation Drawer) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(3px);
       z-index: 40;
       opacity: 0;
       pointer-events: none;
@@ -125,15 +158,19 @@
       left: 0;
       bottom: 0;
       width: var(--drawer-width);
-      background: var(--bg-surface);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 7%, var(--bg-surface)) 0%, var(--bg-surface) 38%);
       border-right: 1px solid var(--border);
       z-index: 50;
       transform: translateX(-100%);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px 14px;
+      padding-top: calc(16px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      padding-left: 12px;
+      padding-right: 12px;
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.45);
     }
 
     .drawer.open {
@@ -141,38 +178,40 @@
     }
 
     .drawer-header {
-      padding: 8px 10px 18px;
+      padding: 6px 6px 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .drawer-user-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .avatar-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--magenta));
-      color: #08090d;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #07090e;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 28%, transparent);
     }
 
     .drawer-username {
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      line-height: 1.2;
     }
 
     .drawer-sub {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -185,127 +224,196 @@
 
     .nav-item {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 9px 10px;
+      border-radius: 11px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       text-align: left;
+      transition: all 0.18s ease;
     }
 
-    .nav-item.active,
-    .nav-item:active {
-      background: var(--cyan-dim);
-      border-color: rgba(0, 240, 255, 0.25);
+    .nav-icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .nav-item.active {
+      background: var(--primary-dim);
+      border-color: color-mix(in srgb, var(--primary) 30%, transparent);
       color: var(--text-main);
     }
 
-    .nav-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
+    .nav-item.active .nav-icon-box {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #06080d;
+      border-color: transparent;
     }
 
+    .nav-item:active {
+      transform: scale(0.98);
+    }
+
+    /* Alt Kısım: Solda Güncelleme İkonu, Sağda Ayarlar İkonu */
     .drawer-footer {
       border-top: 1px solid var(--border);
-      padding-top: 14px;
-    }
-
-    .update-drawer-btn {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 30, 142, 0.45);
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(255, 30, 142, 0.18));
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 0.92rem;
+      padding-top: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
     }
 
-    .update-pill {
+    .footer-icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .footer-icon-btn.update-btn {
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+      color: var(--primary);
+      background: var(--primary-dim);
+    }
+
+    .footer-icon-btn.settings-btn {
+      border-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+      color: var(--secondary);
+      background: var(--secondary-dim);
+    }
+
+    .update-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--secondary);
+      box-shadow: 0 0 8px var(--secondary);
+      display: none;
+    }
+
+    .update-dot.visible {
+      display: block;
+    }
+
+    .footer-ver-label {
       font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--magenta);
-      color: #fff;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
     }
 
+    /* Ana İçerik (Daha Ferah ve Kompakt) */
     .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 540px;
+      max-width: 480px;
       margin: 0 auto;
-      padding: 18px 16px 32px;
+      padding: 14px 14px calc(28px + env(safe-area-inset-bottom, 0px));
       flex: 1;
     }
 
     .view {
       display: none;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
+      animation: fadeSlide 0.2s ease;
     }
 
     .view.active {
       display: flex;
     }
 
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .card {
       background: var(--bg-card);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 14px 15px;
+      box-shadow: var(--glow-shadow);
+      transition: background 0.3s ease, border-color 0.3s ease, border-radius 0.2s ease, box-shadow 0.3s ease;
     }
 
     .card-glow {
-      border-color: rgba(0, 240, 255, 0.25);
-      background: linear-gradient(180deg, rgba(0, 240, 255, 0.05) 0%, var(--bg-card) 100%);
+      border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 7%, transparent) 0%, var(--bg-card) 100%);
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      gap: 8px;
     }
 
     .card-title {
-      font-size: 1.02rem;
+      font-size: 0.96rem;
       font-weight: 700;
     }
 
-    .tag-magenta {
-      font-size: 0.72rem;
+    .tag-secondary {
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2.5px 8px;
       border-radius: 999px;
-      color: var(--magenta);
-      background: var(--magenta-dim);
-      border: 1px solid rgba(255, 30, 142, 0.35);
+      color: var(--secondary);
+      background: var(--secondary-dim);
+      border: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+      white-space: nowrap;
     }
 
     .notes-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: 6px;
     }
 
     .notes-list li {
-      font-size: 0.9rem;
-      line-height: 1.45;
-      color: #d6deef;
-      padding-left: 16px;
+      font-size: 0.84rem;
+      line-height: 1.42;
+      color: var(--text-main);
+      opacity: 0.9;
+      padding-left: 14px;
       position: relative;
     }
 
@@ -313,125 +421,309 @@
       content: "";
       position: absolute;
       left: 0;
-      top: 7px;
-      width: 6px;
-      height: 6px;
+      top: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
+      background: var(--primary);
+      box-shadow: 0 0 6px var(--primary);
     }
 
     .notes-list li:nth-child(even)::before {
-      background: var(--magenta);
-      box-shadow: 0 0 8px var(--magenta);
+      background: var(--secondary);
+      box-shadow: 0 0 6px var(--secondary);
     }
 
+    /* Form ve Butonlar */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
       background: var(--bg-input);
-      padding: 5px;
-      border-radius: 12px;
-      margin-bottom: 16px;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 12px;
     }
 
     .tab-btn {
-      padding: 10px;
+      padding: 8px;
       border: none;
-      border-radius: 9px;
+      border-radius: 8px;
       background: transparent;
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
     .tab-btn.active {
-      background: var(--bg-card);
-      color: var(--cyan);
-      border: 1px solid rgba(0, 240, 255, 0.25);
+      background: var(--bg-card-solid);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 5px;
+      margin-bottom: 11px;
     }
 
     .field label {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
     }
 
     .input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 11px;
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--text-main);
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       outline: none;
     }
 
     .input:focus {
-      border-color: var(--cyan);
+      border-color: var(--primary);
     }
 
     .btn-primary {
       width: 100%;
-      padding: 13px;
+      padding: 11px;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg, var(--cyan), #00b8d4);
-      color: #06080d;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 75%, #0066ff));
+      color: #05070c;
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
-    .btn-magenta {
+    .btn-secondary {
       width: 100%;
-      padding: 13px;
+      padding: 11px;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg, var(--magenta), #d81b60);
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--secondary), color-mix(in srgb, var(--secondary) 75%, #8800ff));
       color: #fff;
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
     .btn-outline {
       width: 100%;
-      padding: 11px;
-      border-radius: 12px;
+      padding: 9.5px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
     .status-msg {
-      font-size: 0.84rem;
-      margin-top: 10px;
-      min-height: 18px;
-      color: var(--cyan);
+      font-size: 0.8rem;
+      margin-top: 8px;
+      min-height: 16px;
+      color: var(--primary);
     }
 
     .status-msg.error {
-      color: var(--magenta);
+      color: var(--secondary);
     }
 
+    .muted-info {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+
+    /* Ayarlar & Tema Stüdyosu Kontrolleri */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .theme-preset-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: left;
+      transition: 0.18s;
+    }
+
+    .theme-preset-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-dim);
+    }
+
+    .swatch-pair {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .swatch-dot + .swatch-dot {
+      margin-left: -4px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .setting-label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .setting-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .setting-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--primary-dim);
+      border-color: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+      background: var(--primary);
+    }
+
+    /* Segmented Pills */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill-opt {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .pill-opt.active {
+      background: var(--primary-dim);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .color-pickers-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .color-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .color-box input[type="color"] {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Güncelleme Modalı */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(4px);
       z-index: 60;
       display: none;
       align-items: center;
@@ -445,38 +737,37 @@
 
     .modal {
       width: 100%;
-      max-width: 420px;
+      max-width: 390px;
       background: var(--bg-surface);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 16px;
-      padding: 20px;
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      border-radius: 15px;
+      padding: 16px;
     }
 
     .progress-wrap {
       width: 100%;
-      height: 10px;
+      height: 8px;
       border-radius: 999px;
       background: var(--bg-input);
       overflow: hidden;
-      margin: 14px 0 8px;
+      margin: 12px 0 6px;
       display: none;
     }
 
     .progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
       transition: width 0.2s ease;
-    }
-
-    .muted-info {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.45;
     }
   </style>
 </head>
 <body>
+
+  <!-- Arka Plan Animasyon Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Üst Bar -->
   <header class="topbar">
     <div class="topbar-left">
       <button class="menu-btn" id="openDrawerBtn" aria-label="Menüyü Aç">
@@ -486,9 +777,10 @@
       </button>
       <div class="app-title">ILLUSION</div>
     </div>
-    <span class="version-badge" id="topVersionBadge">v1.0.3</span>
+    <span class="version-badge" id="topVersionBadge">v1.0.4</span>
   </header>
 
+  <!-- Yan Menü -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="navDrawer">
     <div>
@@ -497,37 +789,66 @@
           <div class="avatar-circle" id="drawerAvatar">IL</div>
           <div>
             <div class="drawer-username" id="drawerUsername">Misafir Kullanıcı</div>
-            <div class="drawer-sub" id="drawerSubtitle">Çevrimdışı Mod • v1.0.3</div>
+            <div class="drawer-sub" id="drawerSubtitle">Çevrimdışı • v1.0.4</div>
           </div>
         </div>
       </div>
+
       <nav class="nav-list" id="drawerNavList">
         <button class="nav-item active" data-view="homeView">
-          <span class="nav-dot"></span>
+          <span class="nav-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+            </svg>
+          </span>
           <span>Ana Sayfa</span>
         </button>
+
         <button class="nav-item" data-view="profileView">
-          <span class="nav-dot" style="background: var(--magenta);"></span>
+          <span class="nav-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"/>
+            </svg>
+          </span>
           <span>Profilim</span>
         </button>
       </nav>
     </div>
+
+    <!-- Alt Kısım: Solda Güncelle İkonu, Sağda Ayarlar İkonu -->
     <div class="drawer-footer">
-      <button class="update-drawer-btn" id="openUpdateModalBtn">
-        <span>Güncellemeler</span>
-        <span class="update-pill" id="drawerUpdateBadge">v1.0.3</span>
+      <button class="footer-icon-btn update-btn" id="openUpdateModalBtn" aria-label="Güncellemeler" title="Güncellemeler">
+        <span class="update-dot" id="drawerUpdateDot"></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </button>
+
+      <span class="footer-ver-label" id="drawerFooterVer">v1.0.4</span>
+
+      <button class="footer-icon-btn settings-btn" id="openSettingsBtn" aria-label="Ayarlar" title="Ayarlar ve Tema">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
       </button>
     </div>
   </aside>
 
+  <!-- Ana İçerik -->
   <main class="container">
+
+    <!-- 1. GİRİŞ / KAYIT -->
     <section class="view" id="authView">
       <div class="card card-glow">
         <div class="card-header">
           <h2 class="card-title">Illusion Hesabı</h2>
-          <span class="tag-magenta">Çevrimdışı Depolama</span>
+          <span class="tag-secondary">Çevrimdışı</span>
         </div>
-        <p class="muted-info" style="margin-bottom: 14px;">
+        <p class="muted-info" style="margin-bottom: 12px;">
           Hesap bilgileriniz yalnızca cihazınızda yerel olarak saklanır ve oturumunuz açık kalır.
         </p>
         <div class="tabs">
@@ -553,6 +874,7 @@
       </div>
     </section>
 
+    <!-- 2. ANA SAYFA -->
     <section class="view" id="homeView">
       <div class="card card-glow">
         <div class="card-header">
@@ -560,23 +882,24 @@
           <span class="version-badge">Aktif</span>
         </div>
         <p class="muted-info">
-          Illusion çevrimdışı çalışma alanın hazır. Yeni sürümler GitHub üzerinden otomatik olarak denetlenir.
+          Ferah arayüz, özelleştirilebilir animasyonlu tema stüdyosu ve otomatik güncelleme altyapısı hazır.
         </p>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="notesCardTitle">Güncelleme Notları • v1.0.3</h3>
-          <span class="tag-magenta" id="notesTag">Yeni</span>
+          <h3 class="card-title" id="notesCardTitle">Güncelleme Notları • v1.0.4</h3>
+          <span class="tag-secondary" id="notesTag">Yeni</span>
         </div>
         <ul class="notes-list" id="dynamicUpdateNotes">
-          <li><strong>Otomatik Güncelleme Denetimi:</strong> Manuel depo ayarı kaldırıldı; güncellemeler doğrudan resmi Illusion deposundan otomatik kontrol edilir.</li>
-          <li><strong>Kalıcı Oturum ve Profil:</strong> Çevrimdışı Kayıt Ol, Giriş Yap ve Profil düzenleme özellikleri korundu.</li>
-          <li><strong>Uygulama İçi APK Kurulumu:</strong> Yeni sürüm bulunduğunda tek dokunuşla indirme ve kurulum desteği aktiftir.</li>
+          <li><strong>Yenilenen Yan Menü:</strong> Ana Sayfa ve Profilim öğelerine ikonlar eklendi; alt kısım solda güncelleme ve sağda ayarlar simgesiyle sadeleştirildi.</li>
+          <li><strong>Tema & Animasyon Stüdyosu:</strong> Ayarlar bölümüne 6 hazır tema, özel renk seçici ve 4 farklı animasyonlu arka plan şekli eklendi.</li>
+          <li><strong>Daha Ferah Arayüz & Çentik Uyumu:</strong> Ekran ölçeği küçültülerek ferahlaştırıldı; üst çentik alanı aktif tema rengiyle uyumlu hale getirildi.</li>
         </ul>
       </div>
     </section>
 
+    <!-- 3. PROFİLİM -->
     <section class="view" id="profileView">
       <div class="card">
         <div class="card-header">
@@ -591,18 +914,143 @@
           <label for="profileBioInput">Durum / Açıklama</label>
           <input class="input" id="profileBioInput" type="text" placeholder="Kısa bir not ekle..." />
         </div>
-        <button class="btn-primary" id="saveProfileBtn" style="margin-bottom: 10px;">Profili Kaydet</button>
+        <button class="btn-primary" id="saveProfileBtn" style="margin-bottom: 8px;">Profili Kaydet</button>
         <button class="btn-outline" id="logoutBtn">Oturumu Kapat</button>
         <div class="status-msg" id="profileStatus"></div>
       </div>
     </section>
+
+    <!-- 4. AYARLAR & TEMA STÜDYOSU -->
+    <section class="view" id="settingsView">
+      <div class="card card-glow">
+        <div class="card-header">
+          <h2 class="card-title">Uygulama Teması</h2>
+          <span class="tag-secondary">Stüdyo</span>
+        </div>
+        <p class="muted-info" style="margin-bottom: 8px;">
+          Hazır renk paletlerinden birini seçin veya kendi vurgu renklerinizi belirleyin.
+        </p>
+
+        <div class="theme-grid" id="themePresetGrid"></div>
+
+        <div class="color-pickers-row">
+          <label class="color-box">
+            <span>Ana Renk</span>
+            <input type="color" id="customPrimaryColor" value="#00F0FF" />
+          </label>
+          <label class="color-box">
+            <span>İkincil Renk</span>
+            <input type="color" id="customSecondaryColor" value="#FF1E8E" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Arka Plan Animasyonları</h3>
+          <span class="version-badge">Canlı</span>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <span class="setting-title">Animasyonlu Şekiller</span>
+            <span class="setting-desc">Arka planda süzülen neon şekiller</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleAnimBg" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+          <span class="setting-title">Şekil Türü</span>
+          <div class="pill-group" id="shapeTypeGroup">
+            <button class="pill-opt active" data-shape="orbs">Küreler</button>
+            <button class="pill-opt" data-shape="particles">Parçacıklar</button>
+            <button class="pill-opt" data-shape="geometric">Geometrik</button>
+            <button class="pill-opt" data-shape="streaks">Neon Yağmur</button>
+          </div>
+        </div>
+
+        <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+          <span class="setting-title">Animasyon Hızı</span>
+          <div class="pill-group" id="animSpeedGroup">
+            <button class="pill-opt" data-speed="0.5">Yavaş</button>
+            <button class="pill-opt active" data-speed="1">Normal</button>
+            <button class="pill-opt" data-speed="1.8">Hızlı</button>
+          </div>
+        </div>
+
+        <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+          <span class="setting-title">Şekil Yoğunluğu</span>
+          <div class="pill-group" id="animDensityGroup">
+            <button class="pill-opt" data-density="14">Sade</button>
+            <button class="pill-opt active" data-density="26">Orta</button>
+            <button class="pill-opt" data-density="42">Yoğun</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Görünüm ve Ferahlık</h3>
+          <span class="tag-secondary">Arayüz</span>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <span class="setting-title">Cam Efekti (Blur)</span>
+            <span class="setting-desc">Kartlarda yarı saydam buzlu cam</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleGlass" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <span class="setting-title">Neon Kart Parıltısı</span>
+            <span class="setting-desc">Kart kenarlarında hafif ışık halesi</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleGlow" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+          <span class="setting-title">Arayüz Ölçeği (Ferahlık)</span>
+          <div class="pill-group" id="uiScaleGroup">
+            <button class="pill-opt" data-scale="13px">Çok Ferah</button>
+            <button class="pill-opt active" data-scale="14px">Dengeli</button>
+            <button class="pill-opt" data-scale="15.5px">Büyük</button>
+          </div>
+        </div>
+
+        <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+          <span class="setting-title">Köşe Yumuşaklığı</span>
+          <div class="pill-group" id="radiusGroup">
+            <button class="pill-opt" data-radius="8px">Keskin</button>
+            <button class="pill-opt active" data-radius="13px">Modern</button>
+            <button class="pill-opt" data-radius="20px">Yumuşak</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <button class="btn-outline" id="resetThemeBtn">Varsayılan Temaya Dön</button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
+  <!-- Güncelleme Kontrol Modalı -->
   <div class="modal-backdrop" id="updateModal">
     <div class="modal">
       <div class="card-header">
         <h3 class="card-title">Uygulama Güncellemeleri</h3>
-        <span class="version-badge" id="modalCurrentVer">Mevcut: v1.0.3</span>
+        <span class="version-badge" id="modalCurrentVer">Mevcut: v1.0.4</span>
       </div>
       <p class="muted-info" id="updateModalDesc">
         Resmi Illusion deposundan en son yayınlanan APK sürümü otomatik kontrol ediliyor.
@@ -611,26 +1059,331 @@
         <div class="progress-bar" id="updateProgressBar"></div>
       </div>
       <div class="status-msg" id="updateModalStatus"></div>
-      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
         <button class="btn-primary" id="checkUpdateActionBtn">Güncellemeleri Denetle</button>
-        <button class="btn-magenta" id="installUpdateActionBtn" style="display: none;">Yeni Sürümü İndir ve Kur</button>
+        <button class="btn-secondary" id="installUpdateActionBtn" style="display: none;">Yeni Sürümü İndir ve Kur</button>
         <button class="btn-outline" id="closeUpdateModalBtn">Kapat</button>
       </div>
     </div>
   </div>
 
   <script>
-    const APP_VERSION = "1.0.3";
+    const APP_VERSION = "1.0.4";
     const GITHUB_REPO = "kem4lunsay/illusion";
     const STORAGE_KEYS = {
       USERS: "illusion_users",
-      SESSION: "illusion_session"
+      SESSION: "illusion_session",
+      THEME: "illusion_theme_v1"
     };
 
+    const THEME_PRESETS = [
+      { id: "cyber", name: "Siber Neon", bgMain: "#08090d", bgSurface: "#0f121b", primary: "#00F0FF", secondary: "#FF1E8E" },
+      { id: "emerald", name: "Zümrüt Matris", bgMain: "#060c09", bgSurface: "#0c1712", primary: "#00E676", secondary: "#00BFA5" },
+      { id: "royal", name: "Kraliyet Moru", bgMain: "#090712", bgSurface: "#120e24", primary: "#B388FF", secondary: "#FFD740" },
+      { id: "sunset", name: "Günbatımı Kor", bgMain: "#0f0708", bgSurface: "#1a0d0f", primary: "#FF6D00", secondary: "#FF1744" },
+      { id: "arctic", name: "Kutup Buzulu", bgMain: "#060a12", bgSurface: "#0d1524", primary: "#40C4FF", secondary: "#536DFE" },
+      { id: "oled", name: "Saf OLED", bgMain: "#000000", bgSurface: "#0a0a0e", primary: "#00F0FF", secondary: "#E040FB" }
+    ];
+
+    const DEFAULT_THEME = {
+      presetId: "cyber",
+      bgMain: "#08090d",
+      bgSurface: "#0f121b",
+      primary: "#00F0FF",
+      secondary: "#FF1E8E",
+      animEnabled: true,
+      shapeType: "orbs",
+      animSpeed: 1,
+      animDensity: 26,
+      glass: true,
+      glow: true,
+      uiScale: "14px",
+      radius: "13px"
+    };
+
+    let currentTheme = loadTheme();
     let authMode = "login";
     let latestReleaseApkUrl = "";
     let latestReleaseTag = "";
 
+    function loadTheme() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.THEME));
+        return saved ? { ...DEFAULT_THEME, ...saved } : { ...DEFAULT_THEME };
+      } catch {
+        return { ...DEFAULT_THEME };
+      }
+    }
+
+    function saveTheme() {
+      localStorage.setItem(STORAGE_KEYS.THEME, JSON.stringify(currentTheme));
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      root.style.setProperty("--bg-main", theme.bgMain);
+      root.style.setProperty("--bg-surface", theme.bgSurface);
+      root.style.setProperty("--bg-card", theme.glass ? hexToRgba(theme.bgSurface, 0.78) : theme.bgSurface);
+      root.style.setProperty("--bg-card-solid", theme.bgSurface);
+      root.style.setProperty("--bg-topbar", hexToRgba(theme.bgMain, 0.86));
+      root.style.setProperty("--primary", theme.primary);
+      root.style.setProperty("--primary-dim", hexToRgba(theme.primary, 0.14));
+      root.style.setProperty("--secondary", theme.secondary);
+      root.style.setProperty("--secondary-dim", hexToRgba(theme.secondary, 0.14));
+      root.style.setProperty("--card-blur", theme.glass ? "12px" : "0px");
+      root.style.setProperty("--glow-shadow", theme.glow ? `0 4px 20px ${hexToRgba(theme.primary, 0.13)}` : "none");
+      root.style.setProperty("--ui-scale", theme.uiScale);
+      root.style.setProperty("--radius", theme.radius);
+
+      // Çentik (Notch) ve durum çubuğu rengini tema ile eşitle
+      const metaTheme = document.getElementById("metaThemeColor");
+      if (metaTheme) metaTheme.setAttribute("content", theme.bgMain);
+      if (window.AndroidBridge && typeof window.AndroidBridge.setStatusBarColor === "function") {
+        window.AndroidBridge.setStatusBarColor(theme.bgMain);
+      }
+
+      syncThemeControlsUI();
+      initParticles();
+    }
+
+    // Tema Kontrollerini Oluştur ve Senkronize Et
+    const presetGrid = document.getElementById("themePresetGrid");
+    THEME_PRESETS.forEach(p => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "theme-preset-btn";
+      btn.dataset.preset = p.id;
+      btn.innerHTML = `
+        <span class="swatch-pair">
+          <span class="swatch-dot" style="background:${p.primary}"></span>
+          <span class="swatch-dot" style="background:${p.secondary}"></span>
+        </span>
+        <span>${p.name}</span>
+      `;
+      btn.addEventListener("click", () => {
+        currentTheme.presetId = p.id;
+        currentTheme.bgMain = p.bgMain;
+        currentTheme.bgSurface = p.bgSurface;
+        currentTheme.primary = p.primary;
+        currentTheme.secondary = p.secondary;
+        saveTheme();
+        applyTheme(currentTheme);
+      });
+      presetGrid.appendChild(btn);
+    });
+
+    function syncThemeControlsUI() {
+      document.querySelectorAll(".theme-preset-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.preset === currentTheme.presetId);
+      });
+      document.getElementById("customPrimaryColor").value = currentTheme.primary;
+      document.getElementById("customSecondaryColor").value = currentTheme.secondary;
+      document.getElementById("toggleAnimBg").checked = currentTheme.animEnabled;
+      document.getElementById("toggleGlass").checked = currentTheme.glass;
+      document.getElementById("toggleGlow").checked = currentTheme.glow;
+
+      document.querySelectorAll("#shapeTypeGroup .pill-opt").forEach(b => {
+        b.classList.toggle("active", b.dataset.shape === currentTheme.shapeType);
+      });
+      document.querySelectorAll("#animSpeedGroup .pill-opt").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.speed) === Number(currentTheme.animSpeed));
+      });
+      document.querySelectorAll("#animDensityGroup .pill-opt").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.density) === Number(currentTheme.animDensity));
+      });
+      document.querySelectorAll("#uiScaleGroup .pill-opt").forEach(b => {
+        b.classList.toggle("active", b.dataset.scale === currentTheme.uiScale);
+      });
+      document.querySelectorAll("#radiusGroup .pill-opt").forEach(b => {
+        b.classList.toggle("active", b.dataset.radius === currentTheme.radius);
+      });
+    }
+
+    document.getElementById("customPrimaryColor").addEventListener("input", (e) => {
+      currentTheme.presetId = "custom";
+      currentTheme.primary = e.target.value;
+      saveTheme();
+      applyTheme(currentTheme);
+    });
+
+    document.getElementById("customSecondaryColor").addEventListener("input", (e) => {
+      currentTheme.presetId = "custom";
+      currentTheme.secondary = e.target.value;
+      saveTheme();
+      applyTheme(currentTheme);
+    });
+
+    document.getElementById("toggleAnimBg").addEventListener("change", (e) => {
+      currentTheme.animEnabled = e.target.checked;
+      saveTheme();
+      initParticles();
+    });
+
+    document.getElementById("toggleGlass").addEventListener("change", (e) => {
+      currentTheme.glass = e.target.checked;
+      saveTheme();
+      applyTheme(currentTheme);
+    });
+
+    document.getElementById("toggleGlow").addEventListener("change", (e) => {
+      currentTheme.glow = e.target.checked;
+      saveTheme();
+      applyTheme(currentTheme);
+    });
+
+    document.querySelectorAll("#shapeTypeGroup .pill-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTheme.shapeType = btn.dataset.shape;
+        saveTheme();
+        applyTheme(currentTheme);
+      });
+    });
+
+    document.querySelectorAll("#animSpeedGroup .pill-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTheme.animSpeed = Number(btn.dataset.speed);
+        saveTheme();
+        applyTheme(currentTheme);
+      });
+    });
+
+    document.querySelectorAll("#animDensityGroup .pill-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTheme.animDensity = Number(btn.dataset.density);
+        saveTheme();
+        applyTheme(currentTheme);
+      });
+    });
+
+    document.querySelectorAll("#uiScaleGroup .pill-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTheme.uiScale = btn.dataset.scale;
+        saveTheme();
+        applyTheme(currentTheme);
+      });
+    });
+
+    document.querySelectorAll("#radiusGroup .pill-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTheme.radius = btn.dataset.radius;
+        saveTheme();
+        applyTheme(currentTheme);
+      });
+    });
+
+    document.getElementById("resetThemeBtn").addEventListener("click", () => {
+      currentTheme = { ...DEFAULT_THEME };
+      saveTheme();
+      applyTheme(currentTheme);
+    });
+
+    // Arka Plan Animasyon Motoru (Canvas)
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initParticles();
+    });
+    resizeCanvas();
+
+    function initParticles() {
+      particles = [];
+      if (!currentTheme.animEnabled) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+      const count = currentTheme.animDensity;
+      for (let i = 0; i < count; i++) {
+        const isPrimary = i % 2 === 0;
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: currentTheme.shapeType === "streaks" ? (1.5 + Math.random() * 2.5) : (Math.random() - 0.5) * 0.7,
+          size: currentTheme.shapeType === "orbs" ? (16 + Math.random() * 28) : (2.5 + Math.random() * 6),
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.02,
+          sides: [3, 4, 6][i % 3],
+          color: isPrimary ? currentTheme.primary : currentTheme.secondary,
+          alpha: currentTheme.shapeType === "orbs" ? (0.06 + Math.random() * 0.08) : (0.22 + Math.random() * 0.35)
+        });
+      }
+    }
+
+    function drawPolygon(x, y, radius, sides, angle) {
+      ctx.beginPath();
+      for (let i = 0; i < sides; i++) {
+        const a = angle + (i * 2 * Math.PI) / sides;
+        const px = x + Math.cos(a) * radius;
+        const py = y + Math.sin(a) * radius;
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+    }
+
+    function animateBg() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (currentTheme.animEnabled) {
+        const spd = currentTheme.animSpeed;
+        for (const p of particles) {
+          p.x += p.vx * spd;
+          p.y += p.vy * spd;
+          p.angle += p.spin * spd;
+
+          if (p.x < -50) p.x = canvas.width + 50;
+          if (p.x > canvas.width + 50) p.x = -50;
+          if (p.y < -50) p.y = canvas.height + 50;
+          if (p.y > canvas.height + 50) p.y = -50;
+
+          ctx.save();
+          if (currentTheme.shapeType === "orbs") {
+            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
+            grad.addColorStop(0, hexToRgba(p.color, p.alpha * 1.6));
+            grad.addColorStop(1, hexToRgba(p.color, 0));
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (currentTheme.shapeType === "geometric") {
+            ctx.strokeStyle = hexToRgba(p.color, p.alpha);
+            ctx.lineWidth = 1.3;
+            drawPolygon(p.x, p.y, p.size * 1.6, p.sides, p.angle);
+            ctx.stroke();
+          } else if (currentTheme.shapeType === "streaks") {
+            ctx.strokeStyle = hexToRgba(p.color, p.alpha);
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x, p.y - p.size * 3.2);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = hexToRgba(p.color, p.alpha);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(animateBg);
+    }
+
+    // Yan Menü ve Görünüm Yönetimi
     const drawer = document.getElementById("navDrawer");
     const backdrop = document.getElementById("drawerBackdrop");
     const views = document.querySelectorAll(".view");
@@ -657,6 +1410,11 @@
       });
     });
 
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      showView("settingsView");
+    });
+
+    // Yerel Kullanıcı ve Oturum Yönetimi
     function getUsers() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)) || [];
@@ -696,7 +1454,7 @@
       }
       document.getElementById("drawerAvatar").textContent = session.username.slice(0, 2).toUpperCase();
       document.getElementById("drawerUsername").textContent = session.username;
-      document.getElementById("drawerSubtitle").textContent = (session.bio || "Çevrimdışı Mod") + " • v" + APP_VERSION;
+      document.getElementById("drawerSubtitle").textContent = (session.bio || "Çevrimdışı") + " • v" + APP_VERSION;
       document.getElementById("welcomeTitle").textContent = "Hoş geldin, " + session.username;
       document.getElementById("profileNameInput").value = session.username;
       document.getElementById("profileBioInput").value = session.bio || "";
@@ -784,6 +1542,7 @@
 
     document.getElementById("logoutBtn").addEventListener("click", () => setSession(null));
 
+    // Güncelleme Modalı
     const updateModal = document.getElementById("updateModal");
     const updateModalStatus = document.getElementById("updateModalStatus");
     const updateProgressWrap = document.getElementById("updateProgressWrap");
@@ -834,7 +1593,8 @@
         if (remoteVer && remoteVer !== APP_VERSION) {
           latestReleaseTag = remoteVer;
           latestReleaseApkUrl = apkAsset ? apkAsset.browser_download_url : data.html_url;
-          document.getElementById("drawerUpdateBadge").textContent = "Yeni: v" + remoteVer;
+          document.getElementById("drawerUpdateDot").classList.add("visible");
+          document.getElementById("drawerFooterVer").textContent = "Yeni: v" + remoteVer;
           window.onUpdateStatus("Yeni sürüm bulundu: v" + remoteVer, false);
           installUpdateActionBtn.style.display = "block";
 
@@ -868,6 +1628,9 @@
       }
     });
 
+    // Başlangıç
+    applyTheme(currentTheme);
+    animateBg();
     syncUIWithSession();
   </script>
 </body>
