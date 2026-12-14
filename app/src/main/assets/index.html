@@ -344,7 +344,7 @@
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 14px 14px calc(28px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 14px calc(28px + env(safe-area-inset-bottom, 0px));
       flex: 1;
     }
 
@@ -362,6 +362,39 @@
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Ana Sayfa Üst Animasyonlu İLLUSİON Sahnesi */
+    .home-hero-stage {
+      width: 100%;
+      height: clamp(74px, 15vw, 112px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: -2px;
+    }
+
+    #illusionCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Ortalı Hoş Geldin Alanı */
+    .welcome-center-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 16px;
+    }
+
+    .welcome-center-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.2px;
     }
 
     .card {
@@ -821,7 +854,7 @@
       </button>
       <div class="app-title">ILLU<span>SION</span></div>
     </div>
-    <span class="version-badge" id="topVersionBadge">v1.0.7</span>
+    <span class="version-badge" id="topVersionBadge">v1.0.8</span>
   </header>
 
   <!-- Yan Menü -->
@@ -833,7 +866,7 @@
           <div class="avatar-circle" id="drawerAvatar">IL</div>
           <div>
             <div class="drawer-username" id="drawerUsername">Misafir Kullanıcı</div>
-            <div class="drawer-sub" id="drawerSubtitle">Çevrimdışı • v1.0.7</div>
+            <div class="drawer-sub" id="drawerSubtitle">Çevrimdışı • v1.0.8</div>
           </div>
         </div>
       </div>
@@ -871,7 +904,7 @@
         </svg>
       </button>
 
-      <span class="footer-ver-label" id="drawerFooterVer">v1.0.7</span>
+      <span class="footer-ver-label" id="drawerFooterVer">v1.0.8</span>
 
       <button class="footer-icon-btn settings-btn" id="openSettingsBtn" aria-label="Ayarlar" title="Ayarlar ve Tema">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -920,25 +953,29 @@
 
     <!-- 2. ANA SAYFA -->
     <section class="view" id="homeView">
-      <div class="card card-glow">
-        <div class="card-header">
-          <h2 class="card-title" id="welcomeTitle">Hoş geldin</h2>
-          <span class="version-badge">Aktif</span>
-        </div>
+      <!-- Animasyonlu İLLUSİON Yazısı (Ana Sayfa Üstünde) -->
+      <div class="home-hero-stage">
+        <canvas id="illusionCanvas" aria-label="İLLUSİON"></canvas>
+      </div>
+
+      <!-- Ortalı Hoş Geldin (Kullanıcı Adı) Alanı -->
+      <div class="card card-glow welcome-center-box">
+        <h2 class="welcome-center-title" id="welcomeTitle">Hoş geldin</h2>
         <p class="muted-info">
-          Göz yormayan siyah ve neon cam göbeği arayüz, sade ikon yapısı ve uygulama içi güncelleme sistemi hazır.
+          Göz yormayan siyah ve cam göbeği arayüz, sade ikon yapısı ve uygulama içi güncelleme sistemi hazır.
         </p>
       </div>
 
+      <!-- Güncelleme Notları -->
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="notesCardTitle">Güncelleme Notları • v1.0.7</h3>
+          <h3 class="card-title" id="notesCardTitle">Güncelleme Notları • v1.0.8</h3>
           <span class="tag-secondary" id="notesTag">Yeni</span>
         </div>
         <ul class="notes-list" id="dynamicUpdateNotes">
-          <li><strong>Orijinal Siyah & Cam Göbeği Tema:</strong> İlk açılışta karışık renkler ve göz yoran parıltılar kaldırıldı; sade, profesyonel koyu arayüz varsayılan yapıldı.</li>
-          <li><strong>Kutusuz Sade İkonlar:</strong> Menü ve alt araç çubuğundaki ikonların arka plan dolguları kaldırılarak yalnızca net simge görünümüne geçildi.</li>
-          <li><strong>İsteğe Bağlı Tema Özelleştirme:</strong> Arka plan animasyonları ve farklı renk paletleri Ayarlar bölümünden istenildiği zaman açılabilir.</li>
+          <li><strong>Animasyonlu İLLUSİON Başlığı:</strong> Ana sayfanın üst kısmına dalga maskeli İLLUSİON animasyonu eklendi; karşılama alanı altına ortalı olarak taşındı.</li>
+          <li><strong>Orijinal Siyah & Cam Göbeği Tema:</strong> Varsayılan tema göz yormayan koyu yüzey ve cam göbeği tonlarında korundu.</li>
+          <li><strong>Kutusuz Sade İkonlar:</strong> Menü ve alt araç çubuğundaki ikonlar arka plansız ve sade yapıda tutuldu.</li>
         </ul>
       </div>
     </section>
@@ -1094,7 +1131,7 @@
     <div class="modal">
       <div class="card-header">
         <h3 class="card-title">Uygulama Güncellemeleri</h3>
-        <span class="version-badge" id="modalCurrentVer">Mevcut: v1.0.7</span>
+        <span class="version-badge" id="modalCurrentVer">Mevcut: v1.0.8</span>
       </div>
       <p class="muted-info" id="updateModalDesc">
         Resmi Illusion deposundan en son yayınlanan APK sürümü otomatik kontrol ediliyor.
@@ -1119,7 +1156,7 @@
   </div>
 
   <script>
-    const APP_VERSION = "1.0.7";
+    const APP_VERSION = "1.0.8";
     const GITHUB_REPO = "kem4lunsay/illusion";
     const STORAGE_KEYS = {
       USERS: "illusion_users",
@@ -1204,6 +1241,7 @@
 
       syncThemeControlsUI();
       initParticles();
+      resizeHeroCanvas();
     }
 
     const presetGrid = document.getElementById("themePresetGrid");
@@ -1348,6 +1386,7 @@
     window.addEventListener("resize", () => {
       resizeCanvas();
       initParticles();
+      resizeHeroCanvas();
     });
     resizeCanvas();
 
@@ -1386,7 +1425,173 @@
       ctx.closePath();
     }
 
-    function animateBg() {
+    // Ana Sayfa Üst İLLUSİON Dalga Maskeli Canvas Animasyonu
+    const heroCanvas = document.getElementById("illusionCanvas");
+    const heroCtx = heroCanvas.getContext("2d");
+    const maskCanvas = document.createElement("canvas");
+    const maskCtx = maskCanvas.getContext("2d");
+    const paintCanvas = document.createElement("canvas");
+    const paintCtx = paintCanvas.getContext("2d");
+
+    const HERO_SPEED = 0.5;
+    const HERO_LETTERS = ["İ", "L", "L", "U", "S", "İ", "O", "N"];
+    let heroViewW = 0;
+    let heroViewH = 0;
+    let heroDpr = 1;
+
+    function buildHeroMask() {
+      const w = paintCanvas.width;
+      const h = paintCanvas.height;
+      if (w <= 0 || h <= 0) return;
+
+      maskCanvas.width = w;
+      maskCanvas.height = h;
+      maskCtx.clearRect(0, 0, w, h);
+
+      const fontSize = Math.min(h * 0.68, w / 6.2);
+      const letterSpacing = fontSize * 0.14;
+      const dotRadius = fontSize * 0.068;
+      const dotOffsetY = fontSize * 0.14;
+
+      maskCtx.font = `900 ${fontSize}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      maskCtx.textBaseline = "middle";
+      maskCtx.textAlign = "center";
+
+      const widths = HERO_LETTERS.map((ch) =>
+        ch === "İ" ? maskCtx.measureText("I").width : maskCtx.measureText(ch).width
+      );
+
+      const totalWidth =
+        widths.reduce((acc, val) => acc + val, 0) +
+        letterSpacing * (HERO_LETTERS.length - 1);
+
+      let cursorX = (w - totalWidth) / 2;
+      const centerY = h * 0.54;
+
+      maskCtx.fillStyle = "#ffffff";
+
+      HERO_LETTERS.forEach((ch, idx) => {
+        const charW = widths[idx];
+        const charCenterX = cursorX + charW / 2;
+
+        if (ch === "İ") {
+          maskCtx.fillText("I", charCenterX, centerY);
+          const dotY = centerY - fontSize * 0.36 - dotOffsetY * 0.45;
+          maskCtx.beginPath();
+          maskCtx.arc(charCenterX, dotY, dotRadius, 0, Math.PI * 2);
+          maskCtx.fill();
+        } else {
+          maskCtx.fillText(ch, charCenterX, centerY);
+        }
+
+        cursorX += charW + letterSpacing;
+      });
+    }
+
+    function resizeHeroCanvas() {
+      const rect = heroCanvas.getBoundingClientRect();
+      heroViewW = Math.max(1, rect.width || 320);
+      heroViewH = Math.max(1, rect.height || 84);
+      heroDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      heroCanvas.width = Math.round(heroViewW * heroDpr);
+      heroCanvas.height = Math.round(heroViewH * heroDpr);
+
+      paintCanvas.width = Math.round(heroViewW * heroDpr);
+      paintCanvas.height = Math.round(heroViewH * heroDpr);
+
+      heroCtx.setTransform(heroDpr, 0, 0, heroDpr, 0, 0);
+      buildHeroMask();
+    }
+
+    function drawHeroWaves(timeSec) {
+      if (!paintCanvas.width || !paintCanvas.height || !maskCanvas.width || !maskCanvas.height) {
+        resizeHeroCanvas();
+      }
+      const t = timeSec * HERO_SPEED;
+      const w = paintCanvas.width;
+      const h = paintCanvas.height;
+
+      const c1 = currentTheme.primary || "#00D8EB";
+      const c2 = currentTheme.secondary || "#00D8EB";
+
+      paintCtx.globalCompositeOperation = "source-over";
+      paintCtx.clearRect(0, 0, w, h);
+
+      const baseGrad = paintCtx.createLinearGradient(0, h * 0.5, w, h * 0.5);
+      baseGrad.addColorStop(0.0, c1);
+      baseGrad.addColorStop(0.5, "#5ce6f2");
+      baseGrad.addColorStop(1.0, c2);
+      paintCtx.fillStyle = baseGrad;
+      paintCtx.fillRect(0, 0, w, h);
+
+      const ribbons = [
+        { color: hexToRgba(c1, 0.72), amp: h * 0.055, freq: 0.0085, speed: 1.15, phase: 0.0, yCenter: h * 0.5 },
+        { color: hexToRgba(c2, 0.68), amp: h * 0.048, freq: 0.0105, speed: -0.92, phase: 1.7, yCenter: h * 0.5 },
+        { color: hexToRgba(c1, 0.55), amp: h * 0.052, freq: 0.0075, speed: 0.78, phase: 3.3, yCenter: h * 0.5 },
+        { color: hexToRgba(c2, 0.45), amp: h * 0.042, freq: 0.012, speed: -1.08, phase: 4.9, yCenter: h * 0.5 }
+      ];
+
+      paintCtx.globalCompositeOperation = "screen";
+
+      ribbons.forEach((r) => {
+        const grad = paintCtx.createLinearGradient(0, r.yCenter - r.amp * 1.4, 0, r.yCenter + r.amp * 1.4);
+        grad.addColorStop(0, "rgba(0, 0, 0, 0)");
+        grad.addColorStop(0.5, r.color);
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+        paintCtx.beginPath();
+        const step = Math.max(4, Math.floor(w / 140));
+
+        for (let x = 0; x <= w + step; x += step) {
+          const yTop =
+            r.yCenter -
+            r.amp * 0.85 +
+            Math.sin(x * r.freq + t * r.speed + r.phase) * r.amp * 0.45;
+          if (x === 0) {
+            paintCtx.moveTo(x, yTop);
+          } else {
+            paintCtx.lineTo(x, yTop);
+          }
+        }
+
+        for (let x = w + step; x >= 0; x -= step) {
+          const yBot =
+            r.yCenter +
+            r.amp * 0.85 +
+            Math.cos(x * r.freq * 1.15 - t * r.speed * 0.85 + r.phase) * r.amp * 0.45;
+          paintCtx.lineTo(x, yBot);
+        }
+
+        paintCtx.closePath();
+        paintCtx.fillStyle = grad;
+        paintCtx.fill();
+      });
+
+      const centerGlow = paintCtx.createRadialGradient(
+        w * (0.5 + Math.sin(t * 0.7) * 0.18),
+        h * 0.5,
+        h * 0.04,
+        w * 0.5,
+        h * 0.5,
+        w * 0.48
+      );
+      centerGlow.addColorStop(0, "rgba(255, 255, 255, 0.22)");
+      centerGlow.addColorStop(0.55, hexToRgba(c1, 0.14));
+      centerGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+      paintCtx.fillStyle = centerGlow;
+      paintCtx.fillRect(0, 0, w, h);
+
+      paintCtx.globalCompositeOperation = "destination-in";
+      paintCtx.drawImage(maskCanvas, 0, 0);
+      paintCtx.globalCompositeOperation = "source-over";
+
+      heroCtx.clearRect(0, 0, heroViewW, heroViewH);
+      heroCtx.drawImage(paintCanvas, 0, 0, heroViewW, heroViewH);
+    }
+
+    function animateBg(now) {
+      const timeSec = (now || performance.now()) / 1000;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (currentTheme.animEnabled) {
         const spd = currentTheme.animSpeed;
@@ -1430,6 +1635,11 @@
           ctx.restore();
         }
       }
+
+      if (document.getElementById("homeView").classList.contains("active")) {
+        drawHeroWaves(timeSec);
+      }
+
       requestAnimationFrame(animateBg);
     }
 
@@ -1452,6 +1662,9 @@
       views.forEach(v => v.classList.toggle("active", v.id === viewId));
       navItems.forEach(btn => btn.classList.toggle("active", btn.dataset.view === viewId));
       toggleDrawer(false);
+      if (viewId === "homeView") {
+        requestAnimationFrame(() => resizeHeroCanvas());
+      }
     }
 
     navItems.forEach(btn => {
@@ -1776,7 +1989,8 @@
 
     // Başlangıç
     applyTheme(currentTheme);
-    animateBg();
+    resizeHeroCanvas();
+    requestAnimationFrame(animateBg);
     syncUIWithSession();
   </script>
 </body>
