@@ -56,10 +56,43 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.illusion.app.BuildConfig
 import com.illusion.app.model.ReleaseInfo
 import com.illusion.app.ui.components.IllusionCard
 import com.illusion.app.ui.theme.LocalIllusionTokens
+
+private fun summarizeReleaseNotes(rawBody: String): List<String> {
+    val lines = rawBody
+        .lines()
+        .map { it.trim() }
+        .filter { line ->
+            line.isNotBlank() &&
+                !line.startsWith("#") &&
+                !line.startsWith("```") &&
+                !line.startsWith("---")
+        }
+        .map { line ->
+            line.removePrefix("-")
+                .removePrefix("*")
+                .removePrefix("•")
+                .replace("**", "")
+                .replace("`", "")
+                .trim()
+        }
+        .filter { it.length > 3 }
+
+    if (lines.isNotEmpty()) {
+        return lines.take(4).map { item ->
+            if (item.length > 120) item.take(117) + "..." else item
+        }
+    }
+
+    val cleanText = rawBody.replace(Regex("\s+"), " ").trim()
+    return if (cleanText.isBlank()) {
+        listOf("Performans ve kararlılık iyileştirmeleri içerir.")
+    } else {
+        listOf(if (cleanText.length > 160) cleanText.take(157) + "..." else cleanText)
+    }
+}
 
 @Composable
 fun HomeScreen(
@@ -114,14 +147,14 @@ fun HomeScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+            .padding(horizontal = 20.dp, vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(18.dp)
+        verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
-        // Ortalı, Animasyonlu ve Modern ILLUSION Başlığı
+        // Ortalı, Animasyonlu ILLUSION Başlığı + Çerçevesiz Zarif Hoş Geldin Yazısı
         AnimatedVisibility(
             visible = visible,
-            enter = fadeIn(tween(650)) + slideInVertically(tween(650)) { -28 }
+            enter = fadeIn(tween(650)) + slideInVertically(tween(650)) { -24 }
         ) {
             Column(
                 modifier = Modifier
@@ -137,6 +170,7 @@ fun HomeScreen(
                         scaleY = breatheScale
                     },
                     style = TextStyle(
+                        fontFamily = tokens.fontFamily,
                         brush = Brush.linearGradient(
                             colors = listOf(Color.White, tokens.primary, Color.White),
                             start = Offset(shimmerX, 0f),
@@ -146,9 +180,9 @@ fun HomeScreen(
                         fontWeight = FontWeight.Black,
                         letterSpacing = 8.sp,
                         shadow = Shadow(
-                            color = tokens.primary.copy(alpha = glowPulse * 0.65f),
+                            color = tokens.primary.copy(alpha = glowPulse * 0.7f * tokens.logoGlowIntensity),
                             offset = Offset(0f, 0f),
-                            blurRadius = 28f
+                            blurRadius = 30f * tokens.logoGlowIntensity
                         )
                     )
                 )
@@ -157,8 +191,8 @@ fun HomeScreen(
 
                 Box(
                     modifier = Modifier
-                        .width((120 + 40 * glowPulse).dp)
-                        .height(3.dp)
+                        .width((110 + 36 * glowPulse).dp)
+                        .height(2.5.dp)
                         .clip(RoundedCornerShape(50))
                         .background(
                             Brush.horizontalGradient(
@@ -170,27 +204,31 @@ fun HomeScreen(
                             )
                         )
                 )
-            }
-        }
 
-        // Ortalı "Hoş geldin <kullanıcı>" kartı
-        AnimatedVisibility(
-            visible = visible,
-            enter = fadeIn(tween(750, delayMillis = 120)) + slideInVertically(tween(750, delayMillis = 120)) { 24 }
-        ) {
-            IllusionCard(accentHighlight = true) {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = "Hoş geldin ${userName.ifBlank { "Kullanıcı" }}",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = Color.White,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
+                Spacer(modifier = Modifier.height(18.dp))
+
+                // Çerçevesiz, sade ve modern Hoş geldin + Kullanıcı Adı
+                Text(
+                    text = "Hoş geldin",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color(0xFF94A3B8),
+                    letterSpacing = 1.5.sp,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = userName.ifBlank { "Kullanıcı" },
+                    textAlign = TextAlign.Center,
+                    style = TextStyle(
+                        fontFamily = tokens.fontFamily,
+                        brush = Brush.horizontalGradient(
+                            colors = listOf(Color.White, tokens.primary.copy(alpha = 0.9f), Color.White)
+                        ),
+                        fontSize = (24 * tokens.uiScale).sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.6.sp
                     )
-                }
+                )
             }
         }
 
@@ -256,80 +294,75 @@ fun HomeScreen(
             }
         }
 
-        // GitHub Releases Güncelleme Notları Kartı
+        // Sadece Özet Güncelleme Notlarını Gösteren Temiz Kart
         IllusionCard {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
-                    Text(
-                        text = "Güncelleme Notları",
-                        style = MaterialTheme.typography.titleLarge,
-                        color = Color.White
-                    )
-                    Text(
-                        text = "Mevcut Sürüm: v${BuildConfig.VERSION_NAME}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = tokens.primary
-                    )
-                }
+                Text(
+                    text = "Güncelleme Notları",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.White
+                )
 
                 IconButton(
                     onClick = onRefreshRelease,
-                    enabled = !isCheckingUpdate
+                    enabled = !isCheckingUpdate,
+                    modifier = Modifier.size(32.dp)
                 ) {
                     if (isCheckingUpdate) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
+                            modifier = Modifier.size(18.dp),
                             strokeWidth = 2.dp,
                             color = tokens.primary
                         )
                     } else {
                         Icon(
                             imageVector = Icons.Rounded.Refresh,
-                            contentDescription = "Notları Yenile",
-                            tint = tokens.primary
+                            contentDescription = "Yenile",
+                            tint = tokens.primary,
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
             HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
             Spacer(modifier = Modifier.height(12.dp))
 
             if (latestRelease != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = latestRelease.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = tokens.primary
-                    )
-                    if (latestRelease.publishedAt.isNotBlank()) {
-                        Text(
-                            text = latestRelease.publishedAt,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = Color(0xFF94A3B8)
-                        )
-                    }
+                val summaryItems = remember(latestRelease.body) {
+                    summarizeReleaseNotes(latestRelease.body)
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Text(
-                    text = latestRelease.body,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color(0xFFE2E8F0)
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    summaryItems.forEach { bullet ->
+                        Row(
+                            verticalAlignment = Alignment.Top,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .padding(top = 7.dp)
+                                    .size(6.dp)
+                                    .clip(RoundedCornerShape(50))
+                                    .background(tokens.primary)
+                            )
+                            Text(
+                                text = bullet,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color(0xFFE2E8F0),
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
             } else {
                 Text(
-                    text = updateStatusMessage ?: "GitHub Releases üzerinden sürüm notları bekleniyor...",
+                    text = updateStatusMessage ?: "Henüz güncelleme notu bulunmuyor.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color(0xFF94A3B8)
                 )

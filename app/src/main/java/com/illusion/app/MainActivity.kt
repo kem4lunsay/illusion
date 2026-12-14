@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
@@ -50,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -169,7 +171,6 @@ fun IllusionRootApp() {
     IllusionTheme(settings = settings) {
         val tokens = LocalIllusionTokens.current
 
-        // Oturum açık değilse Kayıt Ol / Giriş Yap ekranını göster
         if (activeAccount == null) {
             AuthScreen(
                 onLogin = { user, pass -> repo.loginAccount(user, pass) },
@@ -195,10 +196,32 @@ fun IllusionRootApp() {
 
         ModalNavigationDrawer(
             drawerState = drawerState,
+            scrimColor = Color.Black.copy(alpha = 0.45f),
             drawerContent = {
+                // Modern, Yüzen ve Yarı Saydam Cam Yan Menü
                 ModalDrawerSheet(
-                    modifier = Modifier.width(285.dp),
-                    drawerContainerColor = tokens.surface,
+                    modifier = Modifier
+                        .width(292.dp)
+                        .padding(vertical = 14.dp, horizontal = 12.dp)
+                        .shadow(
+                            elevation = 24.dp,
+                            shape = RoundedCornerShape(tokens.cornerRadius + 6.dp),
+                            ambientColor = tokens.primary.copy(alpha = 0.25f),
+                            spotColor = tokens.primary.copy(alpha = 0.25f)
+                        )
+                        .border(
+                            width = 1.dp,
+                            brush = Brush.verticalGradient(
+                                colors = listOf(
+                                    tokens.primary.copy(alpha = 0.48f),
+                                    Color.White.copy(alpha = 0.10f),
+                                    tokens.secondary.copy(alpha = 0.30f)
+                                )
+                            ),
+                            shape = RoundedCornerShape(tokens.cornerRadius + 6.dp)
+                        ),
+                    drawerShape = RoundedCornerShape(tokens.cornerRadius + 6.dp),
+                    drawerContainerColor = tokens.surface.copy(alpha = 0.68f),
                     drawerContentColor = Color.White
                 ) {
                     Column(
@@ -206,24 +229,86 @@ fun IllusionRootApp() {
                             .fillMaxHeight()
                             .statusBarsPadding()
                             .navigationBarsPadding()
-                            .padding(horizontal = 16.dp, vertical = 20.dp)
+                            .padding(horizontal = 16.dp, vertical = 18.dp)
                     ) {
-                        Text(
-                            text = "ILLUSION",
-                            style = TextStyle(
-                                brush = Brush.horizontalGradient(
-                                    colors = listOf(Color.White, tokens.primary)
-                                ),
-                                fontSize = 22.sp,
-                                fontWeight = FontWeight.Black,
-                                letterSpacing = 4.sp
-                            ),
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                        )
+                        // Marka Başlığı
+                        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+                            Text(
+                                text = "ILLUSION",
+                                style = TextStyle(
+                                    fontFamily = tokens.fontFamily,
+                                    brush = Brush.horizontalGradient(
+                                        colors = listOf(Color.White, tokens.primary)
+                                    ),
+                                    fontSize = 22.sp,
+                                    fontWeight = FontWeight.Black,
+                                    letterSpacing = 4.sp
+                                )
+                            )
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Box(
+                                modifier = Modifier
+                                    .width(48.dp)
+                                    .height(2.dp)
+                                    .clip(RoundedCornerShape(50))
+                                    .background(tokens.primary.copy(alpha = 0.8f))
+                            )
+                        }
 
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(18.dp))
 
-                        // Sadece Ana Sayfa ve Profilim sekmeleri
+                        // Kompakt Kullanıcı Kimlik Kartı
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(tokens.cornerRadius * 0.75f))
+                                .background(Color.White.copy(alpha = 0.05f))
+                                .border(
+                                    width = 1.dp,
+                                    color = Color.White.copy(alpha = 0.08f),
+                                    shape = RoundedCornerShape(tokens.cornerRadius * 0.75f)
+                                )
+                                .clickable {
+                                    currentScreen = AppScreen.PROFILE
+                                    scope.launch { drawerState.close() }
+                                }
+                                .padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(38.dp)
+                                    .clip(CircleShape)
+                                    .background(tokens.primary.copy(alpha = 0.18f))
+                                    .border(1.dp, tokens.primary, CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = settings.userName.trim().firstOrNull()?.uppercase() ?: "I",
+                                    fontWeight = FontWeight.Bold,
+                                    color = tokens.primary
+                                )
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = settings.userName,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = Color.White,
+                                    maxLines = 1
+                                )
+                                Text(
+                                    text = settings.userTagline,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = Color(0xFF94A3B8),
+                                    maxLines = 1
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(18.dp))
+
+                        // Ana Sayfa Sekmesi (Profilim sağ üst simgeye taşındı)
                         DrawerNavItem(
                             icon = Icons.Rounded.Home,
                             label = "Ana Sayfa",
@@ -234,27 +319,15 @@ fun IllusionRootApp() {
                             }
                         )
 
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        DrawerNavItem(
-                            icon = Icons.Rounded.Person,
-                            label = "Profilim",
-                            selected = currentScreen == AppScreen.PROFILE,
-                            onClick = {
-                                currentScreen = AppScreen.PROFILE
-                                scope.launch { drawerState.close() }
-                            }
-                        )
-
                         Spacer(modifier = Modifier.weight(1f))
                         HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
-                        Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
 
-                        // Alt bar: Sürüm + Çıkış ikonu + Ayarlar dişli ikonu
+                        // Alt bar: Sürüm + Çıkış + Ayarlar dişli ikonu
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 6.dp),
+                                .padding(horizontal = 4.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -267,7 +340,7 @@ fun IllusionRootApp() {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Box(
                                     modifier = Modifier
-                                        .size(42.dp)
+                                        .size(40.dp)
                                         .clip(RoundedCornerShape(12.dp))
                                         .background(Color(0xFFF87171).copy(alpha = 0.10f))
                                         .border(
@@ -286,24 +359,24 @@ fun IllusionRootApp() {
                                         imageVector = Icons.AutoMirrored.Rounded.Logout,
                                         contentDescription = "Çıkış Yap",
                                         tint = Color(0xFFF87171),
-                                        modifier = Modifier.size(19.dp)
+                                        modifier = Modifier.size(18.dp)
                                     )
                                 }
 
                                 Box(
                                     modifier = Modifier
-                                        .size(42.dp)
+                                        .size(40.dp)
                                         .clip(RoundedCornerShape(12.dp))
                                         .background(
                                             if (currentScreen == AppScreen.SETTINGS)
-                                                tokens.primary.copy(alpha = 0.20f)
+                                                tokens.primary.copy(alpha = 0.22f)
                                             else Color.White.copy(alpha = 0.06f)
                                         )
                                         .border(
                                             width = 1.dp,
                                             color = if (currentScreen == AppScreen.SETTINGS)
                                                 tokens.primary
-                                            else Color.White.copy(alpha = 0.10f),
+                                            else Color.White.copy(alpha = 0.12f),
                                             shape = RoundedCornerShape(12.dp)
                                         )
                                         .clickable {
@@ -316,7 +389,7 @@ fun IllusionRootApp() {
                                         imageVector = Icons.Rounded.Settings,
                                         contentDescription = "Ayarlar",
                                         tint = if (currentScreen == AppScreen.SETTINGS) tokens.primary else Color.White,
-                                        modifier = Modifier.size(20.dp)
+                                        modifier = Modifier.size(19.dp)
                                     )
                                 }
                             }
@@ -334,8 +407,10 @@ fun IllusionRootApp() {
                                 .fillMaxWidth()
                                 .statusBarsPadding()
                                 .padding(horizontal = 12.dp, vertical = 6.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
+                            // Sol üst: Yan menü butonu
                             IconButton(
                                 onClick = { scope.launch { drawerState.open() } }
                             ) {
@@ -344,6 +419,40 @@ fun IllusionRootApp() {
                                     contentDescription = "Menü",
                                     tint = Color.White,
                                     modifier = Modifier.size(26.dp)
+                                )
+                            }
+
+                            // En üst sağ köşe: Sadece Profilim simgesi
+                            Box(
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .background(
+                                        if (currentScreen == AppScreen.PROFILE)
+                                            tokens.primary.copy(alpha = 0.22f)
+                                        else tokens.surface.copy(alpha = 0.65f)
+                                    )
+                                    .border(
+                                        width = 1.dp,
+                                        color = if (currentScreen == AppScreen.PROFILE)
+                                            tokens.primary
+                                        else tokens.primary.copy(alpha = 0.40f),
+                                        shape = CircleShape
+                                    )
+                                    .clickable {
+                                        currentScreen = if (currentScreen == AppScreen.PROFILE) {
+                                            AppScreen.HOME
+                                        } else {
+                                            AppScreen.PROFILE
+                                        }
+                                    },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Person,
+                                    contentDescription = "Profilim",
+                                    tint = if (currentScreen == AppScreen.PROFILE) tokens.primary else Color.White,
+                                    modifier = Modifier.size(21.dp)
                                 )
                             }
                         }
@@ -390,6 +499,12 @@ fun IllusionRootApp() {
                                     settings = updated
                                     repo.saveSettings(updated)
                                 },
+                                onResetVisualDefaults = {
+                                    settings = repo.resetVisualSettings(
+                                        currentName = settings.userName,
+                                        currentTagline = settings.userTagline
+                                    )
+                                },
                                 latestRelease = latestRelease,
                                 isCheckingUpdate = isCheckingUpdate,
                                 updateAvailable = updateAvailable,
@@ -422,12 +537,12 @@ private fun DrawerNavItem(
             .fillMaxWidth()
             .clip(shape)
             .background(
-                if (selected) tokens.primary.copy(alpha = 0.16f)
+                if (selected) tokens.primary.copy(alpha = 0.18f)
                 else Color.Transparent
             )
             .border(
                 width = 1.dp,
-                color = if (selected) tokens.primary.copy(alpha = 0.5f) else Color.Transparent,
+                color = if (selected) tokens.primary.copy(alpha = 0.55f) else Color.Transparent,
                 shape = shape
             )
             .clickable(onClick = onClick)

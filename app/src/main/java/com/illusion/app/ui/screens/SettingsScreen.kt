@@ -27,7 +27,9 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -57,7 +59,9 @@ import androidx.compose.ui.unit.dp
 import com.illusion.app.BuildConfig
 import com.illusion.app.model.AppSettingsState
 import com.illusion.app.model.BgEffectType
+import com.illusion.app.model.BorderThicknessPreset
 import com.illusion.app.model.BuiltInPresets
+import com.illusion.app.model.FontStylePreset
 import com.illusion.app.model.ParticleStyle
 import com.illusion.app.model.ReleaseInfo
 import com.illusion.app.ui.components.IllusionCard
@@ -75,6 +79,7 @@ private val CustomColorSwatches = listOf(
 fun SettingsScreen(
     settings: AppSettingsState,
     onUpdateSettings: (AppSettingsState) -> Unit,
+    onResetVisualDefaults: () -> Unit,
     latestRelease: ReleaseInfo?,
     isCheckingUpdate: Boolean,
     updateAvailable: Boolean,
@@ -128,7 +133,7 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
             Text(
-                text = "Hazır Renk Paletleri",
+                text = "Hazır Renk Paletleri (8 Tema)",
                 style = MaterialTheme.typography.titleMedium,
                 color = Color(0xFFCBD5E1)
             )
@@ -221,9 +226,7 @@ fun SettingsScreen(
                         ColorDot(
                             color = Color(hex),
                             selected = settings.customPrimaryHex == hex,
-                            onClick = {
-                                onUpdateSettings(settings.copy(customPrimaryHex = hex))
-                            }
+                            onClick = { onUpdateSettings(settings.copy(customPrimaryHex = hex)) }
                         )
                     }
                 }
@@ -266,9 +269,7 @@ fun SettingsScreen(
                         ColorDot(
                             color = Color(hex),
                             selected = settings.customSecondaryHex == hex,
-                            onClick = {
-                                onUpdateSettings(settings.copy(customSecondaryHex = hex))
-                            }
+                            onClick = { onUpdateSettings(settings.copy(customSecondaryHex = hex)) }
                         )
                     }
                 }
@@ -301,24 +302,143 @@ fun SettingsScreen(
             HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
             Spacer(modifier = Modifier.height(12.dp))
 
+            // Cam Efekti ve Saydamlık
             SettingSwitchRow(
-                title = "Cam Efekti",
-                subtitle = "Kart yüzeylerinde yarı saydam derinlik katmanı",
+                title = "Cam Efekti (Glassmorphism)",
+                subtitle = "Kart ve menü yüzeylerinde yarı saydam derinlik katmanı",
                 checked = settings.glassEffect,
                 onCheckedChange = { onUpdateSettings(settings.copy(glassEffect = it)) }
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            if (settings.glassEffect) {
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text("Cam Saydamlık Yoğunluğu", style = MaterialTheme.typography.bodyMedium, color = Color(0xFFCBD5E1))
+                    Text(
+                        text = "%${(settings.glassOpacity * 100).roundToInt()}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = tokens.primary
+                    )
+                }
+                Slider(
+                    value = settings.glassOpacity,
+                    onValueChange = { onUpdateSettings(settings.copy(glassOpacity = it)) },
+                    valueRange = 0.35f..0.95f,
+                    colors = SliderDefaults.colors(
+                        thumbColor = tokens.primary,
+                        activeTrackColor = tokens.primary,
+                        inactiveTrackColor = Color.White.copy(alpha = 0.15f)
+                    )
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
 
             SettingSwitchRow(
                 title = "Kenar Işıltısı",
-                subtitle = "Kart kenarlarında tema rengiyle ışık çerçevesi",
+                subtitle = "Kart ve menü kenarlarında tema rengiyle ışık çerçevesi",
                 checked = settings.edgeGlow,
                 onCheckedChange = { onUpdateSettings(settings.copy(edgeGlow = it)) }
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = "Çerçeve Çizgi Kalınlığı",
+                style = MaterialTheme.typography.titleMedium,
+                color = Color.White
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                BorderThicknessPreset.entries.forEach { thick ->
+                    val selected = settings.borderThickness == thick
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(tokens.cornerRadius * 0.6f))
+                            .background(
+                                if (selected) tokens.primary.copy(alpha = 0.18f)
+                                else Color.White.copy(alpha = 0.05f)
+                            )
+                            .border(
+                                width = 1.dp,
+                                color = if (selected) tokens.primary else Color.White.copy(alpha = 0.12f),
+                                shape = RoundedCornerShape(tokens.cornerRadius * 0.6f)
+                            )
+                            .clickable { onUpdateSettings(settings.copy(borderThickness = thick)) }
+                            .padding(vertical = 10.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = thick.label,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (selected) tokens.primary else Color(0xFFCBD5E1)
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
             HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Tipografi & Logo Işıltısı
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.TextFields,
+                    contentDescription = null,
+                    tint = tokens.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(
+                    text = "Yazı Tipi ve Görünüm",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FontStylePreset.entries.forEach { font ->
+                    val selected = settings.fontStyle == font
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(tokens.cornerRadius * 0.6f))
+                            .background(
+                                if (selected) tokens.primary.copy(alpha = 0.18f)
+                                else Color.White.copy(alpha = 0.05f)
+                            )
+                            .border(
+                                width = 1.dp,
+                                color = if (selected) tokens.primary else Color.White.copy(alpha = 0.12f),
+                                shape = RoundedCornerShape(tokens.cornerRadius * 0.6f)
+                            )
+                            .clickable { onUpdateSettings(settings.copy(fontStyle = font)) }
+                            .padding(vertical = 10.dp, horizontal = 4.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = font.label,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (selected) tokens.primary else Color(0xFFCBD5E1),
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+
             Spacer(modifier = Modifier.height(12.dp))
 
             Row(
@@ -343,8 +463,6 @@ fun SettingsScreen(
                 )
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -367,43 +485,72 @@ fun SettingsScreen(
                 )
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text("Başlık Işıltı Şiddeti", style = MaterialTheme.typography.titleMedium, color = Color.White)
+                Text(
+                    text = "%${(settings.logoGlowIntensity * 100).roundToInt()}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = tokens.primary
+                )
+            }
+            Slider(
+                value = settings.logoGlowIntensity,
+                onValueChange = { onUpdateSettings(settings.copy(logoGlowIntensity = it)) },
+                valueRange = 0f..1.2f,
+                colors = SliderDefaults.colors(
+                    thumbColor = tokens.primary,
+                    activeTrackColor = tokens.primary,
+                    inactiveTrackColor = Color.White.copy(alpha = 0.15f)
+                )
+            )
 
+            Spacer(modifier = Modifier.height(10.dp))
+            HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Arka Plan Gradyanı ve Efektleri (5 Mod)
             Text(
-                text = "Arka Plan Gradyanı",
+                text = "Arka Plan Atmosferi",
                 style = MaterialTheme.typography.titleMedium,
                 color = Color.White
             )
             Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                BgEffectType.entries.forEach { effect ->
-                    val selected = settings.bgEffect == effect
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(tokens.cornerRadius * 0.6f))
-                            .background(
-                                if (selected) tokens.primary.copy(alpha = 0.18f)
-                                else Color.White.copy(alpha = 0.05f)
-                            )
-                            .border(
-                                width = 1.dp,
-                                color = if (selected) tokens.primary else Color.White.copy(alpha = 0.12f),
-                                shape = RoundedCornerShape(tokens.cornerRadius * 0.6f)
-                            )
-                            .clickable { onUpdateSettings(settings.copy(bgEffect = effect)) }
-                            .padding(vertical = 10.dp, horizontal = 6.dp),
-                        contentAlignment = Alignment.Center
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                BgEffectType.entries.chunked(2).forEach { rowEffects ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text(
-                            text = effect.label,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = if (selected) tokens.primary else Color(0xFFCBD5E1),
-                            maxLines = 1
-                        )
+                        rowEffects.forEach { effect ->
+                            val selected = settings.bgEffect == effect
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(tokens.cornerRadius * 0.6f))
+                                    .background(
+                                        if (selected) tokens.primary.copy(alpha = 0.18f)
+                                        else Color.White.copy(alpha = 0.05f)
+                                    )
+                                    .border(
+                                        width = 1.dp,
+                                        color = if (selected) tokens.primary else Color.White.copy(alpha = 0.12f),
+                                        shape = RoundedCornerShape(tokens.cornerRadius * 0.6f)
+                                    )
+                                    .clickable { onUpdateSettings(settings.copy(bgEffect = effect)) }
+                                    .padding(vertical = 10.dp, horizontal = 6.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = effect.label,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (selected) tokens.primary else Color(0xFFCBD5E1),
+                                    maxLines = 1
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -412,7 +559,7 @@ fun SettingsScreen(
             HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Animasyonlu Arka Plan Partikülleri Kontrolü
+            // Animasyonlu Arka Plan Partikülleri (6 Mod + Yoğunluk + Hız)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -491,6 +638,45 @@ fun SettingsScreen(
                         inactiveTrackColor = Color.White.copy(alpha = 0.15f)
                     )
                 )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text("Partikül Akış Hızı", style = MaterialTheme.typography.bodyMedium, color = Color(0xFFCBD5E1))
+                    Text(
+                        text = "${String.format("%.1f", settings.particleSpeed)}x",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = tokens.primary
+                    )
+                }
+                Slider(
+                    value = settings.particleSpeed,
+                    onValueChange = { onUpdateSettings(settings.copy(particleSpeed = it)) },
+                    valueRange = 0.4f..2.0f,
+                    colors = SliderDefaults.colors(
+                        thumbColor = tokens.primary,
+                        activeTrackColor = tokens.primary,
+                        inactiveTrackColor = Color.White.copy(alpha = 0.15f)
+                    )
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+            OutlinedButton(
+                onClick = onResetVisualDefaults,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(tokens.cornerRadius * 0.7f),
+                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.18f))
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.RestartAlt,
+                    contentDescription = null,
+                    tint = Color(0xFFCBD5E1),
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Tema Ayarlarını Varsayılana Sıfırla", color = Color(0xFFCBD5E1))
             }
         }
 

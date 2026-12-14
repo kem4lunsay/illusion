@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -102,11 +101,11 @@ fun AuthScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Ortalı, akışkan ışık geçişli ILLUSION logosu
             Text(
                 text = "ILLUSION",
                 textAlign = TextAlign.Center,
                 style = TextStyle(
+                    fontFamily = tokens.fontFamily,
                     brush = Brush.linearGradient(
                         colors = listOf(Color.White, tokens.primary, Color.White),
                         start = Offset(shimmerOffset, 0f),
@@ -144,7 +143,6 @@ fun AuthScreen(
             Spacer(modifier = Modifier.height(28.dp))
 
             IllusionCard(accentHighlight = true) {
-                // Giriş Yap / Kayıt Ol Sekme Seçici
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

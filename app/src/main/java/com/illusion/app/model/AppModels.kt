@@ -9,6 +9,8 @@ enum class AppScreen {
 enum class BgEffectType(val label: String) {
     RADIAL_GLOW("Radyal Işıltı"),
     AMBIENT_MESH("Derin Gradyan"),
+    AURORA_WAVE("Aurora Dalgası"),
+    CYBER_GRID("Siber Izgara"),
     PURE_DARK("Saf Karanlık")
 }
 
@@ -16,7 +18,21 @@ enum class ParticleStyle(val label: String) {
     NONE("Kapalı"),
     FLOATING_ORBS("Yüzen Küreler"),
     STARFIELD("Yıldız Tozu"),
-    CONSTELLATION("Ağ Bağlantısı")
+    CONSTELLATION("Ağ Bağlantısı"),
+    CYBER_RAIN("Dijital Yağmur"),
+    EMBER_RISE("Yükselen Kıvılcım")
+}
+
+enum class FontStylePreset(val label: String) {
+    MODERN_SANS("Modern Sans"),
+    TECH_MONO("Teknik Mono"),
+    ELEGANT_SERIF("Zarif Serif")
+}
+
+enum class BorderThicknessPreset(val label: String, val widthDp: Float) {
+    THIN("İnce", 0.8f),
+    NORMAL("Orta", 1.2f),
+    BOLD("Belirgin", 2.0f)
 }
 
 data class UserAccount(
@@ -83,6 +99,22 @@ val BuiltInPresets = listOf(
         surfaceHex = 0xFF1A140C,
         primaryHex = 0xFFF59E0B,
         secondaryHex = 0xFFB45309
+    ),
+    ThemePreset(
+        id = "crimson_noir",
+        name = "Kızıl Gece",
+        bgHex = 0xFF0D0608,
+        surfaceHex = 0xFF1A0D12,
+        primaryHex = 0xFFF43F5E,
+        secondaryHex = 0xFFBE123C
+    ),
+    ThemePreset(
+        id = "cyber_violet",
+        name = "Siber Mor",
+        bgHex = 0xFF090611,
+        surfaceHex = 0xFF140E24,
+        primaryHex = 0xFFC084FC,
+        secondaryHex = 0xFF7E22CE
     )
 )
 
@@ -94,12 +126,17 @@ data class AppSettingsState(
     val customPrimaryHex: Long = 0xFF00D8EB,
     val customSecondaryHex: Long = 0xFF007791,
     val glassEffect: Boolean = true,
+    val glassOpacity: Float = 0.72f,
     val edgeGlow: Boolean = true,
+    val borderThickness: BorderThicknessPreset = BorderThicknessPreset.NORMAL,
     val uiScale: Float = 1.0f,
     val cornerRadius: Float = 18f,
+    val fontStyle: FontStylePreset = FontStylePreset.MODERN_SANS,
+    val logoGlowIntensity: Float = 0.75f,
     val bgEffect: BgEffectType = BgEffectType.RADIAL_GLOW,
     val particleStyle: ParticleStyle = ParticleStyle.FLOATING_ORBS,
     val particleDensity: Float = 1.0f,
+    val particleSpeed: Float = 1.0f,
     val autoCheckUpdates: Boolean = true
 ) {
     val activePreset: ThemePreset

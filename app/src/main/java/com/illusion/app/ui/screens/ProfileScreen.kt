@@ -187,7 +187,6 @@ fun ProfileScreen(
             }
         }
 
-        // Oturum Yönetimi (Çıkış Yap)
         IllusionCard {
             Text(
                 text = "Hesap ve Oturum",
@@ -196,7 +195,7 @@ fun ProfileScreen(
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Oturumunuz aktif olarak korunuyor. Farklı bir hesaba geçmek için çıkış yapabilirsiniz.",
+                text = "Oturumunuz cihazda açık tutuluyor. Çıkış yaptığınızda giriş ekranına yönlendirilirsiniz.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = Color(0xFF94A3B8)
             )

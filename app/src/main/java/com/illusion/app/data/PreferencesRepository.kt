@@ -3,6 +3,8 @@ package com.illusion.app.data
 import android.content.Context
 import com.illusion.app.model.AppSettingsState
 import com.illusion.app.model.BgEffectType
+import com.illusion.app.model.BorderThicknessPreset
+import com.illusion.app.model.FontStylePreset
 import com.illusion.app.model.ParticleStyle
 import com.illusion.app.model.ReleaseInfo
 import com.illusion.app.model.UserAccount
@@ -13,9 +15,6 @@ import java.security.MessageDigest
 class PreferencesRepository(context: Context) {
     private val prefs = context.getSharedPreferences("illusion_native_prefs", Context.MODE_PRIVATE)
 
-    // =========================================================================
-    // KULLANICI KAYIT / GİRİŞ / KALICI OTURUM YÖNETİMİ
-    // =========================================================================
     private fun hashPassword(raw: String): String {
         val bytes = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
         return bytes.joinToString("") { "%02x".format(it) }
@@ -139,15 +138,18 @@ class PreferencesRepository(context: Context) {
         prefs.edit().remove("active_session_username").apply()
     }
 
-    // =========================================================================
-    // TEMA & AYARLAR YÖNETİMİ
-    // =========================================================================
     fun loadSettings(): AppSettingsState {
         val effectName = prefs.getString("bg_effect", BgEffectType.RADIAL_GLOW.name) ?: BgEffectType.RADIAL_GLOW.name
         val effect = runCatching { BgEffectType.valueOf(effectName) }.getOrDefault(BgEffectType.RADIAL_GLOW)
 
         val pStyleName = prefs.getString("particle_style", ParticleStyle.FLOATING_ORBS.name) ?: ParticleStyle.FLOATING_ORBS.name
         val pStyle = runCatching { ParticleStyle.valueOf(pStyleName) }.getOrDefault(ParticleStyle.FLOATING_ORBS)
+
+        val fStyleName = prefs.getString("font_style", FontStylePreset.MODERN_SANS.name) ?: FontStylePreset.MODERN_SANS.name
+        val fStyle = runCatching { FontStylePreset.valueOf(fStyleName) }.getOrDefault(FontStylePreset.MODERN_SANS)
+
+        val bThickName = prefs.getString("border_thickness", BorderThicknessPreset.NORMAL.name) ?: BorderThicknessPreset.NORMAL.name
+        val bThick = runCatching { BorderThicknessPreset.valueOf(bThickName) }.getOrDefault(BorderThicknessPreset.NORMAL)
 
         val session = getActiveSessionUser()
 
@@ -159,12 +161,17 @@ class PreferencesRepository(context: Context) {
             customPrimaryHex = prefs.getLong("custom_primary", 0xFF00D8EB),
             customSecondaryHex = prefs.getLong("custom_secondary", 0xFF007791),
             glassEffect = prefs.getBoolean("glass_effect", true),
+            glassOpacity = prefs.getFloat("glass_opacity", 0.72f),
             edgeGlow = prefs.getBoolean("edge_glow", true),
+            borderThickness = bThick,
             uiScale = prefs.getFloat("ui_scale", 1.0f),
             cornerRadius = prefs.getFloat("corner_radius", 18f),
+            fontStyle = fStyle,
+            logoGlowIntensity = prefs.getFloat("logo_glow_intensity", 0.75f),
             bgEffect = effect,
             particleStyle = pStyle,
             particleDensity = prefs.getFloat("particle_density", 1.0f),
+            particleSpeed = prefs.getFloat("particle_speed", 1.0f),
             autoCheckUpdates = prefs.getBoolean("auto_check_updates", true)
         )
     }
@@ -178,14 +185,28 @@ class PreferencesRepository(context: Context) {
             .putLong("custom_primary", s.customPrimaryHex)
             .putLong("custom_secondary", s.customSecondaryHex)
             .putBoolean("glass_effect", s.glassEffect)
+            .putFloat("glass_opacity", s.glassOpacity)
             .putBoolean("edge_glow", s.edgeGlow)
+            .putString("border_thickness", s.borderThickness.name)
             .putFloat("ui_scale", s.uiScale)
             .putFloat("corner_radius", s.cornerRadius)
+            .putString("font_style", s.fontStyle.name)
+            .putFloat("logo_glow_intensity", s.logoGlowIntensity)
             .putString("bg_effect", s.bgEffect.name)
             .putString("particle_style", s.particleStyle.name)
             .putFloat("particle_density", s.particleDensity)
+            .putFloat("particle_speed", s.particleSpeed)
             .putBoolean("auto_check_updates", s.autoCheckUpdates)
             .apply()
+    }
+
+    fun resetVisualSettings(currentName: String, currentTagline: String): AppSettingsState {
+        val defaults = AppSettingsState(
+            userName = currentName,
+            userTagline = currentTagline
+        )
+        saveSettings(defaults)
+        return defaults
     }
 
     fun saveCachedRelease(release: ReleaseInfo) {
