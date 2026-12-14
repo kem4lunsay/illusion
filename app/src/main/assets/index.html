@@ -53,7 +53,6 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Arka Plan Animasyon Canvas (Varsayılan kapalı, ayarlardan açılabilir) */
     #bgCanvas {
       position: fixed;
       inset: 0;
@@ -63,7 +62,6 @@
       pointer-events: none;
     }
 
-    /* Üst Bar & Çentik (Notch) Uyumu */
     .topbar {
       position: sticky;
       top: 0;
@@ -88,7 +86,6 @@
       gap: 10px;
     }
 
-    /* Arka plansız, sade üç çizgi ikonu */
     .menu-btn {
       width: 34px;
       height: 34px;
@@ -138,7 +135,6 @@
       border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
     }
 
-    /* Yan Menü (Navigation Drawer) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -191,7 +187,6 @@
       gap: 10px;
     }
 
-    /* Sade, kutusuz/arka plansız baş harf logosu */
     .avatar-circle {
       width: 32px;
       height: 32px;
@@ -243,7 +238,6 @@
       transition: all 0.16s ease;
     }
 
-    /* Sadece simge: arka plan kutusu veya dolgu yok */
     .nav-icon-box {
       width: 20px;
       height: 20px;
@@ -271,7 +265,6 @@
       transform: scale(0.98);
     }
 
-    /* Alt Kısım: Arka plansız sade ikonlar (Solda Güncelle, Sağda Ayarlar) */
     .drawer-footer {
       border-top: 1px solid var(--border);
       padding-top: 12px;
@@ -337,14 +330,13 @@
       letter-spacing: 0.4px;
     }
 
-    /* Ana İçerik */
     .container {
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 12px 14px calc(28px + env(safe-area-inset-bottom, 0px));
+      padding: 10px 14px calc(28px + env(safe-area-inset-bottom, 0px));
       flex: 1;
     }
 
@@ -364,14 +356,15 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Ana Sayfa Üst Animasyonlu İLLUSİON Sahnesi */
     .home-hero-stage {
       width: 100%;
-      height: clamp(74px, 15vw, 112px);
+      height: clamp(104px, 23vw, 146px);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: -2px;
+      position: relative;
+      margin-top: 2px;
+      margin-bottom: 2px;
     }
 
     #illusionCanvas {
@@ -380,18 +373,25 @@
       display: block;
     }
 
-    /* Ortalı Hoş Geldin Alanı */
     .welcome-center-box {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 14px 16px;
+      gap: 7px;
+      padding: 16px 16px;
+    }
+
+    .welcome-title-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
     }
 
     .welcome-center-title {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--text-main);
       letter-spacing: 0.2px;
@@ -465,7 +465,6 @@
       background: var(--primary);
     }
 
-    /* Form ve Butonlar */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -568,7 +567,6 @@
       transform: scale(0.98);
     }
 
-    /* Buton İçi Yükleniyor Animasyonu */
     .btn-spinner {
       width: 15px;
       height: 15px;
@@ -611,7 +609,6 @@
       line-height: 1.46;
     }
 
-    /* Ayarlar & Tema Stüdyosu Kontrolleri */
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -688,7 +685,6 @@
       color: var(--text-muted);
     }
 
-    /* Switch */
     .switch {
       position: relative;
       width: 42px;
@@ -734,7 +730,6 @@
       background: var(--primary);
     }
 
-    /* Segmented Pills */
     .pill-group {
       display: flex;
       flex-wrap: wrap;
@@ -787,7 +782,6 @@
       cursor: pointer;
     }
 
-    /* Güncelleme Modalı */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -841,10 +835,8 @@
 </head>
 <body>
 
-  <!-- Arka Plan Animasyon Canvas (Varsayılan kapalı) -->
   <canvas id="bgCanvas"></canvas>
 
-  <!-- Üst Bar -->
   <header class="topbar">
     <div class="topbar-left">
       <button class="menu-btn" id="openDrawerBtn" aria-label="Menüyü Aç">
@@ -857,7 +849,6 @@
     <span class="version-badge" id="topVersionBadge">v1.0.8</span>
   </header>
 
-  <!-- Yan Menü -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="navDrawer">
     <div>
@@ -893,7 +884,6 @@
       </nav>
     </div>
 
-    <!-- Alt Kısım: Arka plansız sade ikonlar (Solda Güncelle, Sağda Ayarlar) -->
     <div class="drawer-footer">
       <button class="footer-icon-btn update-btn" id="openUpdateModalBtn" aria-label="Güncellemeler" title="Güncellemeler">
         <span class="update-dot" id="drawerUpdateDot"></span>
@@ -915,10 +905,8 @@
     </div>
   </aside>
 
-  <!-- Ana İçerik -->
   <main class="container">
 
-    <!-- 1. GİRİŞ / KAYIT -->
     <section class="view" id="authView">
       <div class="card card-glow">
         <div class="card-header">
@@ -951,36 +939,34 @@
       </div>
     </section>
 
-    <!-- 2. ANA SAYFA -->
     <section class="view" id="homeView">
-      <!-- Animasyonlu İLLUSİON Yazısı (Ana Sayfa Üstünde) -->
       <div class="home-hero-stage">
         <canvas id="illusionCanvas" aria-label="İLLUSİON"></canvas>
       </div>
 
-      <!-- Ortalı Hoş Geldin (Kullanıcı Adı) Alanı -->
       <div class="card card-glow welcome-center-box">
-        <h2 class="welcome-center-title" id="welcomeTitle">Hoş geldin</h2>
+        <div class="welcome-title-row">
+          <h2 class="welcome-center-title" id="welcomeTitle">Hoş geldin</h2>
+          <span class="version-badge">Aktif</span>
+        </div>
         <p class="muted-info">
-          Göz yormayan siyah ve cam göbeği arayüz, sade ikon yapısı ve uygulama içi güncelleme sistemi hazır.
+          Göz yormayan siyah ve neon cam göbeği arayüz, sade ikon yapısı ve uygulama içi güncelleme sistemi hazır.
         </p>
       </div>
 
-      <!-- Güncelleme Notları -->
       <div class="card">
         <div class="card-header">
           <h3 class="card-title" id="notesCardTitle">Güncelleme Notları • v1.0.8</h3>
           <span class="tag-secondary" id="notesTag">Yeni</span>
         </div>
         <ul class="notes-list" id="dynamicUpdateNotes">
-          <li><strong>Animasyonlu İLLUSİON Başlığı:</strong> Ana sayfanın üst kısmına dalga maskeli İLLUSİON animasyonu eklendi; karşılama alanı altına ortalı olarak taşındı.</li>
+          <li><strong>Animasyonlu İLLUSİON Başlığı:</strong> Ana sayfanın üst kısmına sıvı cam dokulu, neon konturlu ve ışık geçişli İLLUSİON animasyonu eklendi; karşılama kartı altına ortalı olarak yerleştirildi.</li>
           <li><strong>Orijinal Siyah & Cam Göbeği Tema:</strong> Varsayılan tema göz yormayan koyu yüzey ve cam göbeği tonlarında korundu.</li>
           <li><strong>Kutusuz Sade İkonlar:</strong> Menü ve alt araç çubuğundaki ikonlar arka plansız ve sade yapıda tutuldu.</li>
         </ul>
       </div>
     </section>
 
-    <!-- 3. PROFİLİM -->
     <section class="view" id="profileView">
       <div class="card">
         <div class="card-header">
@@ -1001,7 +987,6 @@
       </div>
     </section>
 
-    <!-- 4. AYARLAR & TEMA STÜDYOSU -->
     <section class="view" id="settingsView">
       <div class="card card-glow">
         <div class="card-header">
@@ -1126,7 +1111,6 @@
 
   </main>
 
-  <!-- Güncelleme Kontrol Modalı -->
   <div class="modal-backdrop" id="updateModal">
     <div class="modal">
       <div class="card-header">
@@ -1374,7 +1358,6 @@
       applyTheme(currentTheme);
     });
 
-    // Arka Plan Animasyon Motoru (Canvas - Varsayılan kapalı)
     const canvas = document.getElementById("bgCanvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -1425,7 +1408,7 @@
       ctx.closePath();
     }
 
-    // Ana Sayfa Üst İLLUSİON Dalga Maskeli Canvas Animasyonu
+    // Ana Sayfa Üst Sıvı Cam & Neon Konturlu İLLUSİON Animasyonu
     const heroCanvas = document.getElementById("illusionCanvas");
     const heroCtx = heroCanvas.getContext("2d");
     const maskCanvas = document.createElement("canvas");
@@ -1433,27 +1416,19 @@
     const paintCanvas = document.createElement("canvas");
     const paintCtx = paintCanvas.getContext("2d");
 
-    const HERO_SPEED = 0.5;
     const HERO_LETTERS = ["İ", "L", "L", "U", "S", "İ", "O", "N"];
     let heroViewW = 0;
     let heroViewH = 0;
     let heroDpr = 1;
+    let letterLayout = null;
 
-    function buildHeroMask() {
-      const w = paintCanvas.width;
-      const h = paintCanvas.height;
-      if (w <= 0 || h <= 0) return;
-
-      maskCanvas.width = w;
-      maskCanvas.height = h;
-      maskCtx.clearRect(0, 0, w, h);
-
-      const fontSize = Math.min(h * 0.68, w / 6.2);
-      const letterSpacing = fontSize * 0.14;
+    function computeLetterLayout(w, h) {
+      const fontSize = Math.min(h * 0.62, w / 6.0);
+      const letterSpacing = fontSize * 0.13;
       const dotRadius = fontSize * 0.068;
-      const dotOffsetY = fontSize * 0.14;
+      const fontStr = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
 
-      maskCtx.font = `900 ${fontSize}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      maskCtx.font = fontStr;
       maskCtx.textBaseline = "middle";
       maskCtx.textAlign = "center";
 
@@ -1466,33 +1441,86 @@
         letterSpacing * (HERO_LETTERS.length - 1);
 
       let cursorX = (w - totalWidth) / 2;
-      const centerY = h * 0.54;
-
-      maskCtx.fillStyle = "#ffffff";
+      const centerY = h * 0.56;
+      const dotY = centerY - fontSize * 0.455;
+      const items = [];
 
       HERO_LETTERS.forEach((ch, idx) => {
         const charW = widths[idx];
         const charCenterX = cursorX + charW / 2;
-
-        if (ch === "İ") {
-          maskCtx.fillText("I", charCenterX, centerY);
-          const dotY = centerY - fontSize * 0.36 - dotOffsetY * 0.45;
-          maskCtx.beginPath();
-          maskCtx.arc(charCenterX, dotY, dotRadius, 0, Math.PI * 2);
-          maskCtx.fill();
-        } else {
-          maskCtx.fillText(ch, charCenterX, centerY);
-        }
-
+        items.push({
+          ch,
+          drawChar: ch === "İ" ? "I" : ch,
+          x: charCenterX,
+          y: centerY,
+          hasDot: ch === "İ",
+          dotY,
+          dotRadius
+        });
         cursorX += charW + letterSpacing;
       });
+
+      return { fontStr, items };
+    }
+
+    function renderLetters(targetCtx, layout, mode) {
+      targetCtx.save();
+      targetCtx.font = layout.fontStr;
+      targetCtx.textBaseline = "middle";
+      targetCtx.textAlign = "center";
+
+      for (const item of layout.items) {
+        if (mode === "fill") {
+          targetCtx.fillText(item.drawChar, item.x, item.y);
+          if (item.hasDot) {
+            targetCtx.beginPath();
+            targetCtx.arc(item.x, item.dotY, item.dotRadius, 0, Math.PI * 2);
+            targetCtx.fill();
+          }
+        } else if (mode === "stroke") {
+          targetCtx.strokeText(item.drawChar, item.x, item.y);
+          if (item.hasDot) {
+            targetCtx.beginPath();
+            targetCtx.arc(item.x, item.dotY, item.dotRadius, 0, Math.PI * 2);
+            targetCtx.stroke();
+          }
+        }
+      }
+      targetCtx.restore();
+    }
+
+    function buildHeroMask() {
+      const w = paintCanvas.width;
+      const h = paintCanvas.height;
+      if (w <= 0 || h <= 0) return;
+
+      maskCanvas.width = w;
+      maskCanvas.height = h;
+      maskCtx.clearRect(0, 0, w, h);
+
+      letterLayout = computeLetterLayout(w, h);
+      maskCtx.fillStyle = "#ffffff";
+      renderLetters(maskCtx, letterLayout, "fill");
     }
 
     function resizeHeroCanvas() {
       const rect = heroCanvas.getBoundingClientRect();
-      heroViewW = Math.max(1, rect.width || 320);
-      heroViewH = Math.max(1, rect.height || 84);
-      heroDpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextW = Math.max(1, rect.width || 340);
+      const nextH = Math.max(1, rect.height || 118);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+      if (
+        nextW === heroViewW &&
+        nextH === heroViewH &&
+        nextDpr === heroDpr &&
+        letterLayout
+      ) {
+        return;
+      }
+
+      heroViewW = nextW;
+      heroViewH = nextH;
+      heroDpr = nextDpr;
 
       heroCanvas.width = Math.round(heroViewW * heroDpr);
       heroCanvas.height = Math.round(heroViewH * heroDpr);
@@ -1500,17 +1528,21 @@
       paintCanvas.width = Math.round(heroViewW * heroDpr);
       paintCanvas.height = Math.round(heroViewH * heroDpr);
 
-      heroCtx.setTransform(heroDpr, 0, 0, heroDpr, 0, 0);
       buildHeroMask();
     }
 
     function drawHeroWaves(timeSec) {
-      if (!paintCanvas.width || !paintCanvas.height || !maskCanvas.width || !maskCanvas.height) {
+      const rect = heroCanvas.getBoundingClientRect();
+      if (rect.width > 0 && (Math.abs(rect.width - heroViewW) > 1 || Math.abs(rect.height - heroViewH) > 1)) {
         resizeHeroCanvas();
       }
-      const t = timeSec * HERO_SPEED;
+      if (!paintCanvas.width || !paintCanvas.height || !maskCanvas.width || !letterLayout) {
+        resizeHeroCanvas();
+      }
+
       const w = paintCanvas.width;
       const h = paintCanvas.height;
+      const t = timeSec * 0.72;
 
       const c1 = currentTheme.primary || "#00D8EB";
       const c2 = currentTheme.secondary || "#00D8EB";
@@ -1518,36 +1550,36 @@
       paintCtx.globalCompositeOperation = "source-over";
       paintCtx.clearRect(0, 0, w, h);
 
-      const baseGrad = paintCtx.createLinearGradient(0, h * 0.5, w, h * 0.5);
-      baseGrad.addColorStop(0.0, c1);
-      baseGrad.addColorStop(0.5, "#5ce6f2");
-      baseGrad.addColorStop(1.0, c2);
-      paintCtx.fillStyle = baseGrad;
+      const glassBase = paintCtx.createLinearGradient(0, h * 0.2, 0, h * 0.85);
+      glassBase.addColorStop(0.0, hexToRgba(c1, 0.34));
+      glassBase.addColorStop(0.5, "#062129");
+      glassBase.addColorStop(1.0, hexToRgba(c2, 0.38));
+      paintCtx.fillStyle = glassBase;
       paintCtx.fillRect(0, 0, w, h);
 
       const ribbons = [
-        { color: hexToRgba(c1, 0.72), amp: h * 0.055, freq: 0.0085, speed: 1.15, phase: 0.0, yCenter: h * 0.5 },
-        { color: hexToRgba(c2, 0.68), amp: h * 0.048, freq: 0.0105, speed: -0.92, phase: 1.7, yCenter: h * 0.5 },
-        { color: hexToRgba(c1, 0.55), amp: h * 0.052, freq: 0.0075, speed: 0.78, phase: 3.3, yCenter: h * 0.5 },
-        { color: hexToRgba(c2, 0.45), amp: h * 0.042, freq: 0.012, speed: -1.08, phase: 4.9, yCenter: h * 0.5 }
+        { color: hexToRgba(c1, 0.85), amp: h * 0.085, freq: 0.0085, speed: 1.15, phase: 0.0, yCenter: h * 0.54 },
+        { color: "rgba(155, 248, 255, 0.65)", amp: h * 0.065, freq: 0.0115, speed: -0.95, phase: 1.8, yCenter: h * 0.52 },
+        { color: hexToRgba(c2, 0.78), amp: h * 0.075, freq: 0.0072, speed: 0.82, phase: 3.4, yCenter: h * 0.57 },
+        { color: "rgba(255, 255, 255, 0.42)", amp: h * 0.045, freq: 0.014, speed: -1.25, phase: 5.1, yCenter: h * 0.55 }
       ];
 
       paintCtx.globalCompositeOperation = "screen";
 
       ribbons.forEach((r) => {
-        const grad = paintCtx.createLinearGradient(0, r.yCenter - r.amp * 1.4, 0, r.yCenter + r.amp * 1.4);
+        const grad = paintCtx.createLinearGradient(0, r.yCenter - r.amp * 1.5, 0, r.yCenter + r.amp * 1.5);
         grad.addColorStop(0, "rgba(0, 0, 0, 0)");
         grad.addColorStop(0.5, r.color);
         grad.addColorStop(1, "rgba(0, 0, 0, 0)");
 
         paintCtx.beginPath();
-        const step = Math.max(4, Math.floor(w / 140));
+        const step = Math.max(4, Math.floor(w / 120));
 
         for (let x = 0; x <= w + step; x += step) {
           const yTop =
             r.yCenter -
-            r.amp * 0.85 +
-            Math.sin(x * r.freq + t * r.speed + r.phase) * r.amp * 0.45;
+            r.amp * 0.82 +
+            Math.sin(x * r.freq + t * r.speed + r.phase) * r.amp * 0.52;
           if (x === 0) {
             paintCtx.moveTo(x, yTop);
           } else {
@@ -1558,8 +1590,8 @@
         for (let x = w + step; x >= 0; x -= step) {
           const yBot =
             r.yCenter +
-            r.amp * 0.85 +
-            Math.cos(x * r.freq * 1.15 - t * r.speed * 0.85 + r.phase) * r.amp * 0.45;
+            r.amp * 0.82 +
+            Math.cos(x * r.freq * 1.15 - t * r.speed * 0.88 + r.phase) * r.amp * 0.52;
           paintCtx.lineTo(x, yBot);
         }
 
@@ -1568,26 +1600,54 @@
         paintCtx.fill();
       });
 
-      const centerGlow = paintCtx.createRadialGradient(
-        w * (0.5 + Math.sin(t * 0.7) * 0.18),
-        h * 0.5,
-        h * 0.04,
-        w * 0.5,
-        h * 0.5,
-        w * 0.48
-      );
-      centerGlow.addColorStop(0, "rgba(255, 255, 255, 0.22)");
-      centerGlow.addColorStop(0.55, hexToRgba(c1, 0.14));
-      centerGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
-      paintCtx.fillStyle = centerGlow;
+      const sweepCycle = (timeSec * 0.24) % 1;
+      const sweepX = -w * 0.3 + sweepCycle * (w * 1.6);
+      const sweepGrad = paintCtx.createLinearGradient(sweepX - w * 0.14, 0, sweepX + w * 0.14, h);
+      sweepGrad.addColorStop(0, "rgba(255, 255, 255, 0)");
+      sweepGrad.addColorStop(0.5, "rgba(220, 252, 255, 0.36)");
+      sweepGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+      paintCtx.fillStyle = sweepGrad;
       paintCtx.fillRect(0, 0, w, h);
 
       paintCtx.globalCompositeOperation = "destination-in";
       paintCtx.drawImage(maskCanvas, 0, 0);
       paintCtx.globalCompositeOperation = "source-over";
 
-      heroCtx.clearRect(0, 0, heroViewW, heroViewH);
-      heroCtx.drawImage(paintCanvas, 0, 0, heroViewW, heroViewH);
+      heroCtx.save();
+      heroCtx.setTransform(1, 0, 0, 1, 0, 0);
+      heroCtx.clearRect(0, 0, w, h);
+
+      const auraPulse = 0.11 + Math.sin(timeSec * 1.5) * 0.025;
+      const auraGrad = heroCtx.createRadialGradient(
+        w * 0.5,
+        h * 0.55,
+        h * 0.05,
+        w * 0.5,
+        h * 0.55,
+        w * 0.46
+      );
+      auraGrad.addColorStop(0, hexToRgba(c1, auraPulse));
+      auraGrad.addColorStop(0.6, hexToRgba(c1, auraPulse * 0.35));
+      auraGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      heroCtx.fillStyle = auraGrad;
+      heroCtx.fillRect(0, 0, w, h);
+
+      heroCtx.save();
+      heroCtx.shadowColor = hexToRgba(c1, 0.62);
+      heroCtx.shadowBlur = Math.round(14 * heroDpr);
+      heroCtx.drawImage(paintCanvas, 0, 0);
+      heroCtx.restore();
+
+      heroCtx.drawImage(paintCanvas, 0, 0);
+
+      heroCtx.save();
+      heroCtx.strokeStyle = hexToRgba(c1, 0.88);
+      heroCtx.lineWidth = Math.max(1.2, 1.35 * heroDpr);
+      heroCtx.lineJoin = "round";
+      renderLetters(heroCtx, letterLayout, "stroke");
+      heroCtx.restore();
+
+      heroCtx.restore();
     }
 
     function animateBg(now) {
@@ -1643,7 +1703,6 @@
       requestAnimationFrame(animateBg);
     }
 
-    // Yan Menü ve Görünüm Yönetimi
     const drawer = document.getElementById("navDrawer");
     const backdrop = document.getElementById("drawerBackdrop");
     const views = document.querySelectorAll(".view");
@@ -1677,7 +1736,6 @@
       showView("settingsView");
     });
 
-    // Yerel Kullanıcı ve Oturum Yönetimi
     function getUsers() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)) || [];
@@ -1805,7 +1863,6 @@
 
     document.getElementById("logoutBtn").addEventListener("click", () => setSession(null));
 
-    // Güncelleme Modalı ve Yükleniyor Animasyonu Kontrolleri
     const updateModal = document.getElementById("updateModal");
     const updateModalStatus = document.getElementById("updateModalStatus");
     const updateProgressWrap = document.getElementById("updateProgressWrap");
@@ -1987,7 +2044,6 @@
       }
     });
 
-    // Başlangıç
     applyTheme(currentTheme);
     resizeHeroCanvas();
     requestAnimationFrame(animateBg);
