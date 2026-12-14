@@ -199,6 +199,9 @@ fun IllusionRootApp() {
         }
 
         var showAboutDialog by remember { mutableStateOf(false) }
+        if (showAboutDialog) {
+            AboutAppDialog(onDismiss = { showAboutDialog = false })
+        }
         ModalNavigationDrawer(
             drawerState = drawerState,
             scrimColor = Color.Black.copy(alpha = 0.50f),
@@ -222,11 +225,7 @@ fun IllusionRootApp() {
                                 end = Offset(size.width - strokeWidth / 2f, size.height),
                                 strokeWidth = strokeWidth
                             )
-                        
-            if (showAboutDialog) {
-                AboutAppDialog(onDismiss = { showAboutDialog = false })
-            }
-},
+                        },
                     drawerShape = RectangleShape,
                     drawerContainerColor = Color(0xFF050507),
                     drawerContentColor = Color.White
@@ -241,25 +240,14 @@ fun IllusionRootApp() {
                         // Marka Başlığı
                         Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
                             Text(
-                                text = "ILLUSION",
-                                style = TextStyle(
-                                    fontFamily = tokens.fontFamily,
-                                    brush = Brush.horizontalGradient(
-                                        colors = listOf(Color.White, tokens.primary)
-                                    ),
-                                    fontSize = 22.sp,
-                                    fontWeight = FontWeight.Black,
-                                    letterSpacing = 4.sp
-                                )
-                            )
+                    text = "Menü",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 0.8.sp,
+                    color = Color(0xFFA8AEC4)
+                )
                             Spacer(modifier = Modifier.height(6.dp))
-                            Box(
-                                modifier = Modifier
-                                    .width(48.dp)
-                                    .height(2.dp)
-                                    .clip(RoundedCornerShape(50))
-                                    .background(tokens.primary.copy(alpha = 0.8f))
-                            )
+                            
                         }
 
                         Spacer(modifier = Modifier.height(18.dp))
