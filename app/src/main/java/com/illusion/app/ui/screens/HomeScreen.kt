@@ -373,7 +373,10 @@ fun HomeScreen(
 
 
 @Composable
-fun AnimatedUserName(name: String, style: TextStyle = MaterialTheme.typography.headlineSmall) {
+fun AnimatedUserName(
+    name: String,
+    style: TextStyle = MaterialTheme.typography.headlineSmall
+) {
     val transition = rememberInfiniteTransition(label = "user_name_shimmer")
     val shift by transition.animateFloat(
         initialValue = 0f,
@@ -393,6 +396,12 @@ fun AnimatedUserName(name: String, style: TextStyle = MaterialTheme.typography.h
     )
     Text(
         text = name,
-        style = style.copy(brush = brush, fontWeight = FontWeight.Bold)
+        style = style.copy(
+            brush = brush,
+            fontSize = 26.sp,
+            fontWeight = FontWeight.ExtraBold,
+            letterSpacing = (-0.5).sp
+        ),
+        maxLines = 1
     )
 }

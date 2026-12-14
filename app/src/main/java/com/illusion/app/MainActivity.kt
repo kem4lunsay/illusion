@@ -222,7 +222,7 @@ fun IllusionRootApp() {
                             )
                         },
                     drawerShape = RectangleShape,
-                    drawerContainerColor = Color(0xFF050507),
+                    drawerContainerColor = Color(0xFF050507)),
                     drawerContentColor = Color.White
                 ) {
                     Column(
