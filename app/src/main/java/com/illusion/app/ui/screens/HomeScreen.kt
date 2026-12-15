@@ -365,7 +365,7 @@ fun HomeReleaseOverviewSection() {
             },
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // --- v4.0.2 HIZLI DURUM ŞERİDİ ---
+        // --- v4.0.3 HIZLI DURUM ŞERİDİ ---
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -412,7 +412,7 @@ fun HomeReleaseOverviewSection() {
                         modifier = Modifier.size(15.dp)
                     )
                     Text(
-                        text = "v4.0.2",
+                        text = "v4.0.3",
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
@@ -480,7 +480,7 @@ fun HomeReleaseOverviewSection() {
                 }
 
                 Text(
-                    text = "illusion 4.0.2 Sürümü Yayında!",
+                    text = "illusion 4.0.3 Sürümü Yayında!",
                     color = Color(0xFFE6E9F5),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold
@@ -524,7 +524,7 @@ fun HomeReleaseOverviewSection() {
                         )
                     }
                     Text(
-                        text = "Güncelleme Notları • v4.0.2",
+                        text = "Güncelleme Notları • v4.0.3",
                         color = Color.White,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
@@ -532,7 +532,7 @@ fun HomeReleaseOverviewSection() {
                 }
 
                 Text(
-                    text = "4.0.2 sürümüyle arayüz detayları yenilendi ve görsel pürüzler giderildi:",
+                    text = "4.0.3 sürümüyle arayüz detayları yenilendi ve görsel pürüzler giderildi:",
                     color = Color(0xFFB4B9CE),
                     fontSize = 12.sp,
                     lineHeight = 18.sp
