@@ -1,4 +1,5 @@
 package com.illusion.app.ui.screens
+import com.illusion.app.ui.components.MinimalLineUserIcon
 import androidx.compose.material.icons.outlined.Person
 import com.illusion.app.ui.theme.IllusionPalette
 import androidx.compose.foundation.BorderStroke
@@ -345,6 +346,11 @@ fun HomeScreen(
 
 
 
+
+
+
+
+
 @Composable
 fun HomeReleaseOverviewSection() {
     val entranceProgress = remember { Animatable(0f) }
@@ -377,7 +383,7 @@ fun HomeReleaseOverviewSection() {
                 width = 1.dp,
                 brush = Brush.linearGradient(
                     listOf(
-                        primary.copy(alpha = 0.50f),
+                        primary.copy(alpha = 0.52f),
                         IllusionPalette.BorderSubtle
                     )
                 )
@@ -481,7 +487,7 @@ fun HomeReleaseOverviewSection() {
 
                 val notes = listOf(
                     "Sadeleşmiş Ana Ekran & İkon Uyumu: Bozuk veri kutusu kaldırıldı, sağ üst profil ikonu sol menü ikonuyla uyumlu sade çizgisel tasarıma geçirildi.",
-                    "Açılış Animasyonu & Akıcı Geçişler: Uygulama açılışına ILLUSION animasyon sahnesi eklendi, metin ve kart animasyonları pürüzsüzleştirildi.",
+                    "Açılış Animasyonu & Akıcı Geçişler: Uygulama açılışına ILLUSION prizma animasyon sahnesi eklendi, metin ve kart geçişleri pürüzsüzleştirildi.",
                     "Açılır-Kapanır Ayarlar Kartları: Kişiselleştirme ve Uygulama Teması bölümleri modern daraltılabilir kart yapısına dönüştürüldü."
                 )
                 notes.forEach { note ->
@@ -507,7 +513,7 @@ fun HomeReleaseOverviewSection() {
             }
         }
 
-        // --- 3. SİSTEM DURUMU ---
+        // --- 3. ALT SİSTEM DURUMU ---
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),

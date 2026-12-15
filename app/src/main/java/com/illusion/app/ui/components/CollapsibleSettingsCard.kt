@@ -56,7 +56,7 @@ fun CollapsibleSettingsCard(
             width = 1.dp,
             brush = Brush.linearGradient(
                 if (expanded) {
-                    listOf(primary.copy(alpha = 0.48f), IllusionPalette.BorderSubtle)
+                    listOf(primary.copy(alpha = 0.52f), IllusionPalette.BorderSubtle)
                 } else {
                     listOf(IllusionPalette.BorderSubtle, IllusionPalette.BorderSubtle)
                 }
