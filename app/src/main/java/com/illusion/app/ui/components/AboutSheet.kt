@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.illusion.app.ui.theme.IllusionPalette
 import java.net.URL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -57,13 +58,6 @@ fun AboutAppDialog(
     val primary = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
 
-    // Platin & parlak gümüş renk paleti
-    val platinumBright = Color(0xFFF8FAFC)
-    val platinumLight = Color(0xFFE5E4E2)
-    val platinumMid = Color(0xFFCBD5E1)
-    val platinumSilver = Color(0xFF94A3B8)
-
-    // GitHub profil fotoğrafını çek (kem4lunsay)
     var avatarBitmap by remember { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(Unit) {
         avatarBitmap = withContext(Dispatchers.IO) {
@@ -82,9 +76,8 @@ fun AboutAppDialog(
         }
     }
 
-    // Sosyal medya ikonları için temaya uyumlu şık bildirim durumu
     var bannerMessage by remember { mutableStateOf<String?>(null) }
-    var bannerAccent by remember { mutableStateOf(platinumLight) }
+    var bannerAccent by remember { mutableStateOf(IllusionPalette.PlatinumLight) }
     LaunchedEffect(bannerMessage) {
         if (bannerMessage != null) {
             delay(2400)
@@ -92,7 +85,6 @@ fun AboutAppDialog(
         }
     }
 
-    // Platin çerçeve hafif parıltı animasyonu
     val infiniteTransition = rememberInfiniteTransition(label = "platinum_shimmer")
     val shimmerOffset by infiniteTransition.animateFloat(
         initialValue = 0f,
@@ -115,11 +107,11 @@ fun AboutAppDialog(
 
     val platinumBorderBrush = Brush.linearGradient(
         colors = listOf(
-            platinumSilver.copy(alpha = 0.55f),
-            platinumBright.copy(alpha = glowPulse),
-            platinumLight.copy(alpha = 0.85f),
-            platinumSilver.copy(alpha = 0.50f),
-            platinumBright.copy(alpha = glowPulse * 0.9f)
+            IllusionPalette.PlatinumSilver.copy(alpha = 0.55f),
+            IllusionPalette.PlatinumBright.copy(alpha = glowPulse),
+            IllusionPalette.PlatinumLight.copy(alpha = 0.85f),
+            IllusionPalette.PlatinumSilver.copy(alpha = 0.50f),
+            IllusionPalette.PlatinumBright.copy(alpha = glowPulse * 0.9f)
         ),
         start = Offset(shimmerOffset * 0.4f, 0f),
         end = Offset(shimmerOffset + 320f, 220f)
@@ -134,11 +126,11 @@ fun AboutAppDialog(
                 .fillMaxWidth(0.92f)
                 .wrapContentHeight(),
             shape = RoundedCornerShape(28.dp),
-            color = Color(0xFF060609),
+            color = IllusionPalette.PitchBlack,
             border = BorderStroke(
                 width = 1.dp,
                 brush = Brush.verticalGradient(
-                    listOf(platinumLight.copy(alpha = 0.35f), Color(0xFF1A1A24))
+                    listOf(IllusionPalette.PlatinumLight.copy(alpha = 0.35f), IllusionPalette.BorderSubtle)
                 )
             )
         ) {
@@ -157,13 +149,13 @@ fun AboutAppDialog(
                     Column {
                         Text(
                             text = "Uygulama Hakkında",
-                            color = Color.White,
+                            color = IllusionPalette.TextPrimary,
                             fontSize = 19.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
                             text = "illusion • v4.0.2",
-                            color = platinumMid,
+                            color = IllusionPalette.PlatinumMid,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -173,20 +165,19 @@ fun AboutAppDialog(
                         modifier = Modifier
                             .size(34.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF111118))
+                            .background(IllusionPalette.SurfaceMuted)
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Close,
                             contentDescription = "Kapat",
-                            tint = Color(0xFFA0A4B8),
+                            tint = IllusionPalette.TextSecondary,
                             modifier = Modifier.size(18.dp)
                         )
                     }
                 }
 
-                HorizontalDivider(color = Color(0xFF15151F))
+                HorizontalDivider(color = IllusionPalette.BorderSubtle)
 
-                // PLATİN OWNER KARTI (GitHub Profili + Canlı GitHub Profil Fotoğrafı)
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -194,9 +185,9 @@ fun AboutAppDialog(
                         .background(
                             Brush.linearGradient(
                                 listOf(
-                                    Color(0xFF0E0F14),
+                                    IllusionPalette.CardElevated,
                                     Color(0xFF171923),
-                                    Color(0xFF0D0E13)
+                                    IllusionPalette.CardDark
                                 )
                             )
                         )
@@ -219,11 +210,7 @@ fun AboutAppDialog(
                             modifier = Modifier
                                 .size(60.dp)
                                 .clip(CircleShape)
-                                .background(
-                                    Brush.linearGradient(
-                                        listOf(Color(0xFF232632), Color(0xFF14161E))
-                                    )
-                                )
+                                .background(IllusionPalette.CardElevated)
                                 .border(1.8.dp, platinumBorderBrush, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
@@ -240,7 +227,7 @@ fun AboutAppDialog(
                             } else {
                                 Text(
                                     text = "K",
-                                    color = platinumBright,
+                                    color = IllusionPalette.PlatinumBright,
                                     fontSize = 24.sp,
                                     fontWeight = FontWeight.ExtraBold
                                 )
@@ -254,8 +241,8 @@ fun AboutAppDialog(
                                     .background(
                                         Brush.horizontalGradient(
                                             listOf(
-                                                platinumLight.copy(alpha = 0.24f),
-                                                platinumSilver.copy(alpha = 0.12f)
+                                                IllusionPalette.PlatinumLight.copy(alpha = 0.24f),
+                                                IllusionPalette.PlatinumSilver.copy(alpha = 0.12f)
                                             )
                                         )
                                     )
@@ -263,8 +250,8 @@ fun AboutAppDialog(
                                         width = 0.9.dp,
                                         brush = Brush.horizontalGradient(
                                             listOf(
-                                                platinumBright.copy(alpha = 0.80f),
-                                                platinumSilver.copy(alpha = 0.40f)
+                                                IllusionPalette.PlatinumBright.copy(alpha = 0.80f),
+                                                IllusionPalette.PlatinumSilver.copy(alpha = 0.40f)
                                             )
                                         ),
                                         shape = RoundedCornerShape(8.dp)
@@ -278,12 +265,12 @@ fun AboutAppDialog(
                                     Icon(
                                         imageVector = Icons.Rounded.Verified,
                                         contentDescription = null,
-                                        tint = platinumBright,
+                                        tint = IllusionPalette.PlatinumBright,
                                         modifier = Modifier.size(12.dp)
                                     )
                                     Text(
                                         text = "OWNER",
-                                        color = platinumBright,
+                                        color = IllusionPalette.PlatinumBright,
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                         letterSpacing = 1.3.sp
@@ -294,13 +281,13 @@ fun AboutAppDialog(
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = "kem4lunsay",
-                                color = platinumBright,
+                                color = IllusionPalette.PlatinumBright,
                                 fontSize = 17.sp,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
                                 text = "GitHub Profili • @kem4lunsay",
-                                color = platinumSilver,
+                                color = IllusionPalette.PlatinumSilver,
                                 fontSize = 12.sp
                             )
                         }
@@ -309,21 +296,20 @@ fun AboutAppDialog(
                             modifier = Modifier
                                 .size(34.dp)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(platinumLight.copy(alpha = 0.08f))
-                                .border(0.8.dp, platinumLight.copy(alpha = 0.25f), RoundedCornerShape(10.dp)),
+                                .background(IllusionPalette.PlatinumLight.copy(alpha = 0.08f))
+                                .border(0.8.dp, IllusionPalette.PlatinumLight.copy(alpha = 0.25f), RoundedCornerShape(10.dp)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.OpenInNew,
                                 contentDescription = "GitHub Profilini Aç",
-                                tint = platinumBright,
+                                tint = IllusionPalette.PlatinumBright,
                                 modifier = Modifier.size(16.dp)
                             )
                         }
                     }
                 }
 
-                // PROJE GITHUB LİNKİ
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -332,8 +318,8 @@ fun AboutAppDialog(
                             uriHandler.openUri("https://github.com/kem4lunsay/illusion")
                         },
                     shape = RoundedCornerShape(16.dp),
-                    color = Color(0xFF0C0C12),
-                    border = BorderStroke(1.dp, Color(0xFF1C1C28))
+                    color = IllusionPalette.CardDark,
+                    border = BorderStroke(1.dp, IllusionPalette.BorderSubtle)
                 ) {
                     Row(
                         modifier = Modifier
@@ -346,7 +332,7 @@ fun AboutAppDialog(
                             modifier = Modifier
                                 .size(38.dp)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(Color(0xFF151520)),
+                                .background(IllusionPalette.SurfaceMuted),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -359,33 +345,32 @@ fun AboutAppDialog(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "Proje GitHub Deposu",
-                                color = Color.White,
+                                color = IllusionPalette.TextPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
                                 text = "github.com/kem4lunsay/illusion",
-                                color = Color(0xFF888DA2),
+                                color = IllusionPalette.TextSecondary,
                                 fontSize = 11.sp
                             )
                         }
                         Icon(
                             imageVector = Icons.Rounded.OpenInNew,
                             contentDescription = null,
-                            tint = Color(0xFF7A7F96),
+                            tint = IllusionPalette.TextSecondary,
                             modifier = Modifier.size(16.dp)
                         )
                     }
                 }
 
-                // BAĞLANTILAR BÖLÜMÜ
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
                         text = "Bağlantılar",
-                        color = Color(0xFFA5AAC0),
+                        color = IllusionPalette.TextSecondary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 0.6.sp
@@ -437,7 +422,7 @@ fun AboutAppDialog(
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
-                            color = Color(0xFF101118),
+                            color = IllusionPalette.SurfaceMuted,
                             border = BorderStroke(1.dp, bannerAccent.copy(alpha = 0.45f))
                         ) {
                             Row(
@@ -455,7 +440,7 @@ fun AboutAppDialog(
                                 )
                                 Text(
                                     text = bannerMessage.orEmpty(),
-                                    color = platinumLight,
+                                    color = IllusionPalette.PlatinumLight,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -466,7 +451,7 @@ fun AboutAppDialog(
 
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = Color(0xFF0B0B10),
+                    color = IllusionPalette.CardDark,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
@@ -478,7 +463,7 @@ fun AboutAppDialog(
                     ) {
                         Text(
                             text = "Çevrimdışı Yerel Depolama",
-                            color = Color(0xFF787D94),
+                            color = IllusionPalette.TextSecondary,
                             fontSize = 11.sp
                         )
                         Text(
@@ -505,7 +490,7 @@ private fun SocialLogoCard(
         modifier = modifier
             .height(52.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(Color(0xFF0D0D14))
+            .background(IllusionPalette.CardDark)
             .border(1.dp, accentColor.copy(alpha = 0.32f), RoundedCornerShape(14.dp))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
@@ -532,8 +517,8 @@ private fun DiscordLogoCanvas(modifier: Modifier = Modifier) {
             close()
         }
         drawPath(path, color = Color(0xFF5865F2))
-        drawCircle(Color(0xFF0D0D14), radius = w * 0.085f, center = Offset(w * 0.38f, h * 0.52f))
-        drawCircle(Color(0xFF0D0D14), radius = w * 0.085f, center = Offset(w * 0.62f, h * 0.52f))
+        drawCircle(IllusionPalette.CardDark, radius = w * 0.085f, center = Offset(w * 0.38f, h * 0.52f))
+        drawCircle(IllusionPalette.CardDark, radius = w * 0.085f, center = Offset(w * 0.62f, h * 0.52f))
     }
 }
 
