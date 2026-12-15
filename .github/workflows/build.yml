@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
     steps:
       - name: Depoyu Çek
         uses: actions/checkout@v4
@@ -18,14 +21,25 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Gradle İzinlerini Ayarla
-        run: chmod +x gradlew
+      - name: Android SDK Kurulumu
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle Hazırla ve İzinleri Ayarla
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
       - name: Debug APK Derle
-        run: ./gradlew assembleDebug --stacktrace
+        run: |
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug --stacktrace
+          else
+            gradle assembleDebug --stacktrace
+          fi
 
       - name: APK Dosyasını Yayınla
         uses: actions/upload-artifact@v4
         with:
           name: illusion-v4.0.2-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: "**/build/outputs/apk/debug/*.apk"
