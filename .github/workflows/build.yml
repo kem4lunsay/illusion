@@ -3,14 +3,10 @@ name: Android APK Build (v4.0.3)
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*' ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: .
     steps:
       - name: Depoyu Çek
         uses: actions/checkout@v4
@@ -21,12 +17,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Android SDK Kurulumu
-        uses: android-actions/setup-android@v3
-
-      - name: Gradle Kurulumu ve APK Derleme
+      - name: Gradle Hazırla ve APK Derle
         run: |
-          if [ -f "./gradlew" ]; then
+          GRADLEW_FILE=$(find . -maxdepth 3 -name "gradlew" -print -quit)
+          if [ -n "$GRADLEW_FILE" ]; then
+            cd "$(dirname "$GRADLEW_FILE")"
             chmod +x ./gradlew
             ./gradlew assembleDebug --stacktrace
           else
