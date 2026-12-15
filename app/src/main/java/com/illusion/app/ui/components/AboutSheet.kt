@@ -58,7 +58,6 @@ fun AboutAppDialog(
     val primary = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
 
-    // GitHub profil fotoğrafını çek (kem4lunsay)
     var avatarBitmap by remember { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(Unit) {
         avatarBitmap = withContext(Dispatchers.IO) {
@@ -77,7 +76,6 @@ fun AboutAppDialog(
         }
     }
 
-    // Sosyal medya ikonları için temaya uyumlu şık alt bildirim çubuğu
     var bannerMessage by remember { mutableStateOf<String?>(null) }
     var bannerAccent by remember { mutableStateOf(IllusionPalette.PlatinumLight) }
     LaunchedEffect(bannerMessage) {
@@ -87,7 +85,6 @@ fun AboutAppDialog(
         }
     }
 
-    // Platin çerçeve hafif parıltı animasyonu
     val infiniteTransition = rememberInfiniteTransition(label = "platinum_shimmer")
     val shimmerOffset by infiniteTransition.animateFloat(
         initialValue = 0f,
@@ -157,7 +154,7 @@ fun AboutAppDialog(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "illusion • v4.0.3",
+                            text = "illusion • v4.0.4",
                             color = IllusionPalette.PlatinumMid,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium
@@ -181,7 +178,6 @@ fun AboutAppDialog(
 
                 HorizontalDivider(color = IllusionPalette.BorderSubtle)
 
-                // PLATİN OWNER KARTI
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -314,7 +310,6 @@ fun AboutAppDialog(
                     }
                 }
 
-                // PROJE GITHUB DEPOSU
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -369,7 +364,6 @@ fun AboutAppDialog(
                     }
                 }
 
-                // BAĞLANTILAR BÖLÜMÜ
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -473,7 +467,7 @@ fun AboutAppDialog(
                             fontSize = 11.sp
                         )
                         Text(
-                            text = "v4.0.3 Stable",
+                            text = "v4.0.4 Stable",
                             color = primary.copy(alpha = 0.85f),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold

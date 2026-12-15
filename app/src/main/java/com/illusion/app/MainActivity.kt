@@ -1,4 +1,6 @@
 package com.illusion.app
+import com.illusion.app.ui.theme.IllusionPalette
+import com.illusion.app.ui.components.AppLaunchSplashOverlay
 import androidx.compose.material.icons.outlined.Info
 import com.illusion.app.ui.components.AboutAppDialog
 
@@ -202,7 +204,8 @@ fun IllusionRootApp() {
         if (showAboutDialog) {
             AboutAppDialog(onDismiss = { showAboutDialog = false })
         }
-        ModalNavigationDrawer(
+        Box(modifier = Modifier.fillMaxSize()) {
+            ModalNavigationDrawer(
             drawerState = drawerState,
             scrimColor = Color.Black.copy(alpha = 0.50f),
             drawerContent = {
@@ -542,6 +545,8 @@ fun IllusionRootApp() {
                     }
                 }
             }
+        }
+            AppLaunchSplashOverlay()
         }
     }
 }

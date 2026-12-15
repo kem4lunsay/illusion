@@ -1,4 +1,6 @@
 package com.illusion.app.ui.screens
+import androidx.compose.material.icons.outlined.Person
+import com.illusion.app.ui.theme.IllusionPalette
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -338,210 +340,149 @@ fun HomeScreen(
 }
 
 
+
+
+
+
+
 @Composable
 fun HomeReleaseOverviewSection() {
-    var visible by remember { mutableStateOf(false) }
+    val entranceProgress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        visible = true
+        entranceProgress.animateTo(
+            targetValue = 1f,
+            animationSpec = tween(durationMillis = 520, easing = FastOutSlowInEasing)
+        )
     }
 
-    val entranceAlpha by animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing),
-        label = "home_cards_alpha"
-    )
-    val entranceOffsetY by animateFloatAsState(
-        targetValue = if (visible) 0f else 28f,
-        animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing),
-        label = "home_cards_offset"
-    )
+    val p = entranceProgress.value
+    val primary = MaterialTheme.colorScheme.primary
+    val secondary = MaterialTheme.colorScheme.secondary
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer {
-                alpha = entranceAlpha
-                translationY = entranceOffsetY
+                alpha = p
+                translationY = (1f - p) * 20f
             },
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // --- v4.0.3 HIZLI DURUM ŞERİDİ ---
-        Row(
+        // --- 1. DUYURULAR BÖLÜMÜ (Kullanıcı isminden hemen sonra gelir) ---
+        Surface(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            androidx.compose.material3.Surface(
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(14.dp),
-                color = Color(0xFF0A0A0F),
-                border = BorderStroke(1.dp, Color(0xFF181822))
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Shield,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Text(
-                        text = "Çevrimdışı Kasa",
-                        color = Color(0xFFC8CCE0),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
-            }
-            androidx.compose.material3.Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.AutoAwesome,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(15.dp)
-                    )
-                    Text(
-                        text = "v4.0.3",
-                        color = MaterialTheme.colorScheme.primary,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-        }
-
-        // --- DUYURULAR BÖLÜMÜ ---
-        androidx.compose.material3.Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            color = Color(0xFF09090E),
+            shape = RoundedCornerShape(22.dp),
+            color = IllusionPalette.CardDark,
             border = BorderStroke(
                 width = 1.dp,
                 brush = Brush.linearGradient(
                     listOf(
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.45f),
-                        Color(0xFF1A1A26)
+                        primary.copy(alpha = 0.50f),
+                        IllusionPalette.BorderSubtle
                     )
                 )
             )
         ) {
             Column(
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(30.dp)
-                            .clip(RoundedCornerShape(9.dp))
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(primary.copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Campaign,
                             contentDescription = "Duyurular",
-                            tint = MaterialTheme.colorScheme.primary,
+                            tint = primary,
                             modifier = Modifier.size(18.dp)
                         )
                     }
                     Text(
                         text = "Duyurular",
-                        color = Color.White,
-                        fontSize = 15.sp,
+                        color = IllusionPalette.TextPrimary,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.weight(1f))
-                    androidx.compose.material3.Surface(
-                        shape = RoundedCornerShape(6.dp),
-                        color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.16f)
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = secondary.copy(alpha = 0.16f)
                     ) {
                         Text(
                             text = "YENİ",
-                            color = MaterialTheme.colorScheme.secondary,
+                            color = secondary,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                            letterSpacing = 0.8.sp,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                         )
                     }
                 }
 
                 Text(
-                    text = "illusion 4.0.3 Sürümü Yayında!",
-                    color = Color(0xFFE6E9F5),
+                    text = "illusion 4.0.4 Sürümü Yayında!",
+                    color = IllusionPalette.PlatinumBright,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = "Topluluk kanallarımız (Discord, Instagram ve YouTube) çok yakında Uygulama Hakkında bölümünde aktif edilecek. Geri bildirimleriniz için GitHub depomuzu ziyaret edebilirsiniz.",
-                    color = Color(0xFF9499B2),
+                    text = "Ana ekran sadeleştirildi, uygulama açılış animasyonu eklendi ve Ayarlar menüsü açılır-kapanır kart yapısına geçirildi. Topluluk kanalları yakında Uygulama Hakkında bölümünde aktif edilecek.",
+                    color = IllusionPalette.TextSecondary,
                     fontSize = 12.sp,
                     lineHeight = 18.sp
                 )
             }
         }
 
-        // --- GÜNCELLEME NOTLARI BÖLÜMÜ ---
-        androidx.compose.material3.Surface(
+        // --- 2. GÜNCELLEME NOTLARI BÖLÜMÜ ---
+        Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            color = Color(0xFF08080C),
-            border = BorderStroke(1.dp, Color(0xFF171722))
+            shape = RoundedCornerShape(22.dp),
+            color = IllusionPalette.DeepObsidian,
+            border = BorderStroke(1.dp, IllusionPalette.BorderSubtle)
         ) {
             Column(
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(30.dp)
-                            .clip(RoundedCornerShape(9.dp))
-                            .background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.15f)),
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(secondary.copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.NewReleases,
                             contentDescription = "Sürüm Bilgisi",
-                            tint = MaterialTheme.colorScheme.secondary,
+                            tint = secondary,
                             modifier = Modifier.size(18.dp)
                         )
                     }
                     Text(
-                        text = "Güncelleme Notları • v4.0.3",
-                        color = Color.White,
+                        text = "Güncelleme Notları • v4.0.4",
+                        color = IllusionPalette.TextPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
                     )
                 }
 
-                Text(
-                    text = "4.0.3 sürümüyle arayüz detayları yenilendi ve görsel pürüzler giderildi:",
-                    color = Color(0xFFB4B9CE),
-                    fontSize = 12.sp,
-                    lineHeight = 18.sp
-                )
-
                 val notes = listOf(
-                    "Platin Owner Kartı & GitHub Avatarı: Uygulama Hakkında penceresine parıltılı platin çerçeve, uyumlu OWNER rozeti ve GitHub profil fotoğrafı eklendi.",
-                    "Sadeleştirilmiş İkonlar & Menü Çizgisi: Yan menü başlığı altına modern tema çentiği eklendi; alt ikonlar eşit boyuta orantılandı ve çerçeveler temizlendi.",
-                    "Temiz Ana Ekran & Giriş Animasyonu: Tekrarlayan eski güncelleme kutusu ve profil çevresindeki çember kaldırıldı; yumuşak kart giriş animasyonu eklendi."
+                    "Sadeleşmiş Ana Ekran & İkon Uyumu: Bozuk veri kutusu kaldırıldı, sağ üst profil ikonu sol menü ikonuyla uyumlu sade çizgisel tasarıma geçirildi.",
+                    "Açılış Animasyonu & Akıcı Geçişler: Uygulama açılışına ILLUSION animasyon sahnesi eklendi, metin ve kart animasyonları pürüzsüzleştirildi.",
+                    "Açılır-Kapanır Ayarlar Kartları: Kişiselleştirme ve Uygulama Teması bölümleri modern daraltılabilir kart yapısına dönüştürüldü."
                 )
                 notes.forEach { note ->
                     Row(
@@ -550,19 +491,59 @@ fun HomeReleaseOverviewSection() {
                     ) {
                         Text(
                             text = "•",
-                            color = MaterialTheme.colorScheme.primary,
+                            color = primary,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
                             text = note,
-                            color = Color(0xFF9EA3BA),
+                            color = IllusionPalette.TextSecondary,
                             fontSize = 12.sp,
                             lineHeight = 17.sp,
                             modifier = Modifier.weight(1f)
                         )
                     }
                 }
+            }
+        }
+
+        // --- 3. SİSTEM DURUMU ---
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = IllusionPalette.CardDark,
+            border = BorderStroke(1.dp, IllusionPalette.BorderSubtle)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Shield,
+                        contentDescription = null,
+                        tint = primary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Text(
+                        text = "Çevrimdışı Kasa • Aktif",
+                        color = IllusionPalette.TextSecondary,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+                Text(
+                    text = "v4.0.4",
+                    color = primary,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold
+                )
             }
         }
     }
@@ -573,49 +554,40 @@ fun AnimatedUserName(
     name: String,
     style: TextStyle = MaterialTheme.typography.headlineSmall
 ) {
-    var visible by remember { mutableStateOf(false) }
+    val entrance = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        visible = true
+        entrance.animateTo(
+            targetValue = 1f,
+            animationSpec = tween(durationMillis = 480, easing = FastOutSlowInEasing)
+        )
     }
-    val nameAlpha by animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(durationMillis = 450, easing = FastOutSlowInEasing),
-        label = "name_entrance_alpha"
-    )
-    val nameOffset by animateFloatAsState(
-        targetValue = if (visible) 0f else 16f,
-        animationSpec = tween(durationMillis = 450, easing = FastOutSlowInEasing),
-        label = "name_entrance_offset"
-    )
 
-    val transition = rememberInfiniteTransition(label = "user_name_shimmer")
-    val shift by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 600f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 2800, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "shimmer_shift"
-    )
+    val p = entrance.value
     val primary = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
-    val brush = Brush.linearGradient(
-        colors = listOf(Color.White, primary, secondary, Color.White),
-        start = Offset(shift, 0f),
-        end = Offset(shift + 260f, 80f)
+
+    val brush = Brush.horizontalGradient(
+        colors = listOf(
+            IllusionPalette.PlatinumBright,
+            primary,
+            secondary,
+            IllusionPalette.PlatinumBright
+        )
     )
+
     Text(
         text = name,
         modifier = Modifier.graphicsLayer {
-            alpha = nameAlpha
-            translationY = nameOffset
+            alpha = p
+            translationY = (1f - p) * 14f
+            scaleX = 0.96f + (0.04f * p)
+            scaleY = 0.96f + (0.04f * p)
         },
         style = style.copy(
             brush = brush,
-            fontSize = 26.sp,
+            fontSize = 27.sp,
             fontWeight = FontWeight.ExtraBold,
-            letterSpacing = (-0.5).sp
+            letterSpacing = (-0.4).sp
         ),
         maxLines = 1
     )

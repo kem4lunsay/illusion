@@ -1,4 +1,7 @@
 package com.illusion.app.ui.screens
+import androidx.compose.material.icons.rounded.Tune
+import com.illusion.app.ui.theme.IllusionPalette
+import com.illusion.app.ui.components.CollapsibleSettingsCard
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
