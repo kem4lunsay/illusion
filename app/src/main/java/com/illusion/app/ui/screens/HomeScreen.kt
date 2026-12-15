@@ -434,7 +434,7 @@ fun HomeReleaseOverviewSection() {
                 }
 
                 Text(
-                    text = "illusion 4.0.4 Sürümü Yayında!",
+                    text = "illusion 4.0.5 Sürümü Yayında!",
                     color = IllusionPalette.PlatinumBright,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold
@@ -478,7 +478,7 @@ fun HomeReleaseOverviewSection() {
                         )
                     }
                     Text(
-                        text = "Güncelleme Notları • v4.0.4",
+                        text = "Güncelleme Notları • v4.0.5",
                         color = IllusionPalette.TextPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
@@ -545,7 +545,7 @@ fun HomeReleaseOverviewSection() {
                     )
                 }
                 Text(
-                    text = "v4.0.4",
+                    text = "v4.0.5",
                     color = primary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold

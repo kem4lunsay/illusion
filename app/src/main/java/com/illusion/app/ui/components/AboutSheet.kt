@@ -154,7 +154,7 @@ fun AboutAppDialog(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "illusion • v4.0.4",
+                            text = "illusion • v4.0.5",
                             color = IllusionPalette.PlatinumMid,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium
@@ -467,7 +467,7 @@ fun AboutAppDialog(
                             fontSize = 11.sp
                         )
                         Text(
-                            text = "v4.0.4 Stable",
+                            text = "v4.0.5 Stable",
                             color = primary.copy(alpha = 0.85f),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold

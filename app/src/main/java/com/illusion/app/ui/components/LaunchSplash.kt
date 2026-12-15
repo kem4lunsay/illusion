@@ -203,7 +203,7 @@ fun AppLaunchSplashOverlay() {
                         .padding(horizontal = 13.dp, vertical = 4.dp)
                 ) {
                     Text(
-                        text = "v4.0.4",
+                        text = "v4.0.5",
                         color = IllusionPalette.PlatinumMid,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
